@@ -47,6 +47,9 @@ const analytics = (() => {
   };
 })();
 window.DjalumoAnalytics = analytics;
+// The public website works offline once visited (home page and Season Planner): see sw.js, written by the build.
+if (typeof PATH_LANG !== 'undefined' && PATH_LANG && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost'))
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => { /* offline use unavailable */ }); });
 
 /* ---------- Platform capabilities (artifact runtime) ---------- */
 /* Build target: 'artifact' (single file preview, host storage), 'production' (own domain, /api endpoints)

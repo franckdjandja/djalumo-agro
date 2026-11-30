@@ -75,6 +75,12 @@ test('search engines get every page in English and French, with its text, its la
   assert.match(read('planner.html'), /<link rel="preload" href="\/assets\/kb\.[0-9a-f]{10}\.json" as="fetch"/);
   assert.doesNotMatch(read('insights/this-week-in-agriculture-2.html'), /rel="preload" href="\/assets\/(kb|geo|geow)\./);
   assert.match(read('about.html'), /<link rel="preload" href="\/assets\/geow\.[0-9a-f]{10}\.json"/);
+  // Offline use: the service worker keeps the home pages, the planner, the script and the planner data, and never the forms.
+  const sw = read('sw.js');
+  assert.match(sw, /"\/planner","\/fr\/planner","\/assets\/app\.[0-9a-f]{10}\.js"/);
+  assert.match(sw, /\/assets\/kb\.[0-9a-f]{10}\.json/);
+  assert.match(sw, /indexOf\('\/api\/'\) === 0/);
+  assert.match(read('manifest.webmanifest'), /"display": "standalone"/);
   assert.match(read('index.html'), /franck\.djandja@djalumo\.com/);
   // Offers: described without prices, with a quote request form, in both languages.
   const offers = read('offers.html'), offersFr = read('fr/offers.html');
