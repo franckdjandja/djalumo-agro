@@ -2,6 +2,10 @@
 const INS = typeof INSIGHTS !== 'undefined' ? INSIGHTS : [];
 const insDate = (d) => new Intl.DateTimeFormat(LANG === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
 const insHref = (a) => '#insights/' + a.slug;
+/* The LinkedIn page of Djalumo Agro, followed from the home page, the insights and the footer. */
+const LI_URL = 'https://www.linkedin.com/company/djalumo-agro/';
+const LI_ICON = '<svg class="li-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
+const liBtn = (label, cls, where) => '<a class="btn btn-li ' + (cls || 'btn-ghost') + '" href="' + LI_URL + '" target="_blank" rel="noopener" data-cta="linkedin_' + (where || 'follow') + '">' + LI_ICON + '<span>' + esc(label) + '</span></a>';
 const insImg = (a, eager) => '<img src="' + IMG_BASE + 'insights/' + a.slug + '.webp" alt="' + esc(a.title[LANG]) + '" width="864" height="1080" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
 const insMeta = (a) => '<p class="ins-meta"><span>' + esc(a.rubric[LANG]) + '</span><span aria-hidden="true"> · </span><time datetime="' + a.date + '">' + esc(insDate(a.date)) + '</time></p>';
 
@@ -14,7 +18,7 @@ function insightHub() {
   const I = L().insights;
   return pageHero('', I.h1, I.lead) +
     sec('<div class="ins-grid rv">' + INS.map(insCard).join('') + '</div>' +
-      '<p class="ins-follow rv"><a class="btn btn-ghost" href="https://www.linkedin.com/company/djalumo-agro/" target="_blank" rel="noopener">' + esc(I.linkedin) + ARROW + '</a></p>');
+      '<p class="ins-follow rv">' + liBtn(I.linkedin, 'btn-ghost', 'insights') + '</p>');
 }
 
 function insightPage(slug) {
@@ -28,7 +32,7 @@ function insightPage(slug) {
   const others = INS.filter((x) => x.slug !== slug).slice(0, 3);
   return hero +
     sec('<div class="ins-art"><article class="ins-text rv">' + body + sources + '</article><aside class="ins-aside rv"><figure class="ins-visual">' + insImg(a, true) + '</figure>' + rel +
-      '<a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/company/djalumo-agro/" target="_blank" rel="noopener">' + esc(I.linkedin) + ARROW + '</a></aside></div>') +
+      liBtn(I.linkedin, 'btn-ghost btn-sm', 'article') + '</aside></div>') +
     (others.length ? sec(head('', I.more) + '<div class="ins-grid rv">' + others.map(insCard).join('') + '</div><p class="ins-follow rv"><a class="btn btn-ghost" href="#insights">' + esc(I.all) + ARROW + '</a></p>') : '');
 }
 

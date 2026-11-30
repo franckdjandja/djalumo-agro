@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
@@ -27,7 +28,7 @@ const config = {
   analytics: process.env.ANALYTICS_PROVIDER ? { provider: process.env.ANALYTICS_PROVIDER, id: process.env.ANALYTICS_ID || '' } : null
 };
 
-const i18nSrc = read('src/i18n.js') + '\n' + read('src/i18n-v3.js') + '\n' + read('src/i18n-v4.js') + '\n' + read('src/i18n-v5.js') + '\n' + read('src/i18n-v6.js') + '\n' + read('src/i18n-v7.js') + '\n' + read('src/i18n-seo.js') + '\n' + read('src/i18n-guides.js') + '\n' + read('src/i18n-v8.js') + '\n' + read('src/i18n-v9.js');
+const i18nSrc = read('src/i18n.js') + '\n' + read('src/i18n-v3.js') + '\n' + read('src/i18n-v4.js') + '\n' + read('src/i18n-v5.js') + '\n' + read('src/i18n-v6.js') + '\n' + read('src/i18n-v7.js') + '\n' + read('src/i18n-seo.js') + '\n' + read('src/i18n-guides.js') + '\n' + read('src/i18n-v8.js') + '\n' + read('src/i18n-v9.js') + '\n' + read('src/i18n-v10.js');
 const I18N = vm.runInNewContext(i18nSrc + ';I18N');
 const geo = JSON.parse(read('geo.json'));
 const geoWorld = JSON.parse(read('geo-world.json'));
@@ -121,6 +122,8 @@ function page(k, assets, lang = 'en', body) {
     const alt = [['en', 'en'], ['fr', 'fr'], ['x-default', 'en']].map(([h, l]) => `<link rel="alternate" hreflang="${h}" href="${urlOf(k, l)}">`);
     const art = insightOf(k), share = art ? `${SITE_URL}/img/insights/${art.slug}-share.jpg` : `${SITE_URL}/img/djalumo-agro-preview.png`;
     const head = [`<link rel="canonical" href="${urlOf(k, lang)}">`, ...alt, `<meta property="og:url" content="${urlOf(k, lang)}">`,
+      '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">',
+      `<link rel="alternate" type="application/rss+xml" title="${attr(I18N[lang].insights.feedTitle)}" href="${SITE_URL}${lang === 'fr' ? '/fr' : ''}/feed.xml">`,
       `<meta property="og:image" content="${share}">`, `<meta property="og:image:type" content="image/${art ? 'jpeg' : 'png'}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="627">',
       `<meta property="og:image:alt" content="${attr(art ? art.title[lang] : lang === 'fr' ? 'Djalumo Agro, intelligence agricole pour l’Afrique' : 'Djalumo Agro, agricultural decision intelligence for Africa')}">`, `<meta name="twitter:image" content="${share}">`, ...(art ? [`<meta property="article:published_time" content="${art.date}">`] : []),
       '<link rel="icon" href="/favicon.ico" sizes="48x48">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="manifest" href="/manifest.webmanifest">',
@@ -311,17 +314,36 @@ if (target === 'android') {
   }
   // On the host, a page without its text would be invisible to search engines: the deployment stops instead.
   if (process.env.VERCEL && prerendered < ROUTES.length * 2) throw new Error(`only ${prerendered} of ${ROUTES.length * 2} pages were prerendered`);
-  fs.writeFileSync(path.join(out, '404.html'), page('home', assets).replace(/<title>[^<]*<\/title>/, '<title>Signal not found · Djalumo Agro</title>').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">').replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, ''));
+  fs.writeFileSync(path.join(out, '404.html'), page('home', assets).replace(/<title>[^<]*<\/title>/, '<title>Signal not found · Djalumo Agro</title>').replace(/<meta name="robots" content="index[^"]*">\n/, '').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">').replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, ''));
   copyImages(path.join(out, 'img'));
   for (const f of fs.readdirSync(path.join(root, 'icons'))) fs.copyFileSync(path.join(root, 'icons', f), path.join(out, f));
   // Franck Djandja's digital business card: /franck and its contact file /franck.vcf.
   for (const f of fs.readdirSync(path.join(root, 'card'))) fs.copyFileSync(path.join(root, 'card', f), path.join(out, f));
   // The sitemap lists both languages of every page and tells search engines they are translations of each other.
+  // Dates search engines can trust: an article keeps its own date, the home page and the insights hub take the newest
+  // article, and the other pages the last change to the site's code or data (today only when the history is missing).
   const today = new Date().toISOString().slice(0, 10);
+  let codeDate = today;
+  try { codeDate = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'site/src', 'site/data/kb.json', 'site/template.html'], { cwd: repo, encoding: 'utf8' }).trim() || today; } catch { /* no history */ }
+  const newest = INSIGHTS.length ? INSIGHTS[0].date : codeDate;
+  const lastmod = (k) => (insightOf(k) ? insightOf(k).date : ['home', 'insights'].includes(k) ? (newest > codeDate ? newest : codeDate) : codeDate);
   const prio = (k) => (k === 'home' ? '1.0' : ['privacy', 'terms'].includes(k) ? '0.3' : insightOf(k) ? '0.7' : '0.8');
   const alts = (k) => ['en', 'fr'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${urlOf(k, l)}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(k, 'en')}"/>`;
-  const urls = ['en', 'fr'].flatMap((l) => ROUTES.map((k) => `  <url><loc>${urlOf(k, l)}</loc>${alts(k)}<lastmod>${insightOf(k) ? insightOf(k).date : today}</lastmod><changefreq>${k === 'insights' ? 'weekly' : 'monthly'}</changefreq><priority>${prio(k)}</priority></url>`));
-  fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+  const xml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const imgs = (k, l) => { const a = insightOf(k); return a ? ['-share.jpg', '.webp'].map((x) => `<image:image><image:loc>${SITE_URL}/img/insights/${a.slug}${x}</image:loc></image:image>`).join('') : ''; };
+  const urls = ['en', 'fr'].flatMap((l) => ROUTES.map((k) => `  <url><loc>${urlOf(k, l)}</loc><lastmod>${lastmod(k)}</lastmod><changefreq>${['home', 'insights'].includes(k) ? 'daily' : 'monthly'}</changefreq><priority>${prio(k)}</priority>${alts(k)}${imgs(k, l)}</url>`));
+  fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
+  // One news feed per language (/feed.xml and /fr/feed.xml): readers, aggregators and search engines pick up each new article.
+  const rfc822 = (d) => new Date(d + 'T08:00:00Z').toUTCString();
+  for (const l of ['en', 'fr']) {
+    const I = I18N[l].insights, self = `${SITE_URL}${l === 'fr' ? '/fr' : ''}/feed.xml`;
+    const items = INSIGHTS.slice(0, 50).map((a) => {
+      const img = path.join(root, 'img/insights', a.slug + '-share.jpg');
+      const enc = fs.existsSync(img) ? `<enclosure url="${SITE_URL}/img/insights/${a.slug}-share.jpg" length="${fs.statSync(img).size}" type="image/jpeg"/>` : '';
+      return `    <item><title>${xml(a.title[l])}</title><link>${urlOf('insights/' + a.slug, l)}</link><guid isPermaLink="true">${urlOf('insights/' + a.slug, l)}</guid><pubDate>${rfc822(a.date)}</pubDate><category>${xml(a.rubric[l])}</category><description>${xml(a.summary[l])}</description>${enc}</item>`;
+    });
+    fs.writeFileSync(path.join(out, l === 'fr' ? 'fr/feed.xml' : 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>${xml(I.feedTitle)}</title>\n    <link>${urlOf('insights', l)}</link>\n    <description>${xml(I.feedDesc)}</description>\n    <language>${l === 'fr' ? 'fr' : 'en'}</language>\n    <atom:link href="${self}" rel="self" type="application/rss+xml"/>\n    <lastBuildDate>${rfc822(newest)}</lastBuildDate>\n${items.join('\n')}\n  </channel>\n</rss>\n`);
+  }
   fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
   console.log(`production build: ${ROUTES.length} pages in English and French (${prerendered} prerendered), ${assets.js} (${(js.length / 1024).toFixed(0)} KB), ${assets.css}`);
 }

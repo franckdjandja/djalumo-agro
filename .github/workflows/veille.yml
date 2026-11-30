@@ -1,10 +1,11 @@
 name: Veille
-# Collecte chaque nuit les actualités agricoles des sources de scripts/veille/sources.json
+# Collecte chaque soir les actualités agricoles des sources de scripts/veille/sources.json
 # et les range sur la branche veille-data (veille/AAAA-MM-JJ.json et veille/latest.json).
 # Cette branche ne contient que des données : Vercel ne la déploie pas (voir vercel.json).
 on:
   schedule:
-    - cron: '30 1 * * *'
+    # Le soir (22 h 23 à Nairobi), pour que la collecte soit prête avant la veille du matin même quand GitHub la retarde.
+    - cron: '23 19 * * *'
   push:
     branches: [main]
     paths:

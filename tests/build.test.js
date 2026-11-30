@@ -78,7 +78,21 @@ test('search engines get every page in English and French, with its text, its la
   const map = read('sitemap.xml');
   assert.equal((map.match(/<url>/g) || []).length, 86);
   assert.match(map, /<loc>https:\/\/agro\.djalumo\.com\/fr\/crops\/cassava<\/loc>/);
-  assert.match(map, /<loc>https:\/\/agro\.djalumo\.com\/fr\/field<\/loc><xhtml:link rel="alternate" hreflang="en" href="https:\/\/agro\.djalumo\.com\/field"\/>/);
+  assert.match(map, /<loc>https:\/\/agro\.djalumo\.com\/fr\/field<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><changefreq>monthly<\/changefreq><priority>0\.8<\/priority><xhtml:link rel="alternate" hreflang="en" href="https:\/\/agro\.djalumo\.com\/field"\/>/);
+  // Each article lists its images, and the home page carries the date of the newest article.
+  assert.match(map, /<loc>https:\/\/agro\.djalumo\.com\/insights\/youth-jobs-and-agricultural-investment<\/loc><lastmod>2026-11-22<\/lastmod>[\s\S]*?<image:loc>https:\/\/agro\.djalumo\.com\/img\/insights\/youth-jobs-and-agricultural-investment-share\.jpg<\/image:loc>/);
+  // A news feed per language, announced on every page, and large image previews allowed; the error page stays out of the index.
+  for (const [f, l] of [['feed.xml', ''], ['fr/feed.xml', '\\/fr']]) {
+    const feed = read(f);
+    assert.match(feed, /<rss version="2\.0"/); assert.ok((feed.match(/<item>/g) || []).length >= 10, f);
+    assert.match(feed, new RegExp('<guid isPermaLink="true">https://agro\\.djalumo\\.com' + l + '/insights/youth-jobs-and-agricultural-investment</guid>'));
+  }
+  assert.match(read('fr/about.html'), /<link rel="alternate" type="application\/rss\+xml" title="[^"]+" href="https:\/\/agro\.djalumo\.com\/fr\/feed\.xml">/);
+  assert.match(read('index.html'), /<meta name="robots" content="index,follow,max-image-preview:large/);
+  assert.match(read('404.html'), /<meta name="robots" content="noindex">/); assert.doesNotMatch(read('404.html'), /content="index,follow/);
+  // The home page links to the newest articles and to the LinkedIn page.
+  assert.match(read('index.html'), /id="latest"[\s\S]*?href="\/insights\/[a-z0-9-]+"[\s\S]*?data-cta="linkedin_home"/);
+  assert.match(read('fr/index.html'), /Suivre sur LinkedIn/);
   assert.ok(read('index.html').length < 120000, 'the home page stays light: the world map is drawn by the script');
 });
 

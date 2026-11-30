@@ -44,3 +44,19 @@ jobs:
             if [ "$body" = "422" ]; then echo "::notice title=api $f::refuses an invalid request ($(cat resp.json))"; else echo "::error title=api $f::HTTP $body $(cat resp.json)"; fail=1; fi
           done
           exit $fail
+      - name: Tell search engines about new and changed pages (IndexNow)
+        # Bing, Yandex, Seznam and Naver share IndexNow: one call announces the pages changed in the last three days
+        # (every page when the check is run by hand). The key is public by design and served at the site root.
+        env:
+          SITE: https://agro.djalumo.com
+          KEY: 2043ae61e17d31309f12dc512cee677c
+          ALL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          curl -s "$SITE/$KEY.txt" | grep -qx "$KEY" || { echo "::warning title=IndexNow::key file not served"; exit 0; }
+          since=$(date -u -d '3 days ago' +%F); [ "$ALL" = "true" ] && since=2000-01-01
+          curl -s "$SITE/sitemap.xml" | sed -n 's|.*<loc>\([^<]*\)</loc><lastmod>\([^<]*\)</lastmod>.*|\2 \1|p' | awk -v s="$since" '$1 >= s {print $2}' > changed.txt
+          n=$(wc -l < changed.txt)
+          if [ "$n" = "0" ]; then echo "::notice title=IndexNow::nothing new since $since"; exit 0; fi
+          jq -Rn --arg key "$KEY" --arg loc "$SITE/$KEY.txt" '{host:"agro.djalumo.com", key:$key, keyLocation:$loc, urlList:[inputs]}' < changed.txt > indexnow.json
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X POST -H 'Content-Type: application/json; charset=utf-8' --data @indexnow.json https://api.indexnow.org/indexnow)
+          case "$code" in 200|202) echo "::notice title=IndexNow::$n pages announced (HTTP $code)";; *) echo "::warning title=IndexNow::HTTP $code $(cat resp.txt)";; esac

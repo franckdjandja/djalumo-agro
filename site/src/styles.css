@@ -946,6 +946,11 @@ h1[tabindex]:focus{outline:none}
 .ftr-mail{margin-top:12px}
 .ftr-mail a{color:var(--on-deep-2);text-decoration:none}
 .ftr-mail a:hover{color:#fff;text-decoration:underline}
+.ftr-li{margin-top:14px}
+.ftr-li a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;min-height:34px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;transition:background .2s,border-color .2s}
+.ftr-li a:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.btn-li .li-ico,.ftr-li .li-ico{flex:none}
+.ins-actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero-link{margin-top:26px}
 .hero-link a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px}
 .hero-link a:hover{border-color:#fff}

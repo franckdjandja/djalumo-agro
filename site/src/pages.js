@@ -22,7 +22,10 @@ const PAGES = {
       const how = sec(head(H.hEyebrow, H.hH, H.hLead) + '<div class="pipe rv"><span class="pulse" aria-hidden="true"></span>' + H.steps.map((s, i) => '<div class="st"><div class="n">' + (i + 1) + '</div><h3>' + esc(s.t) + '</h3><p>' + esc(s.d) + '</p></div>').join('') + '</div>');
       const sim = sec(head(H.sEyebrow, H.sH, H.sLead) + '<div class="panel planner home-planner" data-plroot>' + plannerFormHTML(true) + '<div class="planner-out" data-pout aria-live="polite"></div></div>', ' id="simulator"');
       const tiers = sec(head(H.tEyebrow, H.tH, H.tLead) + tiersHTML() + '<p class="ins-follow rv"><a class="btn btn-ghost" href="#offers">' + esc(L().offers.plannerBtn) + ARROW + '</a></p>');
-      return worldHeroHTML(true) + evidence + problem + how + sim + tiers + nlBand('nl-home') + ctaBand();
+      // The three newest articles: fresh links from the home page, and the way to follow the LinkedIn page.
+      const I = L().insights, latest = INS.length ? sec(head('', I.homeH, I.homeLead) + '<div class="ins-grid rv">' + INS.slice(0, 3).map(insCard).join('') + '</div>' +
+        '<p class="ins-follow ins-actions rv"><a class="btn btn-ghost" href="#insights">' + esc(I.all) + ARROW + '</a>' + liBtn(I.follow, 'btn-primary', 'home') + '</p>', ' id="latest"') : '';
+      return worldHeroHTML(true) + evidence + problem + how + sim + tiers + latest + nlBand('nl-home') + ctaBand();
     },
     mount(root) {
       Router.cleanups.push(worldMount(root));
@@ -278,10 +281,10 @@ function headerHTML() {
 function footerHTML() {
   const F = L().footer, N = L().nav;
   const col = (h, ks) => '<div><h5>' + esc(h) + '</h5><ul>' + ks.map(k => '<li><a href="#' + k + '">' + esc(N[k] || L().meta.pages[k]) + '</a></li>').join('') + '</ul></div>';
-  return '<footer class="ftr"><div class="wrap"><div class="ftr-grid"><div><a class="brand" href="#home" aria-label="Djalumo Agro">' + LOGO + '<span class="brand-sub">Agro</span></a><p class="muted small" style="margin-top:16px;max-width:34ch">' + esc(F.tag) + '</p><p class="small ftr-mail"><a href="mailto:franck.djandja@djalumo.com">franck.djandja@djalumo.com</a></p><div class="status-row" style="margin-top:18px"><span class="chip ok"><i></i>' + esc(F.status) + '</span></div></div>' +
+  return '<footer class="ftr"><div class="wrap"><div class="ftr-grid"><div><a class="brand" href="#home" aria-label="Djalumo Agro">' + LOGO + '<span class="brand-sub">Agro</span></a><p class="muted small" style="margin-top:16px;max-width:34ch">' + esc(F.tag) + '</p><p class="small ftr-mail"><a href="mailto:franck.djandja@djalumo.com">franck.djandja@djalumo.com</a></p><p class="ftr-li"><a href="' + LI_URL + '" target="_blank" rel="noopener" data-cta="linkedin_footer">' + LI_ICON + '<span>' + esc(F.follow) + '</span></a></p><div class="status-row" style="margin-top:18px"><span class="chip ok"><i></i>' + esc(F.status) + '</span></div></div>' +
     col(F.cols[0], ['planner', 'crops', 'field', 'platform', 'intelligence', 'data']) + col(F.cols[1], ['insights', 'solutions', 'offers', 'impact', 'about']) + col(F.cols[2], ['contact', 'demo', 'newsletter']) +
     '<div><h5>' + esc(F.nlH) + '</h5><div class="nl-foot">' + formHTML('newsletter', 'nl-foot', { compact: true }) + '</div></div></div>' +
-    '<div class="ftr-bot"><span>' + esc(F.rights) + '</span><span>' + esc(F.place) + ' · ' + esc(F.noTrack) + ' · <a href="#privacy">' + esc(L().meta.pages.privacy) + '</a> · <a href="#terms">' + esc(L().meta.pages.terms) + '</a> · <a href="https://www.linkedin.com/company/djalumo-agro/" target="_blank" rel="noopener">LinkedIn</a></span></div></div></footer>';
+    '<div class="ftr-bot"><span>' + esc(F.rights) + '</span><span>' + esc(F.place) + ' · ' + esc(F.noTrack) + ' · <a href="#privacy">' + esc(L().meta.pages.privacy) + '</a> · <a href="#terms">' + esc(L().meta.pages.terms) + '</a> · <a href="' + LI_URL + '" target="_blank" rel="noopener">LinkedIn</a></span></div></div></footer>';
 }
 
 /* Routing: hash tokens in the artifact preview, clean paths (/platform) in production for SEO. */
