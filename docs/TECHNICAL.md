@@ -153,9 +153,17 @@ Each page exists in English at `/page` and in French at `/fr/page`; the address 
 
 The crop guides at `/crops` and `/crops/<crop>` are written by the build from the engine itself: `guideData()` in `site/build.mjs` runs the Season Planner once per crop on a reference hectare in the Foumbot area (rented land, hired labour, a motor pump for the vegetables, rain alone for the long crops, a start in the least risky month), and `site/src/guides.js` lays out the budget, the calendar, the yields, the break even price, the risks and the sources of the knowledge base. The figures therefore change with the knowledge base, and a guide never disagrees with the planner. The texts are in `site/src/i18n-guides.js`; each guide adds a breadcrumb trail to its structured data and links to the planner with the crop selected (`/planner?crop=<crop>`).
 
+## Loading, offline use and typeface
+
+The production build writes one minified script and one style sheet for every page. The two maps (`geo.json`, `geo-world.json`) and the Season Planner knowledge base are written apart, as `/assets/geo.<hash>.json`, `/assets/geow.<hash>.json` and `/assets/kb.<hash>.json`: `PAGE_NEEDS` in `site/build.mjs` lists the pages that draw them (home and planner: the knowledge base; crop guides: the knowledge base; data: the Africa map; about: the corridor map). Those pages preload their files, and the router waits for them before drawing, keeping the page on screen meanwhile. The Android application and the artifact keep everything inline.
+
+`public/sw.js`, written by the build, keeps the home pages, the planner, the script, the style sheet, the knowledge base and the typeface, so that the site added to a home screen opens and plans a season offline; pages are fetched fresh whenever there is a connection, and `/api/` is never cached.
+
+Titles use Manrope, served from `/fonts/` in two weights (600 and 700, Latin subset, OFL licence in `site/fonts/OFL.txt`).
+
 ## Analytics
 
-`window.DjalumoAnalytics` queues events: `page_view`, `cta_click`, `planner_run`, `planner_tab`, `planner_window`, `map_select`, `map_layer`, `arch_select`, `persona_select`, `form_submitted`, `form_invalid`, `form_error`, `language_change`. Nothing is sent until a provider is configured. To add another platform:
+`window.DjalumoAnalytics` queues events: `page_view`, `cta_click`, `planner_run`, `planner_tab`, `planner_window`, `map_select`, `map_layer`, `arch_select`, `persona_select`, `form_submitted`, `form_invalid`, `form_error`, `language_change`. The production build attaches Vercel Web Analytics by default (no cookie; page views, plus a few conversion events); it starts counting once Web Analytics is enabled in the Vercel project, and `ANALYTICS_PROVIDER=none` turns it off. To add another platform:
 
 ```js
 DjalumoAnalytics.use({ track: (e) => myProvider.capture(e.name, e.props) });
