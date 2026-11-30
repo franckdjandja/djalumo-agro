@@ -68,7 +68,13 @@ test('search engines get every page in English and French, with its text, its la
   assert.match(read('demo.html'), /planner-demo-en\.mp4/);
   assert.match(read('index.html'), /planner-teaser-en-m\.mp4[\s\S]*planner-teaser-en\.mp4/);
   assert.match(read('fr/index.html'), /planner-teaser-fr\.mp4/);
-  assert.match(read('index.html'), /<nav class="nav" aria-label="Primary"><a href="\/" data-nav="home"/);
+  // Six menu entries with clean addresses; the logo leads home.
+  assert.match(read('index.html'), /<nav class="nav" aria-label="Primary"><a href="\/planner" data-nav="planner">[^<]*<\/a><a href="\/field"/);
+  assert.equal((read('index.html').match(/<nav class="nav"[\s\S]*?<\/nav>/)[0].match(/data-nav=/g) || []).length, 6);
+  // The maps and the knowledge base are separate files, preloaded only by the pages that draw them.
+  assert.match(read('planner.html'), /<link rel="preload" href="\/assets\/kb\.[0-9a-f]{10}\.json" as="fetch"/);
+  assert.doesNotMatch(read('insights/this-week-in-agriculture-2.html'), /rel="preload" href="\/assets\/(kb|geo|geow)\./);
+  assert.match(read('about.html'), /<link rel="preload" href="\/assets\/geow\.[0-9a-f]{10}\.json"/);
   assert.match(read('index.html'), /franck\.djandja@djalumo\.com/);
   // Offers: described without prices, with a quote request form, in both languages.
   const offers = read('offers.html'), offersFr = read('fr/offers.html');

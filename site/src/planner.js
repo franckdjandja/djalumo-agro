@@ -143,7 +143,7 @@ function plannerOutHTML(r, compact) {
     return state + '<div class="tbl-wrap" style="margin-top:12px"><table class="tbl ptbl"><thead><tr><th>' + esc(P.th.item) + '</th><th>' + esc(P.th.cost) + '</th></tr></thead><tbody>' + up.map(l => '<tr><td>' + esc(tl(l.label)) + '</td><td class="tnum">' + fmtCur(l.total) + '</td></tr>').join('') + '</tbody></table></div><p class="small muted" style="margin-top:10px">' + esc(P.upfrontHint) + '</p>';
   }
   if (compact) {
-    return state + verdictHTML(r, true) + kpiHTML(r) + unpricedNote(r) + '<p class="small muted" style="margin-top:12px">' + esc(P.compactNote) + '</p><div><a class="btn btn-primary" href="#planner" data-cta="home_planner">' + esc(P.openFull) + ARROW + '</a></div>';
+    return state + verdictHTML(r, true) + kpiHTML(r) + '<p class="small muted" style="margin-top:12px">' + esc(P.compactNote) + '</p><div><a class="btn btn-primary" href="#planner" data-cta="home_planner">' + esc(P.openFull) + ARROW + '</a></div>';
   }
   const tabs = ['return', 'budget', 'cashflow', 'itinerary', 'shopping', 'water', 'compare', 'sources'];
   if (!tabs.includes(PLAN.tab)) PLAN.tab = 'return';
@@ -207,6 +207,8 @@ function verdictHTML(r, compact) {
   const facts = [PLAN.mode === 'crop' ? P.vSizeArea(plArea(r.areaHa), txtCur(r.requiredXaf)) : P.vSize(txtCur(r.capitalXaf), plArea(r.areaHa), long ? nf(r.plants) : null)];
   facts.push(long ? P.vHarvestLong(monthYearS(r.calendar.firstHarvest), P.when(r.firstHarvestMonths)) : P.vHarvestSeason(fmtDateS(r.calendar.firstHarvest), fmtDateS(r.calendar.lastHarvest)));
   const cf = r.cashflow, opts = r.horizonOptions || [];
+  // The four outcomes, not only the average one: what a failure costs and what a good harvest brings.
+  if (priced && r.scenarios.failure && r.scenarios.good) facts.push(P.vRange(txtCur(r.scenarios.failure.margin), txtCur(r.scenarios.good.margin), txtCur(r.expectedMargin)));
   if (long && priced) facts.push(cf.paybackIndex !== null ? P.vPayback(cf.paybackIndex + 1, monthYearS(new Date(Date.UTC(cf.months[cf.paybackIndex].y, cf.months[cf.paybackIndex].m, 1)))) : P.vNoPayback(opts.some(m => m > r.horizonMonths)));
   const name = tl(crop.name) + (crop.products && Object.keys(crop.products).length > 1 && pi.label ? ' · ' + tl(pi.label) : '');
   return '<section class="verdict v-' + status + '" aria-live="polite"><div class="v-h"><span class="v-chip">' + esc(P.status[status]) + '</span><span class="v-crop">' + esc(name) + '</span></div>' +

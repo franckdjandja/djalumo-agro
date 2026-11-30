@@ -22,13 +22,9 @@ const wmGroupOf = (k) => { const r = WM_R.find(x => x[3] === k); return r ? r[1]
 const WMS = { group: 'all' };
 const SEA_KMH = 14 * 1.852;
 
-function worldHeroHTML(withDemo) {
-  const Wd = L().world, H = L().home, C = L().cta, S = L().sim;
-  const cur = PL_CUR.map(c => '<option' + (PLAN.currency === c ? ' selected' : '') + '>' + c + '</option>').join('');
-  const top = '<div class="wh-h"><h1 class="display" tabindex="-1">' + esc(Wd.h1) + '</h1>' + '<div class="hero-links"><a href="#planner" data-cta="hero_plan">' + esc(C.plan) + ' ›</a><a href="#field" data-cta="hero_field">' + esc(C.field) + ' ›</a></div>' + (withDemo ? teaserHTML() : '') + '</div>' +
-    '<div class="wh-l"><p class="lead">' + esc(Wd.lead) + '</p>' +
-    '<form class="try" data-try novalidate><label for="try-amt">' + esc(H.tryLabel) + '</label><div class="try-row"><div class="field"><input id="try-amt" class="tnum" inputmode="decimal" autocomplete="off" value="' + esc(nf(PLAN.capital)) + '" aria-label="' + esc(H.tryAria) + '"><select aria-label="' + esc(S.currency) + '" data-try-cur>' + cur + '</select></div><button class="btn btn-green" type="submit">' + esc(C.simulate) + ARROW + '</button></div></form>' +
-    '<p class="try-note">' + esc(H.tryNote) + '</p></div>';
+/* The corridor map and its four facts, shown on the About page in a dark band of their own. */
+function worldMapHTML() {
+  const Wd = L().world;
   const groups = '<button type="button" class="wm-g" data-g="all" aria-pressed="' + (WMS.group === 'all') + '"><i class="all"></i><span><b>' + esc(Wd.all) + '</b><small>' + esc(Wd.allD) + '</small></span><em></em></button>' +
     WM_G.map(g => { const st = WM_R.find(r => r[1] === g)[2]; return '<button type="button" class="wm-g" data-g="' + g + '" aria-pressed="' + (WMS.group === g) + '"><i class="' + st + '"></i><span><b>' + esc(Wd.groups[g][0]) + '</b><small>' + esc(Wd.groups[g][1]) + '</small></span><em>' + esc(Wd.status[st]) + '</em></button>'; }).join('');
   const map = '<div class="wm wh-map rv" data-wm><div class="wm-main"><div class="wm-stage" data-wm-stage><div class="wm-top"><span class="fx-k">' + esc(Wd.mapTitle) + '</span></div>' +
@@ -37,7 +33,11 @@ function worldHeroHTML(withDemo) {
     '<aside class="wm-side"><div class="wm-side-h"><h3>' + esc(Wd.sideH) + '</h3><p>' + esc(Wd.sideP) + '</p></div><div class="wm-groups" role="group" aria-label="' + esc(Wd.sideH) + '">' + groups + '</div></aside></div>' +
     '<div class="wm-foot"><div class="wm-inset" data-wm-inset><h3>' + esc(Wd.insetH) + '</h3></div><div class="wm-detcol"><div class="wm-det" aria-live="polite" data-wm-det></div><p class="wm-note">' + esc(Wd.honest) + '</p></div></div></div>';
   const facts = '<div class="facts wh-f rv">' + Wd.facts.map(([v, u, l, s, url]) => '<div class="fact"><div class="v">' + esc(v) + '<small>' + esc(u) + '</small></div><p>' + esc(l) + '</p><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s) + ' ↗</a></div>').join('') + '</div>';
-  return '<section class="whero"><div class="wrap whero-grid">' + top + map + facts + '</div></section>';
+  return map + facts;
+}
+function worldSectionHTML() {
+  const Wd = L().world;
+  return '<section class="whero wmap-sec" id="markets"><div class="wrap"><div class="sec-head rv"><h2 class="h2">' + esc(Wd.secH) + '</h2><p class="lead">' + esc(Wd.secLead) + '</p></div>' + worldMapHTML() + '</div></section>';
 }
 
 /* Home: a short, silent loop of the Season Planner, linked to the full demonstration. */

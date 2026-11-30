@@ -1,12 +1,13 @@
 /* ---------- Page templates, router, chrome ---------- */
-const NAV = ['planner', 'field', 'insights', 'platform', 'intelligence', 'solutions', 'offers', 'data', 'impact', 'about', 'contact'];
+// Six entries; the other pages stay one click away in the footer and from the pages that cite them.
+const NAV = ['planner', 'field', 'insights', 'platform', 'offers', 'about'];
 const ey = () => ''; // v4: no label or rule above titles
 const head = (e, h, lead) => '<div class="sec-head rv"><h2 class="h2">' + esc(h) + '</h2>' + (lead ? '<p class="lead">' + esc(lead) + '</p>' : '<span></span>') + '</div>';
 const sec = (inner, attrs) => '<section class="sec"' + (attrs || '') + '><div class="wrap">' + inner + '</div></section>';
 const pageHero = (e, h, lead, extra) => '<section class="page-hero"><div class="wrap" style="position:relative"><h1 class="display" tabindex="-1">' + esc(h) + '</h1><p class="lead">' + esc(lead) + '</p>' + (extra || '') + '</div></section>';
 const rel = (k) => { const B = L().badge; const m = { now: ['real', B.now], mvp: ['plan', B.mvp], v2: ['plan', B.v2], v3: ['plan', B.v3], v4: ['plan', B.v4], grow: ['real', L().intel.grow] }[k]; return '<span class="badge ' + m[0] + '">' + esc(m[1]) + '</span>'; };
 const table = (cols, rows, cls) => '<div class="tbl-wrap rv"><table class="tbl ' + (cls || '') + '"><thead><tr>' + cols.map(c => '<th scope="col">' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map((c, i) => i === 0 ? '<td>' + c + '</td>' : '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
-const ctaBand = () => { const H = L().home, C = L().cta; return sec('<div class="cta-band rv"><div><h2 class="h2" style="max-width:20ch">' + esc(H.cH) + '</h2><p class="lead" style="margin-top:16px">' + esc(H.cLead) + '</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#demo">' + esc(C.demo) + ARROW + '</a><a class="btn btn-ghost" href="#contact">' + esc(C.contact) + '</a></div></div>'); };
+const ctaBand = () => { const H = L().home, C = L().cta; return sec('<div class="cta-band rv"><div><h2 class="h2" style="max-width:20ch">' + esc(H.cH) + '</h2><p class="lead" style="margin-top:16px">' + esc(H.cLead) + '</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#offers" data-cta="band_quote">' + esc(H.quote) + ARROW + '</a><a class="btn btn-ghost" href="#planner" data-cta="band_plan">' + esc(H.planBtn) + '</a><a class="btn btn-ghost" href="#contact" data-cta="band_contact">' + esc(C.contact) + '</a></div></div>'); };
 const nlBand = (id) => { const N = L().newsletter; return sec('<div class="nl rv"><div>' + ey(N.eyebrow) + '<h2 class="h2" style="margin-top:16px;font-size:clamp(26px,3vw,40px)">' + esc(N.h) + '</h2><p class="muted" style="margin-top:12px;max-width:52ch">' + esc(N.d) + '</p></div>' + formHTML('newsletter', id, { compact: true }) + '</div>'); };
 const lazy = []; // [selector, mount] pairs mounted when near the viewport
 
@@ -19,16 +20,14 @@ const PAGES = {
         '<div class="cols-5 rv">' + H.factors.map((f, i) => '<div><div class="fx-k">' + esc(f.k) + '</div><div class="fx-t">' + esc(f.t) + '</div><p class="fx-d">' + esc(f.d) + '</p><div class="fx-m"><b>' + esc(H.consequence) + '</b>' + esc(f.m) + '</div></div>').join('') + '</div>' +
         '<div class="stats rv">' + H.stats.map(s => '<div class="stat"><div class="v">' + esc(s.v) + '<small>' + esc(s.u) + '</small></div><div class="l">' + esc(s.l) + '</div></div>').join('') + '</div><p class="src">' + H.statsSrc + '</p>' +
         '<p class="close-line rv">' + esc(H.pClose) + '</p>');
-      const how = sec(head(H.hEyebrow, H.hH, H.hLead) + '<div class="pipe rv"><span class="pulse" aria-hidden="true"></span>' + H.steps.map((s, i) => '<div class="st"><div class="n">' + (i + 1) + '</div><h3>' + esc(s.t) + '</h3><p>' + esc(s.d) + '</p></div>').join('') + '</div>');
       const sim = sec(head(H.sEyebrow, H.sH, H.sLead) + '<div class="panel planner home-planner" data-plroot>' + plannerFormHTML(true) + '<div class="planner-out" data-pout aria-live="polite"></div></div>', ' id="simulator"');
-      const tiers = sec(head(H.tEyebrow, H.tH, H.tLead) + tiersHTML() + '<p class="ins-follow rv"><a class="btn btn-ghost" href="#offers">' + esc(L().offers.plannerBtn) + ARROW + '</a></p>');
       // The three newest articles: fresh links from the home page, and the way to follow the LinkedIn page.
       const I = L().insights, latest = INS.length ? sec(head('', I.homeH, I.homeLead) + '<div class="ins-grid rv">' + INS.slice(0, 3).map(insCard).join('') + '</div>' +
         '<p class="ins-follow ins-actions rv"><a class="btn btn-ghost" href="#insights">' + esc(I.all) + ARROW + '</a>' + liBtn(I.follow, 'btn-primary', 'home') + '</p>', ' id="latest"') : '';
-      return worldHeroHTML(true) + evidence + problem + how + sim + tiers + latest + nlBand('nl-home') + ctaBand();
+      // The promise and the planner first, then the field record that backs them, the problem, the latest articles.
+      return homeHeroHTML() + sim + evidence + problem + latest + ctaBand();
     },
     mount(root) {
-      Router.cleanups.push(worldMount(root));
       Router.cleanups.push(teaserMount(root));
       Router.cleanups.push(plannerMount($('[data-plroot]', root), true));
       fieldHomeMount(root);
@@ -143,15 +142,15 @@ const PAGES = {
     html() {
       const A = L().about;
       return pageHero(A.eyebrow, A.h1, A.lead) +
-        sec('<div class="founder"><figure class="rv">' + img('founder-tomato', A.photoAlt) + '</figure><div class="rv">' + ey(A.leadEyebrow) + '<h2 class="h2" style="margin-top:16px">' + esc(A.name) + '</h2><div class="titles">' + A.titles.map(t => '<span>' + esc(t) + '</span>').join('') + '</div><p class="small faint" style="margin-top:14px">' + esc(A.base) + '</p><p class="small" style="margin-top:8px"><a href="https://www.linkedin.com/in/franck-junior-djandja-tomwa-87761522b" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://github.com/franckdjandja" target="_blank" rel="noopener me">GitHub</a></p><div class="stack" style="--s:16px;margin-top:28px">' + A.story.map(p => '<p class="muted" style="font-size:16.5px">' + esc(p) + '</p>').join('') + '</div></div></div>') +
+        sec('<div class="founder"><figure class="rv">' + img('founder-tomato', A.photoAlt, true) + '</figure><div class="rv">' + ey(A.leadEyebrow) + '<h2 class="h2" style="margin-top:16px">' + esc(A.name) + '</h2><div class="titles">' + A.titles.map(t => '<span>' + esc(t) + '</span>').join('') + '</div><p class="small faint" style="margin-top:14px">' + esc(A.base) + '</p><p class="small" style="margin-top:8px"><a href="https://www.linkedin.com/in/franck-junior-djandja-tomwa-87761522b" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://github.com/franckdjandja" target="_blank" rel="noopener me">GitHub</a></p><div class="stack" style="--s:16px;margin-top:28px">' + A.story.map(p => '<p class="muted" style="font-size:16.5px">' + esc(p) + '</p>').join('') + '</div></div></div>') +
         sec(head('01 · ' + A.convEyebrow, A.convH) + '<div class="tiers rv">' + A.conv.map(([t, d]) => '<div><h3 style="font-size:19px">' + esc(t) + '</h3><p>' + esc(d) + '</p></div>').join('') + '</div>') +
         sec(head('02 · ' + A.mileEyebrow, A.mileH) + '<div class="duo"><div class="mile rv">' + A.miles.map((m, i) => '<div class="' + (i === A.miles.length - 1 ? 'now' : '') + '"><div class="d">' + esc(m[0]) + '</div><h3>' + esc(m[1]) + '</h3><p>' + esc(m[2]) + '</p></div>').join('') + '</div><figure class="rv" style="aspect-ratio:auto">' + img('father-2021', A.photoCap[1] + ', ' + A.photoCap[0]) + '<figcaption class="small faint" style="padding:10px 12px">' + esc(A.photoCap[0] + ' · ' + A.photoCap[1]) + '</figcaption></figure></div>') +
         sec(head('03 · ' + A.roadEyebrow, A.roadH, A.roadLead) + '<div class="panel rv" style="padding:20px"><div class="chart-box" data-road></div><p class="small faint" style="margin-top:10px">' + esc(A.roadHl) + '</p></div><div class="road rv" style="margin-top:12px">' + A.road.map(([p, t, a, b, d, g], i) => '<div class="' + (i === roadPhase() ? 'now' : '') + '"><div class="w">' + esc(p + ' · ' + A.week + ' ' + a + (LANG === 'fr' ? ' à ' : ' to ') + b) + '</div><h3>' + esc(t) + '</h3><p>' + esc(d) + '</p><div class="gate"><b>' + esc(A.gate) + '</b>' + esc(g) + '</div></div>').join('') + '</div>') +
         sec(head('04 · ' + A.expEyebrow, A.expH, A.expLead) + table(A.expCols, A.exp.map(r => ['<b>' + esc(r[0]) + '</b>', esc(r[1]), esc(r[2]), esc(r[3])])) +
           '<div class="panel rv refbox" data-ref><div><div class="fx-k">' + esc(A.refH) + '</div><div style="font-size:clamp(30px,3vw,42px);font-weight:600;letter-spacing:-.035em;margin-top:8px" class="tnum">≥ 100k <small style="font-size:.45em;color:var(--fg-3)">USD</small></div></div><p class="muted">' + esc(A.ref) + '</p></div>') +
-        ctaBand();
+        worldSectionHTML() + ctaBand();
     },
-    mount(root) { roadChart($('[data-road]', root)); }
+    mount(root) { roadChart($('[data-road]', root)); Router.cleanups.push(worldMount(root)); }
   },
 
   contact: {
@@ -267,16 +266,27 @@ async function adminMount(box) {
   load();
 }
 
+/* ---------- Home hero: the promise, the capital to start from, the proof ---------- */
+function homeHeroHTML() {
+  const X = L().hero, H = L().home, C = L().cta, S = L().sim;
+  const cur = PL_CUR.map(c => '<option' + (PLAN.currency === c ? ' selected' : '') + '>' + c + '</option>').join('');
+  return '<section class="whero hhero"><div class="wrap hh-grid"><div class="hh-text"><p class="hh-eyebrow">' + esc(X.eyebrow) + '</p><h1 class="display" tabindex="-1">' + esc(X.h1) + '</h1><p class="lead">' + esc(X.lead) + '</p>' +
+    '<form class="try" data-try novalidate><label for="try-amt">' + esc(H.tryLabel) + '</label><div class="try-row"><div class="field"><input id="try-amt" class="tnum" inputmode="decimal" autocomplete="off" value="' + esc(nf(PLAN.capital)) + '" aria-label="' + esc(H.tryAria) + '"><select aria-label="' + esc(S.currency) + '" data-try-cur>' + cur + '</select></div><button class="btn btn-green" type="submit">' + esc(C.simulate) + ARROW + '</button></div></form>' +
+    '<p class="try-note">' + esc(H.tryNote) + '</p><div class="hero-links"><a href="#field" data-cta="hero_field">' + esc(C.field) + ' ›</a><a href="#demo" data-cta="hero_demo_link" class="hh-demo-link">' + esc(X.demo) + ' ›</a></div></div>' +
+    '<div class="hh-side">' + teaserHTML() + '</div>' +
+    '<ul class="hh-proof rv">' + X.proof.map(([v, t]) => '<li><b>' + esc(v) + '</b><span>' + esc(t) + '</span></li>').join('') + '</ul></div></section>';
+}
+
 /* ---------- Chrome ---------- */
 function headerHTML() {
   const N = L().nav;
   return '<a class="skip" href="#main" data-skip>' + esc(N.skip) + '</a><header class="hdr"><div class="wrap hdr-in"><a class="brand" href="#home" aria-label="Djalumo Agro">' + LOGO + '<span class="brand-sub">Agro</span></a>' +
-    '<nav class="nav" aria-label="Primary">' + ['home'].concat(NAV).map(k => '<a href="#' + k + '" data-nav="' + k + '">' + esc(N[k]) + '</a>').join('') + '</nav>' +
+    '<nav class="nav" aria-label="Primary">' + NAV.map(k => '<a href="#' + k + '" data-nav="' + k + '">' + esc(N[k]) + '</a>').join('') + '</nav>' +
     '<div class="hdr-tools"><div class="lang" role="group" aria-label="' + esc(N.lang) + '"><button type="button" data-lang="en" aria-pressed="' + (LANG === 'en') + '" lang="en">EN</button><button type="button" data-lang="fr" aria-pressed="' + (LANG === 'fr') + '" lang="fr">FR</button></div>' +
-    '<a class="btn btn-primary btn-sm hdr-cta" href="#demo" data-cta="header_demo">' + esc(N.demo) + '</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="sheet" aria-label="' + esc(N.menu) + '" data-menu><span></span></button></div></div></header>' +
+    '<a class="btn btn-primary btn-sm hdr-cta" href="#contact" data-cta="header_contact">' + esc(N.cta) + '</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="sheet" aria-label="' + esc(N.menu) + '" data-menu><span></span></button></div></div></header>' +
     '<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="' + esc(N.menu) + '" hidden><div class="sheet-top"><a class="brand" href="#home" aria-label="Djalumo Agro">' + LOGO + '<span class="brand-sub">Agro</span></a><button type="button" class="btn btn-ghost btn-sm" data-close>' + esc(N.close) + '</button></div>' +
-    ['home'].concat(NAV, ['newsletter']).map((k, i) => '<a class="sl" href="#' + k + '"><span>' + esc(N[k]) + '</span><span class="mono">' + String(i + 1).padStart(2, '0') + '</span></a>').join('') +
-    '<a class="btn btn-primary" href="#demo">' + esc(N.demo) + ARROW + '</a><div class="lang" role="group" aria-label="' + esc(N.lang) + '" style="align-self:flex-start;margin-top:12px"><button type="button" data-lang="en" aria-pressed="' + (LANG === 'en') + '">EN</button><button type="button" data-lang="fr" aria-pressed="' + (LANG === 'fr') + '">FR</button></div></div>';
+    ['home'].concat(NAV, ['contact', 'newsletter']).map((k, i) => '<a class="sl" href="#' + k + '"><span>' + esc(N[k]) + '</span><span class="mono">' + String(i + 1).padStart(2, '0') + '</span></a>').join('') +
+    '<a class="btn btn-primary" href="#demo">' + esc(L().hero.demo) + ARROW + '</a><div class="lang" role="group" aria-label="' + esc(N.lang) + '" style="align-self:flex-start;margin-top:12px"><button type="button" data-lang="en" aria-pressed="' + (LANG === 'en') + '">EN</button><button type="button" data-lang="fr" aria-pressed="' + (LANG === 'fr') + '">FR</button></div></div>';
 }
 function footerHTML() {
   const F = L().footer, N = L().nav;

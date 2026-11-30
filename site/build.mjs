@@ -43,7 +43,7 @@ const kb = JSON.parse(read('data/kb.json'));
 const split = target === 'production';
 const DATA = { geo: JSON.stringify(geo), geow: JSON.stringify(geoWorld), kb: JSON.stringify(kb, (k, v) => (k === 'basis' ? undefined : v)) };
 const dataFile = Object.fromEntries(Object.entries(DATA).map(([k, v]) => [k, `${k}.${crypto.createHash('sha256').update(v).digest('hex').slice(0, 10)}.json`]));
-const PAGE_NEEDS = { home: ['kb', 'geow'], planner: ['kb'], crops: ['kb'], data: ['geo'] };
+const PAGE_NEEDS = { home: ['kb'], planner: ['kb'], crops: ['kb'], data: ['geo'], about: ['geow'] };
 const needsOf = (k) => PAGE_NEEDS[k] || (k.startsWith('crops/') ? ['kb'] : []);
 const dataSrc = (split ? 'let GEO = null, GEOW = null, KB = null;' : `let GEO = ${DATA.geo}, GEOW = ${DATA.geow}, KB = ${DATA.kb};`) + `
 const PAGE_NEEDS = ${JSON.stringify(PAGE_NEEDS)};
@@ -89,7 +89,9 @@ if (target === 'android') parts.push(read('src/app.js'));
 const esbuild = createRequire(import.meta.url)('esbuild');
 // Only the public website is minified; the application and the artifact read their bundle from local files.
 const minify = target === 'production';
-const jsSrc = '(function(){\n' + parts.join('\n') + '\n})();', cssSrc = read('src/styles.css') + (target === 'android' ? '\n' + read('src/app.css') : '');
+// Manrope, the brand typeface of the visuals, sets the website's titles: two weights, Latin subset, 12 KB each.
+const fontCss = target === 'production' ? ['600', '700'].map((w) => `@font-face{font-family:"Manrope";src:url("/fonts/manrope-${w}.woff2") format("woff2");font-weight:${w === '700' ? '700 800' : w};font-style:normal;font-display:swap}`).join('\n') + '\n' : '';
+const jsSrc = '(function(){\n' + parts.join('\n') + '\n})();', cssSrc = fontCss + read('src/styles.css') + (target === 'android' ? '\n' + read('src/app.css') : '');
 const js = minify ? esbuild.transformSync(jsSrc, { minify: true, target: 'es2020', legalComments: 'none', charset: 'utf8' }).code : jsSrc;
 const css = minify ? esbuild.transformSync(cssSrc, { loader: 'css', minify: true, legalComments: 'none', charset: 'utf8' }).code : cssSrc;
 const template = read('template.html');
@@ -160,6 +162,7 @@ function page(k, assets, lang = 'en', body) {
       `<meta property="og:image" content="${share}">`, `<meta property="og:image:type" content="image/${art ? 'jpeg' : 'png'}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="627">',
       `<meta property="og:image:alt" content="${attr(art ? art.title[lang] : lang === 'fr' ? 'Djalumo Agro, intelligence agricole pour l’Afrique' : 'Djalumo Agro, agricultural decision intelligence for Africa')}">`, `<meta name="twitter:image" content="${share}">`, ...(art ? [`<meta property="article:published_time" content="${art.date}">`] : []),
       '<link rel="icon" href="/favicon.ico" sizes="48x48">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="manifest" href="/manifest.webmanifest">',
+      '<link rel="preload" href="/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin="anonymous">',
       `<link rel="stylesheet" href="/assets/${assets.css}">`, `<script defer src="/assets/${assets.js}"></script>`,
       // The data a page draws is fetched alongside its script, not after it.
       ...needsOf(k).map((d) => `<link rel="preload" href="/assets/${dataFile[d]}" as="fetch" type="application/json" crossorigin="anonymous">`)].join('\n');
@@ -354,6 +357,7 @@ if (target === 'android') {
   if (process.env.VERCEL && prerendered < ROUTES.length * 2) throw new Error(`only ${prerendered} of ${ROUTES.length * 2} pages were prerendered`);
   fs.writeFileSync(path.join(out, '404.html'), page('home', assets).replace(/<title>[^<]*<\/title>/, '<title>Signal not found · Djalumo Agro</title>').replace(/<meta name="robots" content="index[^"]*">\n/, '').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">').replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, ''));
   copyImages(path.join(out, 'img'));
+  fs.cpSync(path.join(root, 'fonts'), path.join(out, 'fonts'), { recursive: true });
   for (const f of fs.readdirSync(path.join(root, 'icons'))) fs.copyFileSync(path.join(root, 'icons', f), path.join(out, f));
   // Franck Djandja's digital business card: /franck and its contact file /franck.vcf.
   for (const f of fs.readdirSync(path.join(root, 'card'))) fs.copyFileSync(path.join(root, 'card', f), path.join(out, f));

@@ -14,7 +14,8 @@ let LANG = PATH_LANG || (store.get('af.lang') === 'fr' ? 'fr' : 'en');
 /* Images are served from the site root on the public site, next to the page in the application. */
 const IMG_BASE = PATH_LANG ? '/img/' : 'img/';
 const L = () => I18N[LANG];
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// In French, a colon, a semicolon, a question or exclamation mark never starts a line: the space before it does not break.
+const esc = s => { let t = String(s == null ? '' : s); if (LANG === 'fr') t = t.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); return t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const IMG = { 'bulk-sacks': [645, 860], 'clearing': [645, 860], 'cucumber-field': [645, 860], 'father-2021': [524, 860], 'founder-tomato': [484, 860], 'harvest-2025': [535, 860], 'heat-damage': [484, 860], 'nursery': [484, 860], 'pump': [645, 860], 'relaunch-field': [487, 860], 'tomato-rows': [645, 860] };
 const img = (name, alt, eager) => '<img src="' + IMG_BASE + name + '.webp" alt="' + esc(alt) + '" width="' + IMG[name][0] + '" height="' + IMG[name][1] + '" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
