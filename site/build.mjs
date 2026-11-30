@@ -25,7 +25,8 @@ const config = {
   appVersion: target === 'android' ? (process.env.APP_VERSION || pkg.version) : undefined,
   turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || '',
   reports: process.env.REPORTS_ENABLED === 'true',
-  analytics: process.env.ANALYTICS_PROVIDER ? { provider: process.env.ANALYTICS_PROVIDER, id: process.env.ANALYTICS_ID || '' } : null
+  // Vercel Web Analytics by default (no cookie); ANALYTICS_PROVIDER=none turns measurement off.
+  analytics: (process.env.ANALYTICS_PROVIDER || 'vercel') === 'none' ? null : { provider: process.env.ANALYTICS_PROVIDER || 'vercel', id: process.env.ANALYTICS_ID || 'auto' }
 };
 
 const i18nSrc = read('src/i18n.js') + '\n' + read('src/i18n-v3.js') + '\n' + read('src/i18n-v4.js') + '\n' + read('src/i18n-v5.js') + '\n' + read('src/i18n-v6.js') + '\n' + read('src/i18n-v7.js') + '\n' + read('src/i18n-seo.js') + '\n' + read('src/i18n-guides.js') + '\n' + read('src/i18n-v8.js') + '\n' + read('src/i18n-v9.js') + '\n' + read('src/i18n-v10.js');
@@ -57,8 +58,13 @@ for (const lang of ['en', 'fr']) for (const a of INSIGHTS) I18N[lang].seo['insig
 parts.push(`const INSIGHTS = ${JSON.stringify(INSIGHTS)};`, `for (const a of INSIGHTS) { I18N.en.seo['insights/' + a.slug] = [a.title.en + ' · Djalumo Agro', a.summary.en]; I18N.fr.seo['insights/' + a.slug] = [a.title.fr + ' · Djalumo Agro', a.summary.fr]; }`);
 parts.push(read('src/viz.js'), read('src/planner.js'), read('src/report.js'), read('src/world.js'), read('src/field.js'), read('src/guides.js'), read('src/insights.js'), read('src/pages.js'));
 if (target === 'android') parts.push(read('src/app.js'));
-const js = '(function(){\n' + parts.join('\n') + '\n})();';
-const css = read('src/styles.css') + (target === 'android' ? '\n' + read('src/app.css') : '');
+// Minified with esbuild: identifiers shortened, comments and spaces removed; the text of the page stays in UTF-8.
+const esbuild = createRequire(import.meta.url)('esbuild');
+// Only the public website is minified; the application and the artifact read their bundle from local files.
+const minify = target === 'production';
+const jsSrc = '(function(){\n' + parts.join('\n') + '\n})();', cssSrc = read('src/styles.css') + (target === 'android' ? '\n' + read('src/app.css') : '');
+const js = minify ? esbuild.transformSync(jsSrc, { minify: true, target: 'es2020', legalComments: 'none', charset: 'utf8' }).code : jsSrc;
+const css = minify ? esbuild.transformSync(cssSrc, { loader: 'css', minify: true, legalComments: 'none', charset: 'utf8' }).code : cssSrc;
 const template = read('template.html');
 
 const ROUTES = ['home', 'planner', 'field', 'platform', 'intelligence', 'solutions', 'data', 'impact', 'about', 'contact', 'demo', 'offers', 'newsletter', 'privacy', 'terms', 'crops', ...Object.keys(kb.crops).map((id) => 'crops/' + id), 'insights', ...INSIGHTS.map((a) => 'insights/' + a.slug)];

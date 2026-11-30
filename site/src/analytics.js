@@ -9,6 +9,16 @@
     load('https://plausible.io/js/script.manual.js', { 'data-domain': A.id });
     window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
     analytics.use({ track: e => window.plausible(e.name === 'page_view' ? 'pageview' : e.name, { props: Object.assign({ lang: e.lang, page: e.page }, e.props) }) });
+  } else if (A.provider === 'vercel') {
+    // Vercel Web Analytics: no cookie and no personal data. Page views are sent by hand because the site changes page
+    // without reloading; custom events are kept to the few that measure a conversion.
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    load('/_vercel/insights/script.js', { 'data-sdkn': '@vercel/analytics', 'data-sdkv': '2.0.1', 'data-disable-auto-track': '1' });
+    const KEEP = ['cta_click', 'form_submitted', 'report_request', 'planner_run', 'language_change'];
+    analytics.use({ track: e => {
+      if (e.name === 'page_view') window.va('pageview', { route: location.pathname, path: location.pathname });
+      else if (KEEP.includes(e.name)) window.va('event', { name: e.name, data: Object.assign({ lang: e.lang, page: e.page }, e.props) });
+    } });
   } else if (A.provider === 'ga4') {
     load('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(A.id));
     window.dataLayer = window.dataLayer || [];

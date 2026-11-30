@@ -22,3 +22,16 @@
     footer: { follow: 'Suivre sur LinkedIn' }
   });
 })();
+
+/* ---------- Audience measurement: Vercel Web Analytics, without cookies, announced in the privacy policy ---------- */
+(function () {
+  const set = (lang, updated, title, text) => {
+    const P = I18N[lang].privacy;
+    I18N[lang].privacy = Object.assign({}, P, { updated, body: P.body.map((b) => (b[0] === title ? [title, text] : b)) });
+  };
+  set('en', 'Last updated 30 November 2026', 'Cookies and analytics',
+    'This site sets no tracking cookies. Visits are counted with Vercel Web Analytics, which uses no cookie and stores no personal data: it records the page viewed, the referring site, the country and the type of device, as anonymous totals, so that we know which pages are read and where readers come from. Your language choice may be remembered in your own browser.');
+  set('fr', 'Dernière mise à jour le 30 novembre 2026', 'Cookies et mesure d’audience',
+    'Ce site ne dépose aucun cookie de suivi. Les visites sont comptées avec Vercel Web Analytics, qui n’utilise aucun cookie et ne conserve aucune donnée personnelle : il enregistre la page vue, le site d’origine, le pays et le type d’appareil, en totaux anonymes, pour savoir quelles pages sont lues et d’où viennent les lecteurs. Votre choix de langue peut être mémorisé dans votre propre navigateur.');
+})();
+

@@ -9,8 +9,9 @@ const liBtn = (label, cls, where) => '<a class="btn btn-li ' + (cls || 'btn-ghos
 const insImg = (a, eager) => '<img src="' + IMG_BASE + 'insights/' + a.slug + '.webp" alt="' + esc(a.title[LANG]) + '" width="864" height="1080" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
 const insMeta = (a) => '<p class="ins-meta"><span>' + esc(a.rubric[LANG]) + '</span><span aria-hidden="true"> · </span><time datetime="' + a.date + '">' + esc(insDate(a.date)) + '</time></p>';
 
+const insThumb = (a) => '<img src="' + IMG_BASE + 'insights/' + a.slug + '-share.jpg" alt="" width="1200" height="627" loading="lazy" decoding="async">';
 function insCard(a) {
-  return '<a class="ins-card" href="' + insHref(a) + '"><figure class="ins-thumb">' + insImg(a) + '</figure><div class="ins-body">' + insMeta(a) +
+  return '<a class="ins-card" href="' + insHref(a) + '"><figure class="ins-thumb">' + insThumb(a) + '</figure><div class="ins-body">' + insMeta(a) +
     '<h3>' + esc(a.title[LANG]) + '</h3><p>' + esc(a.summary[LANG]) + '</p><span class="glink">' + esc(L().insights.read) + ARROW + '</span></div></a>';
 }
 

@@ -35,7 +35,7 @@ function worldHeroHTML(withDemo) {
     '<div class="map-ctrl"><button type="button" data-z="in" aria-label="' + esc(Wd.zoomIn) + '">+</button><button type="button" data-z="out" aria-label="' + esc(Wd.zoomOut) + '">−</button><button type="button" data-z="reset" aria-label="' + esc(Wd.reset) + '"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5V2h3M12 9v3H9M9 2h3v3M5 12H2V9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>' +
     '<div class="wm-legend" aria-hidden="true"><span><i class="lz"></i>' + esc(Wd.legend.zone) + '</span><span><i class="lp"></i>' + esc(Wd.legend.port) + '</span><span><i class="lt"></i>' + esc(Wd.legend.today) + '</span><span><i class="lx"></i>' + esc(Wd.legend.target) + '</span></div></div>' +
     '<aside class="wm-side"><div class="wm-side-h"><h3>' + esc(Wd.sideH) + '</h3><p>' + esc(Wd.sideP) + '</p></div><div class="wm-groups" role="group" aria-label="' + esc(Wd.sideH) + '">' + groups + '</div></aside></div>' +
-    '<div class="wm-foot"><div class="wm-inset" data-wm-inset><h5>' + esc(Wd.insetH) + '</h5></div><div class="wm-detcol"><div class="wm-det" aria-live="polite" data-wm-det></div><p class="wm-note">' + esc(Wd.honest) + '</p></div></div></div>';
+    '<div class="wm-foot"><div class="wm-inset" data-wm-inset><h3>' + esc(Wd.insetH) + '</h3></div><div class="wm-detcol"><div class="wm-det" aria-live="polite" data-wm-det></div><p class="wm-note">' + esc(Wd.honest) + '</p></div></div></div>';
   const facts = '<div class="facts wh-f rv">' + Wd.facts.map(([v, u, l, s, url]) => '<div class="fact"><div class="v">' + esc(v) + '<small>' + esc(u) + '</small></div><p>' + esc(l) + '</p><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s) + ' ↗</a></div>').join('') + '</div>';
   return '<section class="whero"><div class="wrap whero-grid">' + top + map + facts + '</div></section>';
 }
@@ -45,7 +45,7 @@ const isNarrow = () => typeof matchMedia === 'function' && matchMedia('(max-widt
 function teaserHTML() {
   const T = L().home.teaser, D = L().demo, V = IMG_BASE + 'demo/planner-teaser-' + LANG;
   return '<figure class="wh-demo"><a class="whd-media" href="#demo" data-cta="hero_demo" aria-label="' + esc(D.watch) + '">' +
-    '<video autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="' + V + (isNarrow() ? '-m' : '') + '.jpg" aria-label="' + esc(T.aria) + '" data-teaser>' +
+    '<video muted loop playsinline preload="none" disablepictureinpicture poster="' + V + (isNarrow() ? '-m' : '') + '.jpg" aria-label="' + esc(T.aria) + '" data-teaser>' +
     '<source media="(max-width:700px)" src="' + V + '-m.mp4" type="video/mp4"><source src="' + V + '.mp4" type="video/mp4"></video>' +
     '<span class="whd-chip"><i aria-hidden="true"></i>' + esc(T.chip) + '</span></a>' +
     '<figcaption><span><b>' + esc(T.k) + '.</b> ' + esc(T.cap) + '</span><a class="whd-link" href="#demo" data-cta="hero_demo_link">' + esc(D.watch) + ARROW + '</a></figcaption></figure>';
@@ -53,9 +53,10 @@ function teaserHTML() {
 function teaserMount(root) {
   const v = $('[data-teaser]', root);
   if (!v) return () => {};
-  const still = (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
-  if (still) { v.removeAttribute('autoplay'); v.preload = 'none'; v.pause(); return () => {}; }
-  v.muted = true;
+  // Phones, reduced motion and data saving keep the poster: the loop costs 3 MB and the link opens the full demo.
+  const still = isNarrow() || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+  if (still) { v.preload = 'none'; v.pause(); return () => {}; }
+  v.muted = true; v.preload = 'auto';
   const play = () => { const r = v.play(); if (r && r.catch) r.catch(() => {}); };
   if (!('IntersectionObserver' in window)) { play(); return () => {}; }
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else v.pause(); }, { threshold: 0.15 });
@@ -65,7 +66,7 @@ function teaserMount(root) {
 
 function worldDetHTML(g) {
   const Wd = L().world;
-  if (g === 'all') return '<h4>' + esc(Wd.det.all[0]) + '</h4><p>' + esc(Wd.det.all[1]) + '</p><p class="wm-src">' + esc(Wd.hint) + '</p>';
+  if (g === 'all') return '<h3>' + esc(Wd.det.all[0]) + '</h3><p>' + esc(Wd.det.all[1]) + '</p><p class="wm-src">' + esc(Wd.hint) + '</p>';
   const rs = WM_R.filter(r => r[1] === g), st = rs[0][2];
   const rows = rs.map(([k, , , dest]) => {
     const R = GEOW.routes[k];
@@ -74,7 +75,7 @@ function worldDetHTML(g) {
   }).join('');
   const src = (Wd.srcs[g] || []).map(([t, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + ' ↗</a>').join('<br>');
   const sea = rs.some(r => GEOW.routes[r[0]].mode === 'sea');
-  return '<div><span class="badge ' + (st === 'today' ? 'real' : 'plan') + '">' + esc(Wd.status[st]) + '</span></div><h4>' + esc(Wd.det[g][0]) + '</h4><p>' + esc(Wd.det[g][1]) + '</p>' +
+  return '<div><span class="badge ' + (st === 'today' ? 'real' : 'plan') + '">' + esc(Wd.status[st]) + '</span></div><h3>' + esc(Wd.det[g][0]) + '</h3><p>' + esc(Wd.det[g][1]) + '</p>' +
     '<dl class="wm-dl">' + rows + '</dl>' + (sea ? '<p class="wm-src">' + esc(Wd.noteSea) + '</p>' : '') + (src ? '<p class="wm-src"><b>' + esc(Wd.srcL) + '</b><br>' + src + '</p>' : '');
 }
 

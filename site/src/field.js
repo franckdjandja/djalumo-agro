@@ -15,7 +15,7 @@ const fimg = (id, alt, big, eager) => { const p = FP(id); return '<img src="' + 
 function fieldHomeHTML() {
   const F = L().field, C = L().cta;
   const lv = (i) => (i === 4 ? 'var(--crit)' : i === 0 ? 'var(--green)' : 'var(--warn)');
-  const strip = '<div class="fe-strip rv">' + F.timeline.map(([k, per, t, site, res], i) => '<div><span class="k">' + esc(k) + ' · ' + esc(per) + '</span><h4>' + esc(t) + '</h4><p>' + esc(site) + '</p>' + (res ? '<div class="r"><i style="background:' + lv(i) + '"></i>' + esc(res) + '</div>' : '') + '</div>').join('') + '</div>';
+  const strip = '<div class="fe-strip rv">' + F.timeline.map(([k, per, t, site, res], i) => '<div><span class="k">' + esc(k) + ' · ' + esc(per) + '</span><h3>' + esc(t) + '</h3><p>' + esc(site) + '</p>' + (res ? '<div class="r"><i style="background:' + lv(i) + '"></i>' + esc(res) + '</div>' : '') + '</div>').join('') + '</div>';
   const cards = '<div class="plates">' + F.plates.map((pl, i) => {
     const n = i + 1, ids = fieldIds(n);
     return '<a class="pcard rv" href="#field" data-plate="' + n + '"><div class="im">' + fimg(pl.cover, pl.cap + ' ' + pl.panels[FP(pl.cover).panel]) +

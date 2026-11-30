@@ -103,7 +103,7 @@ function plannerFormInner(compact) {
     ? '<div class="f"><span class="lbl">' + esc(P.fieldWork) + '</span><span class="hint">' + esc(P.coverHand) + '</span></div>'
     : '<div class="f"><label for="pl-fw">' + esc(P.fieldWork) + '</label><select class="inp" id="pl-fw">' + ['hand', 'hire'].map(v => '<option value="' + v + '"' + (S.fieldWork === v ? ' selected' : '') + '>' + esc(P.fieldWorkOpts[v]) + '</option>').join('') + '</select><span class="hint">' + esc(P.fieldWorkHint(fmtUnit(mRef))) + '</span></div>' +
       (hire ? '<div class="f"><label for="pl-mq">' + esc(P.quote(curCode())) + '</label><input class="inp tnum" id="pl-mq" inputmode="decimal" autocomplete="off" placeholder="' + esc(priceShown(mRef)) + '" value="' + esc(S.machineQuote ? priceShown(S.machineQuote) : '') + '"><span class="hint">' + esc(P.quoteHint) + '</span></div>' : '');
-  return '<div class="blk-t"><h4>' + esc(P.inputsT) + '</h4></div>' +
+  return '<div class=\"blk-t\"><h3 class=\"bt\">' + esc(P.inputsT) + '</h3></div>' +
     '<div class="row2"><div class="f"><label for="pl-cap">' + esc(P.capital) + '</label><input class="inp tnum" id="pl-cap" inputmode="decimal" autocomplete="off" value="' + esc(nf(S.capital)) + '"><span class="hint">' + esc(P.capitalHint) + '</span></div>' +
     '<div class="f"><label for="pl-cur">' + esc(P.currency) + '</label><select class="inp" id="pl-cur">' + cur + '</select></div></div>' +
     '<div class="f"><span class="lbl" id="pl-mode-l">' + esc(P.approach) + '</span><div class="seg" role="group" aria-labelledby="pl-mode-l"><button type="button" data-pmode="budget" aria-pressed="' + (S.mode === 'budget') + '">' + esc(P.budgetFirst) + '</button><button type="button" data-pmode="crop" aria-pressed="' + (S.mode === 'crop') + '">' + esc(P.areaFirst) + '</button></div></div>' +
@@ -297,7 +297,7 @@ function tabReturn(r) {
   const P = L().planner, sc = r.scenarios, long = r.profile && r.profile !== 'season', pi = prodInfo(PLAN.crop);
   const be = r.breakEven, bePrice = long ? be.pricePerUnit : be.priceXafKg, beUnit = ' ' + P.perUnit(pi.unit);
   if (!r.priceSource) {
-    return '<div class="card"><div class="blk-t"><h4>' + esc(P.breakEvenT) + '</h4></div><dl class="kv2"><dt>' + esc(P.bePrice) + '</dt><dd>' + (bePrice ? esc(fmtUnit(bePrice) + beUnit) : '·') + '</dd><dt>' + esc(long && r.profile === 'orchard' ? P.yieldYear : P.yieldL) + '</dt><dd>' + nf(sc.average.yieldTHa, 1) + ' t/ha</dd></dl><p class="small faint" style="margin-top:10px">' + esc(P.enterPrice) + '</p></div>';
+    return '<div class="card"><div class=\"blk-t\"><h3 class=\"bt\">' + esc(P.breakEvenT) + '</h3></div><dl class="kv2"><dt>' + esc(P.bePrice) + '</dt><dd>' + (bePrice ? esc(fmtUnit(bePrice) + beUnit) : '·') + '</dd><dt>' + esc(long && r.profile === 'orchard' ? P.yieldYear : P.yieldL) + '</dt><dd>' + nf(sc.average.yieldTHa, 1) + ' t/ha</dd></dl><p class="small faint" style="margin-top:10px">' + esc(P.enterPrice) + '</p></div>';
   }
   const max = Math.max(...Object.values(sc).map(s => Math.abs(s.margin)), 1);
   const W = 640, H = 210, X0 = 150, mid = X0 + (W - X0 - 20) / 2, half = (W - X0 - 20) / 2;
@@ -308,8 +308,8 @@ function tabReturn(r) {
   });
   svg += '<text x="' + mid + '" y="' + (H - 4) + '" font-size="10.5" text-anchor="middle" fill="#667E73" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">0</text></svg>';
   return scenarioCards(r) +
-    '<div class="stack" style="--s:12px;margin-top:12px"><div class="card"><div class="blk-t"><h4>' + esc(P.chartMargins) + '</h4><span>' + esc(long ? P.overPlan : P.perSeason) + '</span></div><div class="chart-box nomin" data-ptips>' + svg + '</div></div>' +
-    '<div class="card"><div class="blk-t"><h4>' + esc(P.breakEvenT) + '</h4></div><dl class="kv2"><dt>' + esc(P.beYield) + '</dt><dd>' + (be.yieldTHa ? nf(be.yieldTHa, 1) + ' t/ha' : '·') + '</dd><dt>' + esc(P.bePrice) + '</dt><dd>' + (bePrice ? esc(fmtUnit(bePrice) + beUnit) : '·') + '</dd><dt>' + esc(P.expected) + '</dt><dd>' + fmtCur(r.expectedMargin) + '</dd></dl><p class="small faint" style="margin-top:10px">' + esc(P.expectedNote) + '</p></div></div>' +
+    '<div class="stack" style="--s:12px;margin-top:12px"><div class="card"><div class=\"blk-t\"><h3 class=\"bt\">' + esc(P.chartMargins) + '</h3><span>' + esc(long ? P.overPlan : P.perSeason) + '</span></div><div class="chart-box nomin" data-ptips>' + svg + '</div></div>' +
+    '<div class="card"><div class=\"blk-t\"><h3 class=\"bt\">' + esc(P.breakEvenT) + '</h3></div><dl class="kv2"><dt>' + esc(P.beYield) + '</dt><dd>' + (be.yieldTHa ? nf(be.yieldTHa, 1) + ' t/ha' : '·') + '</dd><dt>' + esc(P.bePrice) + '</dt><dd>' + (bePrice ? esc(fmtUnit(bePrice) + beUnit) : '·') + '</dd><dt>' + esc(P.expected) + '</dt><dd>' + fmtCur(r.expectedMargin) + '</dd></dl><p class="small faint" style="margin-top:10px">' + esc(P.expectedNote) + '</p></div></div>' +
     '<p class="notice" style="margin-top:14px">' + P.scenNote + '</p>';
 }
 
@@ -366,10 +366,10 @@ function tabCashflow(r) {
   if (M.length > 14) {
     const ys = [];
     M.forEach((m, i) => { const k = Math.floor(i / 12); ys[k] = ys[k] || { costs: 0, revenue: 0, cum: 0 }; ys[k].costs += m.costs; ys[k].revenue += m.revenue; ys[k].cum = m.cum; });
-    years = '<h5 class="sub">' + esc(P.yearT) + '</h5><div class="tbl-wrap"><table class="tbl ptbl"><thead><tr><th>' + esc(P.th.year) + '</th><th>' + esc(P.th.costs) + '</th><th>' + esc(P.th.sales) + '</th><th>' + esc(P.th.net) + '</th><th>' + esc(P.th.cum) + '</th></tr></thead><tbody>' +
+    years = '<h4 class=\"sub\">' + esc(P.yearT) + '</h4><div class="tbl-wrap"><table class="tbl ptbl"><thead><tr><th>' + esc(P.th.year) + '</th><th>' + esc(P.th.costs) + '</th><th>' + esc(P.th.sales) + '</th><th>' + esc(P.th.net) + '</th><th>' + esc(P.th.cum) + '</th></tr></thead><tbody>' +
       ys.map((v, k) => '<tr><td>' + esc(P.yearN(k + 1)) + '</td><td class="tnum">' + fmtCur(v.costs) + '</td><td class="tnum">' + fmtCur(v.revenue) + '</td><td class="tnum">' + fmtCur(v.revenue - v.costs) + '</td><td class="tnum">' + fmtCur(v.cum) + '</td></tr>').join('') + '</tbody></table></div>';
   }
-  return (r.priceSource ? '' : '<p class="notice info" style="margin-bottom:12px">' + esc(P.cashNoPrice) + '</p>') + '<div class="card"><div class="blk-t"><h4>' + esc(P.cashT) + '</h4><span>' + esc(P.cashSub) + '</span></div><div class="chart-box nomin" data-ptips>' + svg + '</div>' +
+  return (r.priceSource ? '' : '<p class="notice info" style="margin-bottom:12px">' + esc(P.cashNoPrice) + '</p>') + '<div class="card"><div class=\"blk-t\"><h3 class=\"bt\">' + esc(P.cashT) + '</h3><span>' + esc(P.cashSub) + '</span></div><div class="chart-box nomin" data-ptips>' + svg + '</div>' +
     '<div class="risk-legend"><span><i style="background:#C7893A"></i>' + esc(P.cashOut) + '</span><span><i style="background:#127A5B"></i>' + esc(P.cashIn) + '</span><span><i style="background:#0A3D2E"></i>' + esc(P.cashCum) + '</span></div></div>' +
     '<div class="card">' + kv + '<p class="small faint" style="margin-top:10px">' + esc(P.cashNote) + '</p></div>' + years;
 }
@@ -391,7 +391,7 @@ function tabCompare(r) {
       '<td class="tnum" data-l="' + esc(P.th.breakEven) + '">' + (x.breakEvenPerUnit ? esc(fmtUnit(x.breakEvenPerUnit)) + '<span class="cmp-s">' + esc(P.perUnit(unit)) + '</span>' : '·') + '</td><td data-l="' + esc(P.th.risk) + '"><span class="rkb lv' + riskLvl(x.risk) + '">' + esc(lv[riskLvl(x.risk)]) + '</span><span class="cmp-s">' + esc(monthName(x.bestMonth)) + '</span></td>' +
       '<td class="tnum" data-l="' + esc(P.th.marginMonth) + '">' + (x.marginPerMonth !== null ? '<b style="color:' + (x.marginPerMonth >= 0 ? 'var(--green)' : 'var(--crit)') + '">' + fmtCur(x.marginPerMonth) + '</b>' : '<span class="faint">·</span>') + '</td></tr>';
   }).join('');
-  return systemsCard(r) + '<div class="card"><div class="blk-t"><h4>' + esc(P.compareT) + '</h4><span>' + esc(P.compareSub) + '</span></div></div>' +
+  return systemsCard(r) + '<div class="card"><div class=\"blk-t\"><h3 class=\"bt\">' + esc(P.compareT) + '</h3><span>' + esc(P.compareSub) + '</span></div></div>' +
     '<div class="tbl-wrap"><table class="tbl ptbl cmp"><thead><tr><th>' + esc(P.th.crop) + '<span class="cmp-s">' + esc(P.th.cycle) + '</span></th><th>' + esc(P.th.area) + '<span class="cmp-s">' + esc(P.th.needHa) + '</span></th><th>' + esc(P.th.breakEven) + '</th><th>' + esc(P.th.risk) + '<span class="cmp-s">' + esc(P.th.best) + '</span></th><th>' + esc(P.th.marginMonth) + '</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
     '<p class="small faint" style="margin-top:10px">' + esc(P.compareNote) + '</p>';
 }
@@ -413,7 +413,7 @@ function systemsCard(r) {
       '<td data-l="' + esc(P.th.risk) + '"><span class="rkb lv' + riskLvl(x.risk) + '">' + esc(lv[riskLvl(x.risk)]) + '</span><span class="cmp-s">' + esc(monthName(x.bestMonth)) + '</span></td>' +
       '<td class="tnum" data-l="' + esc(P.th.margin) + '">' + (!off && x.margin !== null ? '<b style="color:' + (x.margin >= 0 ? 'var(--green)' : 'var(--crit)') + '">' + fmtCur(x.margin) + '</b><span class="cmp-s">' + esc(pct(x.roi)) + '</span>' : '<span class="faint">·</span>') + '</td></tr>';
   }).join('');
-  return '<div class="card"><div class="blk-t"><h4>' + esc(P.systemsT) + '</h4><span>' + esc(P.systemsSub(PLAN.mode)) + '</span></div></div>' +
+  return '<div class="card"><div class=\"blk-t\"><h3 class=\"bt\">' + esc(P.systemsT) + '</h3><span>' + esc(P.systemsSub(PLAN.mode)) + '</span></div></div>' +
     '<div class="tbl-wrap"><table class="tbl ptbl cmp"><thead><tr><th>' + esc(P.th.system) + '</th><th>' + esc(P.th.area) + '<span class="cmp-s">' + esc(PLAN.mode === 'crop' ? P.th.capitalNeed : P.k.budget) + '</span></th><th>' + esc(P.th.yieldAvg) + '</th><th>' + esc(P.th.breakEven) + '</th><th>' + esc(P.th.risk) + '<span class="cmp-s">' + esc(P.th.best) + '</span></th><th>' + esc(P.th.margin) + '</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
     '<p class="small faint" style="margin:10px 0 18px">' + esc(P.systemsNote) + '</p>';
 }
@@ -421,7 +421,7 @@ function systemsCard(r) {
 function tabItinerary(r) {
   const P = L().planner, phases = {};
   r.itinerary.forEach(s => { (phases[s.phase] = phases[s.phase] || []).push(s); });
-  return '<div class="itin">' + Object.keys(phases).map(ph => '<section><h5>' + esc(tl(KB.phases[ph])) + '</h5>' + phases[ph].map(s => '<article class="it"><div class="it-d mono">' + esc(fmtDateS(s.from) + (s.to - s.from > 864e5 ? ' → ' + fmtDateS(s.to) : '')) + (s.occurrences > 1 ? '<span class="it-o">' + esc(P.occurrences(s.occurrences, s.every)) + '</span>' : '') + '</div><div><h6>' + esc(tl(s.label)) + '</h6><p>' + esc(tl(s.detail)) + '</p>' +
+  return '<div class="itin">' + Object.keys(phases).map(ph => '<section><h4>' + esc(tl(KB.phases[ph])) + '</h4>' + phases[ph].map(s => '<article class="it"><div class="it-d mono">' + esc(fmtDateS(s.from) + (s.to - s.from > 864e5 ? ' → ' + fmtDateS(s.to) : '')) + (s.occurrences > 1 ? '<span class="it-o">' + esc(P.occurrences(s.occurrences, s.every)) + '</span>' : '') + '</div><div><h6>' + esc(tl(s.label)) + '</h6><p>' + esc(tl(s.detail)) + '</p>' +
     (s.harvest && r.profile === 'orchard' ? '<p class="small faint">' + esc(P.harvestShare(nf(s.share * 100, 0))) + '</p>' : '') +
     (s.inputs.length ? '<ul class="it-in">' + s.inputs.map(i => '<li><span>' + esc(tl(i.label)) + (i.apps > 1 ? ' <span class="faint">· ' + esc(P.apps(i.apps)) + '</span>' : '') + '</span><b class="tnum">' + fmtQty(i.qty, i.unit) + '</b></li>').join('') + '</ul>' : '') +
     (s.labourDays ? '<p class="small faint">' + esc(P.labourDays(nf(s.labourDays, s.labourDays < 10 ? 1 : 0), Number(s.labourDays.toFixed(s.labourDays < 10 ? 1 : 0)))) + '</p>' : '') + '<p class="small faint">' + srcLinks(s.src) + '</p></div></article>').join('') + '</section>').join('') + '</div>';
@@ -455,8 +455,8 @@ function tabWater(r) {
     '<div class="rk"><div class="rk-h"><span>' + esc(P.riskNames.context) + '</span><b>' + esc(P.check) + '</b></div><p>' + esc(P.riskText.context) + '</p></div></div>';
   const win = '<div class="wins" role="group" aria-label="' + esc(P.windowsT) + '">' + r.windows.map(w => '<button type="button" data-pwin="' + w.month + '" class="win lv' + Math.min(2, Math.floor(w.risk.score / 2)) + (w.month === r.bestMonth ? ' best' : '') + (new Date(PLAN.start + 'T00:00:00Z').getUTCMonth() === w.month ? ' cur' : '') + '" title="' + esc(monthName(w.month) + ' · ' + P.riskScore + ' ' + w.risk.score + '/8') + '"><span>' + esc(monthName(w.month, 'short')) + '</span><small>' + w.risk.score + '</small></button>').join('') + '</div><p class="small muted" style="margin-top:8px">' + esc(P.bestLine(monthLow(r.bestMonth))) + '</p>';
   const wl = (r.water.grossM3 > 0 ? '<p class="small muted">' + esc(P.waterVolume(nf(r.water.grossM3, 0), nf(r.water.balance.deficit, 0))) + '</p>' : '') + (r.cover && r.cover.rainFactor === 0 ? '<p class="small muted">' + esc(P.waterRoof) + '</p>' : '');
-  return '<div class="card"><div class="blk-t"><h4>' + esc(P.waterChart) + '</h4><span>' + esc(long ? P.waterSubLong : P.waterSub) + '</span></div><div class="chart-box nomin" data-ptips>' + svg + '</div><div class="risk-legend"><span><i style="background:#127A5B"></i>' + esc(P.cropNeed) + '</span><span><i style="background:#2B7A8F"></i>' + esc(P.rainEff) + '</span></div>' + wl + '</div>' +
-    '<h5 class="sub">' + esc(P.risksT) + '</h5>' + risks + '<h5 class="sub">' + esc(P.windowsT) + '</h5>' + win;
+  return '<div class="card"><div class=\"blk-t\"><h3 class=\"bt\">' + esc(P.waterChart) + '</h3><span>' + esc(long ? P.waterSubLong : P.waterSub) + '</span></div><div class="chart-box nomin" data-ptips>' + svg + '</div><div class="risk-legend"><span><i style="background:#127A5B"></i>' + esc(P.cropNeed) + '</span><span><i style="background:#2B7A8F"></i>' + esc(P.rainEff) + '</span></div>' + wl + '</div>' +
+    '<h4 class=\"sub\">' + esc(P.risksT) + '</h4>' + risks + '<h4 class=\"sub\">' + esc(P.windowsT) + '</h4>' + win;
 }
 
 function srcLinks(ids) {
@@ -476,7 +476,7 @@ function tabSources(r) {
   const list = Array.from(used).filter(id => KB.sources[id]).sort((a, b) => { const x = key(a), y = key(b); return x[0] === y[0] ? x[1] - y[1] : (x[0] < y[0] ? -1 : 1); }).map(id => { const s = KB.sources[id]; return '<li><span class="mono faint">[' + esc(id) + ']</span> ' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + ' ↗</a>' : esc(s.title)) + (s.publisher ? ' <span class="faint">· ' + esc(s.publisher) + (s.year ? ', ' + s.year : '') + '</span>' : '') + '</li>'; }).join('');
   const assume = (KB.assumptions || []).map(a => '<li>' + esc(tl(a)) + '</li>').join('');
   return '<p class="small muted" style="margin-bottom:10px">' + esc(P.dataAsOf(fmtDateS(new Date(KB.built + 'T00:00:00Z')))) + '</p><div class="tbl-wrap"><table class="tbl ptbl"><thead><tr><th>' + esc(P.th.block) + '</th><th>' + esc(P.th.conf) + '</th><th>' + esc(P.th.note) + '</th></tr></thead><tbody>' + conf + '</tbody></table></div>' +
-    '<h5 class="sub">' + esc(P.assumptionsT) + '</h5><ul class="list-check">' + assume + '</ul><h5 class="sub">' + esc(P.sourcesT) + '</h5><ol class="srcs">' + list + '</ol>';
+    '<h4 class=\"sub\">' + esc(P.assumptionsT) + '</h4><ul class="list-check">' + assume + '</ul><h4 class=\"sub\">' + esc(P.sourcesT) + '</h4><ol class="srcs">' + list + '</ol>';
 }
 
 function plannerInput() {

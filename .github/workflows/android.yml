@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      APP_SITE_URL: ${{ vars.APP_SITE_URL || 'https://djalumo-agro.vercel.app' }}
+      APP_SITE_URL: ${{ vars.APP_SITE_URL || 'https://agro.djalumo.com' }}
       TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
       APP_VERSION_CODE: ${{ github.run_number }}
       HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}

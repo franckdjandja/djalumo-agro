@@ -3,7 +3,7 @@ const CM_I = GEO.countries.findIndex(c => c.id === '120');
 const PLAN_I = ['646', '404'].map(id => GEO.countries.findIndex(c => c.id === id));
 const ISO2 = { '716': 'ZW', '894': 'ZM', '800': 'UG', '788': 'TN', '768': 'TG', '834': 'TZ', '748': 'SZ', '728': 'SS', '729': 'SD', '710': 'ZA', '706': 'SO', '694': 'SL', '690': 'SC', '686': 'SN', '678': 'ST', '646': 'RW', '566': 'NG', '562': 'NE', '516': 'NA', '508': 'MZ', '504': 'MA', '732': 'EH', '480': 'MU', '478': 'MR', '466': 'ML', '454': 'MW', '450': 'MG', '434': 'LY', '430': 'LR', '426': 'LS', '404': 'KE', '624': 'GW', '324': 'GN', '288': 'GH', '270': 'GM', '266': 'GA', '231': 'ET', '232': 'ER', '226': 'GQ', '818': 'EG', '262': 'DJ', '384': 'CI', '180': 'CD', '178': 'CG', '174': 'KM', '148': 'TD', '140': 'CF', '132': 'CV', '120': 'CM', '108': 'BI', '854': 'BF', '072': 'BW', '204': 'BJ', '024': 'AO', '012': 'DZ' };
 const cName = i => { const c = GEO.countries[i]; const code = ISO2[c.id]; return code ? countryName(code) : c.name; };
-const tip = (box) => { let t = box.querySelector('.tt'); if (!t) { t = D.createElement('div'); t.className = 'tt'; t.setAttribute('role', 'tooltip'); box.appendChild(t); } return t; };
+const tip = (box) => { let t = box.querySelector('.tt'); if (!t) { t = D.createElement('div'); t.className = 'tt'; t.setAttribute('aria-hidden', 'true'); box.appendChild(t); } return t; };
 const placeTip = (t, box, cx, cy, html) => {
   t.innerHTML = html; t.classList.add('on');
   const r = box.getBoundingClientRect(); const tw = t.offsetWidth, th = t.offsetHeight;
@@ -72,7 +72,7 @@ function mapMount(root) {
     if (i == null || i < 0) { info.innerHTML = '<p class="faint small">' + esc(M.select) + '</p>'; return; }
     const st = status(i), bad = st === 'pilot' ? 'real' : st === 'plan' ? 'plan' : '';
     const stl = st === 'pilot' ? M.stPilot : st === 'plan' ? M.stPlan : M.stPublic;
-    info.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h4>' + esc(cName(i)) + '</h4><span class="badge ' + bad + '">' + esc(stl) + '</span></div><dl class="kv">' +
+    info.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>' + esc(cName(i)) + '</h3><span class="badge ' + bad + '">' + esc(stl) + '</span></div><dl class="kv">' +
       '<dt>' + esc(M.kField) + '</dt><dd>' + esc(st === 'pilot' ? M.fieldCm : M.fieldNone) + '</dd>' +
       '<dt>' + esc(M.kPublic) + '</dt><dd>' + esc(M.publicLayers) + '</dd>' +
       '<dt>' + esc(M.kNext) + '</dt><dd>' + esc(st === 'pilot' ? M.nextCm : st === 'plan' ? M.nextPlan : M.nextNone) + '</dd></dl>';
@@ -243,7 +243,7 @@ function archMount(root) {
     svg.innerHTML = s;
     $$('[data-node]', box).forEach(n => { n.style.opacity = rel.has(n.dataset.node) ? '1' : '.45'; n.setAttribute('aria-pressed', String(n.dataset.node === ARCH_SEL)); });
     const nd = A.nodes[ARCH_SEL];
-    det.innerHTML = '<div><div class="fx-k">' + esc(L().intel.cols[ARCH_COLS.findIndex(c => c.includes(ARCH_SEL))]) + '</div><h4 style="margin-top:6px">' + esc(nd[0]) + '</h4><span class="badge ' + (nd[2] === L().badge.now ? 'real' : 'plan') + '" style="margin-top:10px">' + esc(A.rel + ' · ' + nd[2]) + '</span></div><p class="muted">' + esc(nd[1]) + '</p>';
+    det.innerHTML = '<div><div class="fx-k">' + esc(L().intel.cols[ARCH_COLS.findIndex(c => c.includes(ARCH_SEL))]) + '</div><h3 style=\"margin-top:6px\">' + esc(nd[0]) + '</h3><span class="badge ' + (nd[2] === L().badge.now ? 'real' : 'plan') + '" style="margin-top:10px">' + esc(A.rel + ' · ' + nd[2]) + '</span></div><p class="muted">' + esc(nd[1]) + '</p>';
   }
   box.addEventListener('click', e => { const n = e.target.closest('[data-node]'); if (!n) return; ARCH_SEL = n.dataset.node; draw(); analytics.track('arch_select', { node: ARCH_SEL }); });
   const ro = new ResizeObserver(() => draw()); ro.observe(box);

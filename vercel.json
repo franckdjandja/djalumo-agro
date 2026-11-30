@@ -4,6 +4,19 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "djalumo-agro.vercel.app"
+        }
+      ],
+      "destination": "https://agro.djalumo.com/$1",
+      "permanent": true
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "veille-data": false,
