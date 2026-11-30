@@ -1017,3 +1017,5 @@ h1[tabindex]:focus{outline:none}
 /* Card titles are h3 under their section's h2; they keep the compact size of the former h4. */
 .blk-t h3.bt{font-size:16px;font-weight:600;letter-spacing:-.015em}
 .mile h3{font-size:18px;margin-top:3px}
+/* While a page's data loads, the page on screen stays, dimmed slightly. */
+html.data-wait #main{opacity:.72;transition:opacity .2s .15s}

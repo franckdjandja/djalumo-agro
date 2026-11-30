@@ -303,6 +303,18 @@ const Router = {
     const raw = PATH_MODE ? (location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/^fr(\/|$)/, '').replace(/^index$/, '') || 'home') : (location.hash || '#home').slice(1).split(/[?&]/)[0];
     if (!PATH_MODE && raw === 'main') { const m = D.getElementById('main'); if (m) m.focus(); history.replaceState(null, '', '#' + (Router.current || 'home')); return; }
     const key = raw === '' ? 'home' : (PAGES[raw] && raw !== 'nf' ? raw : 'nf');
+    // A page that draws a map or runs the planner waits for its data; the page on screen stays until then.
+    const tok = Router.tok = (Router.tok || 0) + 1, needs = needsOf(key);
+    if (needs.length) {
+      const ready = needData(needs);
+      if (needs.some(k => !dataReady(k))) {
+        D.documentElement.classList.add('data-wait');
+        ready.then(() => { if (tok === Router.tok) Router.render(initial, keepScroll); })
+          .catch(() => { if (tok === Router.tok && !initial) location.reload(); })
+          .finally(() => D.documentElement.classList.remove('data-wait'));
+        return;
+      }
+    }
     Router.cleanups.forEach(f => { try { f && f(); } catch (e) { /* cleanup */ } }); Router.cleanups = []; lazy.length = 0;
     Router.current = key;
     const main = D.getElementById('main'), P = PAGES[key];

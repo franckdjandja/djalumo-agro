@@ -1,6 +1,7 @@
 /* ---------- Visual systems: hero signal map, geographic map, planner, charts, architecture ---------- */
-const CM_I = GEO.countries.findIndex(c => c.id === '120');
-const PLAN_I = ['646', '404'].map(id => GEO.countries.findIndex(c => c.id === id));
+// Cameroon (pilot) and Rwanda and Kenya (planned): their positions in GEO, known once the map data is loaded.
+let CM_I = -1, PLAN_I = [];
+const geoIdx = () => { if (CM_I < 0 && GEO) { CM_I = GEO.countries.findIndex(c => c.id === '120'); PLAN_I = ['646', '404'].map(id => GEO.countries.findIndex(c => c.id === id)); if (MAP_STATE.sel < 0) MAP_STATE.sel = CM_I; } };
 const ISO2 = { '716': 'ZW', '894': 'ZM', '800': 'UG', '788': 'TN', '768': 'TG', '834': 'TZ', '748': 'SZ', '728': 'SS', '729': 'SD', '710': 'ZA', '706': 'SO', '694': 'SL', '690': 'SC', '686': 'SN', '678': 'ST', '646': 'RW', '566': 'NG', '562': 'NE', '516': 'NA', '508': 'MZ', '504': 'MA', '732': 'EH', '480': 'MU', '478': 'MR', '466': 'ML', '454': 'MW', '450': 'MG', '434': 'LY', '430': 'LR', '426': 'LS', '404': 'KE', '624': 'GW', '324': 'GN', '288': 'GH', '270': 'GM', '266': 'GA', '231': 'ET', '232': 'ER', '226': 'GQ', '818': 'EG', '262': 'DJ', '384': 'CI', '180': 'CD', '178': 'CG', '174': 'KM', '148': 'TD', '140': 'CF', '132': 'CV', '120': 'CM', '108': 'BI', '854': 'BF', '072': 'BW', '204': 'BJ', '024': 'AO', '012': 'DZ' };
 const cName = i => { const c = GEO.countries[i]; const code = ISO2[c.id]; return code ? countryName(code) : c.name; };
 const tip = (box) => { let t = box.querySelector('.tt'); if (!t) { t = D.createElement('div'); t.className = 'tt'; t.setAttribute('aria-hidden', 'true'); box.appendChild(t); } return t; };
@@ -14,8 +15,9 @@ const placeTip = (t, box, cx, cy, html) => {
 };
 
 /* ---------- Geographic intelligence map ---------- */
-const MAP_STATE = { layers: { public: true, pilot: true, plan: true }, sel: CM_I };
+const MAP_STATE = { layers: { public: true, pilot: true, plan: true }, sel: -1 };
 function mapHTML() {
+  geoIdx();
   const M = L().map;
   const opts = GEO.countries.map((c, i) => [i, cName(i)]).sort((a, b) => a[1].localeCompare(b[1], LANG))
     .map(([i, n]) => '<option value="' + i + '"' + (MAP_STATE.sel === i ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
@@ -27,6 +29,7 @@ function mapHTML() {
     '<div class="info" aria-live="polite" data-info></div><p class="small faint">' + esc(M.hint) + '</p></div></div>';
 }
 function mapMount(root) {
+  geoIdx();
   const M = L().map, stage = $('[data-stage]', root), info = $('[data-info]', root), G = GEO;
   const NS = 'http://www.w3.org/2000/svg';
   let vb = { x: 0, y: 0, w: G.W, h: G.H }, anim = 0;

@@ -56,7 +56,7 @@ function teaserMount(root) {
   // Phones, reduced motion and data saving keep the poster: the loop costs 3 MB and the link opens the full demo.
   const still = isNarrow() || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
   if (still) { v.preload = 'none'; v.pause(); return () => {}; }
-  v.muted = true; v.preload = 'auto';
+  v.muted = true;
   const play = () => { const r = v.play(); if (r && r.catch) r.catch(() => {}); };
   if (!('IntersectionObserver' in window)) { play(); return () => {}; }
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else v.pause(); }, { threshold: 0.15 });

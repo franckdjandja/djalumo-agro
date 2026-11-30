@@ -34,11 +34,38 @@ const I18N = vm.runInNewContext(i18nSrc + ';I18N');
 const geo = JSON.parse(read('geo.json'));
 const geoWorld = JSON.parse(read('geo-world.json'));
 const photos = JSON.parse(read('data/photos.json'));
-const parts = ['"use strict";', `const AF_TARGET = ${JSON.stringify(target)};`, target !== 'artifact' ? `window.AF_CONFIG = ${JSON.stringify(config)};` : '', i18nSrc, `const GEO = ${JSON.stringify(geo)};`, `const GEOW = ${JSON.stringify(geoWorld)};`, `const PHOTOS = ${JSON.stringify(photos)};`, read('src/core.js')];
-if (target === 'production') parts.push(read('src/analytics.js'));
-// Season Plan engine v2 and its knowledge base (data with source ids), isolated in their own scope
+// Season Plan knowledge base (data with source ids); the engine follows in its own scope.
 const kb = JSON.parse(read('data/kb.json'));
-parts.push(`const KB = ${JSON.stringify(kb, (k, v) => (k === 'basis' ? undefined : v))};`, `const AFEngine = (function () { const module = undefined;\n${read('src/engine.cjs')}\nreturn AFEngine; })();`);
+/*
+ * The two maps and the knowledge base weigh 615 KB. On the public website they are separate files, fetched only by
+ * the pages that draw them (PAGE_NEEDS); the application and the artifact keep everything inline to work offline.
+ */
+const split = target === 'production';
+const DATA = { geo: JSON.stringify(geo), geow: JSON.stringify(geoWorld), kb: JSON.stringify(kb, (k, v) => (k === 'basis' ? undefined : v)) };
+const dataFile = Object.fromEntries(Object.entries(DATA).map(([k, v]) => [k, `${k}.${crypto.createHash('sha256').update(v).digest('hex').slice(0, 10)}.json`]));
+const PAGE_NEEDS = { home: ['kb', 'geow'], planner: ['kb'], crops: ['kb'], data: ['geo'] };
+const needsOf = (k) => PAGE_NEEDS[k] || (k.startsWith('crops/') ? ['kb'] : []);
+const dataSrc = (split ? 'let GEO = null, GEOW = null, KB = null;' : `let GEO = ${DATA.geo}, GEOW = ${DATA.geow}, KB = ${DATA.kb};`) + `
+const PAGE_NEEDS = ${JSON.stringify(PAGE_NEEDS)};
+const DJ_DATA_URL = ${split ? JSON.stringify(Object.fromEntries(Object.entries(dataFile).map(([k, f]) => [k, '/assets/' + f]))) : 'null'};
+const needsOf = (k) => PAGE_NEEDS[k] || (k.indexOf('crops/') === 0 ? ['kb'] : []);
+const dataReady = (k) => (k === 'geo' ? GEO : k === 'geow' ? GEOW : KB) !== null;
+const dataSet = (k, d) => { if (k === 'geo') GEO = d; else if (k === 'geow') GEOW = d; else KB = d; };
+const dataLoading = {};
+/* Resolves once every data set in keys is in memory: given by the build (window.__DJ_DATA), or fetched once. */
+function needData(keys) {
+  const pre = window.__DJ_DATA || {};
+  return Promise.all(keys.map((k) => {
+    if (dataReady(k)) return true;
+    if (pre[k]) { dataSet(k, pre[k]); return true; }
+    if (!DJ_DATA_URL) return true;
+    return dataLoading[k] || (dataLoading[k] = fetch(DJ_DATA_URL[k]).then((r) => { if (!r.ok) throw new Error('data ' + k); return r.json(); })
+      .then((d) => { dataSet(k, d); return true; }).catch((e) => { delete dataLoading[k]; throw e; }));
+  }));
+}`;
+const parts = ['"use strict";', `const AF_TARGET = ${JSON.stringify(target)};`, target !== 'artifact' ? `window.AF_CONFIG = ${JSON.stringify(config)};` : '', i18nSrc, dataSrc, `const PHOTOS = ${JSON.stringify(photos)};`, read('src/core.js')];
+if (target === 'production') parts.push(read('src/analytics.js'));
+parts.push(`const AFEngine = (function () { const module = undefined;\n${read('src/engine.cjs')}\nreturn AFEngine; })();`);
 const GUIDES = guideData();
 const guideSeo = { en: {}, fr: {} };
 for (const lang of ['en', 'fr']) {
@@ -133,7 +160,9 @@ function page(k, assets, lang = 'en', body) {
       `<meta property="og:image" content="${share}">`, `<meta property="og:image:type" content="image/${art ? 'jpeg' : 'png'}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="627">',
       `<meta property="og:image:alt" content="${attr(art ? art.title[lang] : lang === 'fr' ? 'Djalumo Agro, intelligence agricole pour l’Afrique' : 'Djalumo Agro, agricultural decision intelligence for Africa')}">`, `<meta name="twitter:image" content="${share}">`, ...(art ? [`<meta property="article:published_time" content="${art.date}">`] : []),
       '<link rel="icon" href="/favicon.ico" sizes="48x48">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="manifest" href="/manifest.webmanifest">',
-      `<link rel="stylesheet" href="/assets/${assets.css}">`, `<script defer src="/assets/${assets.js}"></script>`].join('\n');
+      `<link rel="stylesheet" href="/assets/${assets.css}">`, `<script defer src="/assets/${assets.js}"></script>`,
+      // The data a page draws is fetched alongside its script, not after it.
+      ...needsOf(k).map((d) => `<link rel="preload" href="/assets/${dataFile[d]}" as="fetch" type="application/json" crossorigin="anonymous">`)].join('\n');
     html = html.replace('<html lang="en">', `<html lang="${lang}">`)
       .replace(/<title>[^<]*<\/title>/, `<title>${attr(titleOf(k, lang))}</title>`)
       .replace(/(<meta name="description" content=")[^"]*(">)/, `$1${attr(descOf(k, lang))}$2`)
@@ -161,6 +190,7 @@ function page(k, assets, lang = 'en', body) {
 }
 
 /** Renders a page with the site's own script in a simulated browser and returns the header, page and footer HTML. */
+const PRE_DATA = { geo, geow: geoWorld, kb: JSON.parse(DATA.kb) };
 async function prerender(html, url) {
   const { JSDOM, VirtualConsole } = await import('jsdom');
   const dom = new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
@@ -177,6 +207,7 @@ async function prerender(html, url) {
   w.SVGElement.prototype.getTotalLength = () => 0;
   w.SVGElement.prototype.getPointAtLength = () => ({ x: 0, y: 0 });
   w.SVGElement.prototype.getScreenCTM = () => null;
+  w.__DJ_DATA = PRE_DATA;
   w.eval(js);
   await new Promise((r) => setTimeout(r, 30));
   // Large drawings such as the world map are left to the script: they add weight and no text.
@@ -303,6 +334,7 @@ if (target === 'android') {
   const assets = { js: `app.${h(js)}.js`, css: `app.${h(css)}.css` };
   fs.writeFileSync(path.join(out, 'assets', assets.js), js);
   fs.writeFileSync(path.join(out, 'assets', assets.css), css);
+  for (const [k, f] of Object.entries(dataFile)) fs.writeFileSync(path.join(out, 'assets', f), DATA[k]);
   // Every page exists in English at /page and in French at /fr/page, with its text already written in the HTML.
   fs.mkdirSync(path.join(out, 'fr'), { recursive: true });
   let prerendered = 0;
