@@ -36,7 +36,7 @@ jobs:
           [ "$bad" = "0" ] && echo "::notice title=sitemap::all $total pages answer 200" || fail=1
           # Script, style sheet, robots and the demonstration videos
           curl -s "$SITE/" > home.html
-          for a in $(grep -o '/assets/[^"]*\.\(js\|css\)' home.html | sort -u) /robots.txt /img/demo/planner-demo-en.mp4 /img/demo/planner-demo-fr-m.mp4 /img/demo/planner-teaser-fr.mp4; do
+          for a in $(grep -o '"/assets/[^"]*\.\(js\|css\|json\)"' home.html | tr -d '"' | sort -u) $(curl -s "$SITE/about" | grep -o '"/assets/geow[^"]*\.json"' | tr -d '"') /fonts/manrope-700.woff2 /robots.txt /img/demo/planner-demo-en.mp4 /img/demo/planner-demo-fr-m.mp4 /img/demo/planner-teaser-fr.mp4; do
             code=$(curl -s -o /dev/null -I -w '%{http_code}' "$SITE$a"); [ "$code" = "200" ] && echo "::notice title=asset::$a 200" || { echo "::error title=asset::$a HTTP $code"; fail=1; }
           done
           for f in quote contact; do
