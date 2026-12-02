@@ -69,7 +69,7 @@ With the Vercel CLI you can use `npm run dev` instead of `scripts/serve.mjs`.
 
 ## Deploy
 
-1. Import the repository in Vercel. Build command and output folder are set in `vercel.json`. The site answers at `your-project.vercel.app` and at `https://agro.djalumo.com`, its public address. Set `SITE_URL` to build it for another address.
+1. Import the repository in Vercel. Build command and output folder are set in `vercel.json`. The site answers at `https://agro.djalumo.com`, its public address; `djalumo-agro.vercel.app` and `www.djalumo.com` send visitors there (the second with a temporary redirect, so that the brand domain stays free for a future umbrella site). Set `SITE_URL` to build it for another address.
 2. In the Vercel project, open Storage and create a Neon PostgreSQL database connected to the project. It provides `DATABASE_URL`.
 3. Redeploy: every build applies `db/schema.sql` automatically (idempotent), so the tables are created without any manual step.
 4. Add the optional variables from `.env.example` (email, Turnstile, `RATE_LIMIT_SALT`). To restrict the forms to the public address, set `ALLOWED_ORIGINS`.

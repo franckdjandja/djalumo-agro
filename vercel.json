@@ -15,6 +15,17 @@
       ],
       "destination": "https://agro.djalumo.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.djalumo.com"
+        }
+      ],
+      "destination": "https://agro.djalumo.com/$1",
+      "permanent": false
     }
   ],
   "git": {

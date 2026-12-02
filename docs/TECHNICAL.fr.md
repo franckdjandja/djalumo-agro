@@ -69,7 +69,7 @@ Avec l’outil Vercel, `npm run dev` remplace `scripts/serve.mjs`.
 
 ## Déployer
 
-1. Importer le dépôt dans Vercel. La commande de construction et le dossier de sortie sont définis dans `vercel.json`. Le site répond à l’adresse `votre-projet.vercel.app` et à `https://agro.djalumo.com`, son adresse publique. Régler `SITE_URL` pour le construire pour une autre adresse.
+1. Importer le dépôt dans Vercel. La commande de construction et le dossier de sortie sont définis dans `vercel.json`. Le site répond à `https://agro.djalumo.com`, son adresse publique ; `djalumo-agro.vercel.app` et `www.djalumo.com` y renvoient les visiteurs (la seconde par une redirection temporaire, pour garder le domaine de la marque libre pour un futur site d’ensemble). Régler `SITE_URL` pour le construire pour une autre adresse.
 2. Dans le projet Vercel, ouvrir Storage et créer une base PostgreSQL Neon reliée au projet. Elle fournit `DATABASE_URL`.
 3. Redéployer : chaque construction applique `db/schema.sql` automatiquement (rejouable), les tables sont donc créées sans aucune manipulation.
 4. Ajouter les variables facultatives de `.env.example` (courriels, Turnstile, `RATE_LIMIT_SALT`). Pour réserver les formulaires à l’adresse publique, régler `ALLOWED_ORIGINS`.
