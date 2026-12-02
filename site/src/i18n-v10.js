@@ -156,3 +156,41 @@
     I18N[lang].terms = Object.assign({}, T, { updated: o.updated, body: tb });
   });
 })();
+
+/* Founder page and article bylines, 2 December 2026: a page that search engines can show for the founder's name,
+   with his articles, and a signed line on every article that leads to it. */
+(function () {
+  const PROFILE = 'https://www.linkedin.com/in/franck-junior-djandja-tomwa-87761522b';
+  I18N.en.founder = {
+    lead: 'Founder of Djalumo Agro, agricultural decision intelligence for Africa. Telecommunications engineer and data analyst, with more than twenty years of farming behind the project.',
+    titles: ['Founder of Djalumo Agro', 'Telecommunications Engineer', 'Data Analyst'],
+    bio: [
+      'Franck Junior Djandja Tomwa founded Djalumo Agro to answer one question before any money goes into the ground: what will this season cost, and what can it return? The project plans a farming season from any budget, crop by crop, with its calendar, its inputs, its water and its risks.',
+      'He learned farming on his father’s plantations in the Foumbot area of West Cameroon, and as a teenager grew his own plots of eggplant and cucumber. He then trained as a telecommunications engineer at SUP’PTIC in Yaoundé and became a data analyst, with the Google Data Analytics and Google Advanced Data Analytics certificates.',
+      'From 2024 to 2025 he ran Cam_Agri For Africa, a commercial farming pilot in Foumbot whose photographs and real costs shaped the Season Planner. He leads field operations in Foumbot and investor relations from Kigali, Rwanda, and signs the Djalumo Agro articles on farm budgets, soil, water, markets and the week’s agricultural news.'
+    ],
+    links: [[PROFILE, 'LinkedIn profile'], ['https://www.linkedin.com/company/djalumo-agro/', 'Djalumo Agro on LinkedIn'], ['https://github.com/franckdjandja', 'GitHub']],
+    story: 'The full story of the project',
+    artH: 'Articles by Franck Junior Djandja Tomwa',
+    artLead: (n) => n + ' articles published on Djalumo Agro, newest first.'
+  };
+  I18N.fr.founder = {
+    lead: 'Fondateur de Djalumo Agro, l’intelligence décisionnelle agricole pour l’Afrique. Ingénieur en télécommunications et analyste de données, avec plus de vingt ans de travail agricole derrière le projet.',
+    titles: ['Fondateur de Djalumo Agro', 'Ingénieur en télécommunications', 'Analyste de données'],
+    bio: [
+      'Franck Junior Djandja Tomwa a fondé Djalumo Agro pour répondre à une question avant que l’argent n’aille en terre : combien coûtera cette saison, et que peut-elle rapporter ? Le projet planifie une saison agricole à partir de tout budget, culture par culture, avec son calendrier, ses intrants, son eau et ses risques.',
+      'Il a appris l’agriculture dans les plantations de son père, dans la région de Foumbot à l’Ouest du Cameroun, et cultivait déjà adolescent ses propres parcelles d’aubergines et de concombres. Il s’est ensuite formé à l’ingénierie des télécommunications à SUP’PTIC, à Yaoundé, puis est devenu analyste de données, titulaire des certificats Google Data Analytics et Google Advanced Data Analytics.',
+      'De 2024 à 2025, il a mené Cam_Agri For Africa, un pilote agricole commercial à Foumbot dont les photographies et les coûts réels ont façonné le Planificateur de saison. Il dirige les opérations de terrain à Foumbot et les relations investisseurs depuis Kigali, au Rwanda, et signe les articles de Djalumo Agro sur les budgets agricoles, le sol, l’eau, les marchés et l’actualité agricole de la semaine.'
+    ],
+    links: [[PROFILE, 'Profil LinkedIn'], ['https://www.linkedin.com/company/djalumo-agro/', 'Djalumo Agro sur LinkedIn'], ['https://github.com/franckdjandja', 'GitHub']],
+    story: 'L’histoire complète du projet',
+    artH: 'Articles de Franck Junior Djandja Tomwa',
+    artLead: (n) => n + ' articles publiés sur Djalumo Agro, du plus récent au plus ancien.'
+  };
+  I18N.en.meta.pages.founder = 'Founder'; I18N.fr.meta.pages.founder = 'Fondateur';
+  I18N.en.about.founderLink = 'Founder page'; I18N.fr.about.founderLink = 'Page du fondateur';
+  I18N.en.insights.by = 'By'; I18N.fr.insights.by = 'Par';
+  I18N.en.insights.role = 'founder of Djalumo Agro'; I18N.fr.insights.role = 'fondateur de Djalumo Agro';
+  I18N.en.seo.founder = ['Franck Junior Djandja Tomwa, founder of Djalumo Agro', 'Franck Junior Djandja Tomwa, engineer and data analyst, founded Djalumo Agro. His story and his articles on farm budgets, soil, water and markets in Africa.'];
+  I18N.fr.seo.founder = ['Franck Junior Djandja Tomwa, fondateur de Djalumo Agro', 'Franck Junior Djandja Tomwa, ingénieur et analyste de données, a fondé Djalumo Agro. Son parcours et ses articles sur l’agriculture en Afrique.'];
+})();

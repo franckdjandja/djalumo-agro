@@ -930,6 +930,9 @@ h1[tabindex]:focus{outline:none}
 .ins-meta{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
 .ins-meta.on-deep{color:var(--mint);margin-top:20px}
 .ins-meta time{font-weight:500;letter-spacing:.04em}
+.ins-by{margin-top:10px;font-size:15px;color:var(--on-deep-2)}
+.ins-by a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+.f-links a{font-weight:600}
 .page-hero .ins-h1{max-width:24ch}
 .ins-follow{margin-top:28px}
 .ins-art{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,5vw,72px);align-items:start}

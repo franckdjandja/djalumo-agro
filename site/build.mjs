@@ -101,7 +101,7 @@ const js = minify ? esbuild.transformSync(jsSrc, { minify: true, target: 'es2020
 const css = minify ? esbuild.transformSync(cssSrc, { loader: 'css', minify: true, legalComments: 'none', charset: 'utf8' }).code : cssSrc;
 const template = read('template.html');
 
-const ROUTES = ['home', 'planner', 'field', 'platform', 'intelligence', 'solutions', 'data', 'impact', 'about', 'contact', 'demo', 'offers', 'newsletter', 'privacy', 'terms', 'crops', ...Object.keys(kb.crops).map((id) => 'crops/' + id), 'insights', ...INSIGHTS.map((a) => 'insights/' + a.slug)];
+const ROUTES = ['home', 'planner', 'field', 'platform', 'intelligence', 'solutions', 'data', 'impact', 'about', 'founder', 'contact', 'demo', 'offers', 'newsletter', 'privacy', 'terms', 'crops', ...Object.keys(kb.crops).map((id) => 'crops/' + id), 'insights', ...INSIGHTS.map((a) => 'insights/' + a.slug)];
 const insightOf = (k) => (k.startsWith('insights/') ? INSIGHTS.find((a) => 'insights/' + a.slug === k) : null);
 const EN = I18N.en;
 const titleOf = (k, lang = 'en') => I18N[lang].seo[k][0];
@@ -113,7 +113,7 @@ const urlOf = (k, lang = 'en') => SITE_URL + pathOf(k, lang);
 
 /** What search engines learn about Djalumo Agro: the organization, its founder, the site and the page itself. */
 function structuredData(k, lang) {
-  const org = SITE_URL + '/#organization', site = SITE_URL + '/#website', founder = SITE_URL + '/about#founder';
+  const org = SITE_URL + '/#organization', site = SITE_URL + '/#website', founder = SITE_URL + '/founder#person';
   const graph = [
     { '@type': 'Organization', '@id': org, name: 'Djalumo Agro', alternateName: 'Djalumo', url: SITE_URL + '/',
       logo: { '@type': 'ImageObject', url: SITE_URL + '/icon-512.png', width: 512, height: 512 },
@@ -125,13 +125,18 @@ function structuredData(k, lang) {
         { '@type': 'Place', name: 'Investor relations, East Africa', address: { '@type': 'PostalAddress', addressLocality: 'Kigali', addressRegion: 'Kigali City', addressCountry: 'RW' } }],
       knowsAbout: ['agricultural decision intelligence', 'farm budgeting', 'crop planning', 'agricultural data analysis'],
       sameAs: ['https://www.linkedin.com/company/djalumo-agro/', 'https://github.com/franckdjandja/djalumo-agro'] },
-    { '@type': 'Person', '@id': founder, name: 'Franck Junior Djandja Tomwa',
+    { '@type': 'Person', '@id': founder, name: 'Franck Junior Djandja Tomwa', alternateName: ['Franck Djandja', 'Franck Djandja Tomwa'],
+      url: SITE_URL + '/founder', image: SITE_URL + '/img/founder-tomato.webp', description: I18N.en.seo.founder[1],
       jobTitle: ['Founder of Djalumo Agro', 'Telecommunications Engineer', 'Data Analyst'], worksFor: { '@id': org },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'SUP’PTIC', address: { '@type': 'PostalAddress', addressLocality: 'Yaoundé', addressCountry: 'CM' } },
+      knowsAbout: ['agriculture in Africa', 'farm budgeting', 'data analysis', 'telecommunications'], knowsLanguage: ['en', 'fr'],
       sameAs: ['https://www.linkedin.com/in/franck-junior-djandja-tomwa-87761522b', 'https://github.com/franckdjandja'] },
     { '@type': 'WebSite', '@id': site, url: SITE_URL + '/', name: 'Djalumo Agro', alternateName: 'Djalumo', inLanguage: ['en', 'fr'], publisher: { '@id': org } },
-    { '@type': k === 'about' ? 'AboutPage' : k === 'contact' ? 'ContactPage' : 'WebPage', '@id': urlOf(k, lang) + '#webpage', url: urlOf(k, lang),
+    { '@type': k === 'about' ? 'AboutPage' : k === 'contact' ? 'ContactPage' : k === 'founder' ? 'ProfilePage' : 'WebPage', '@id': urlOf(k, lang) + '#webpage', url: urlOf(k, lang),
       name: titleOf(k, lang), description: descOf(k, lang), inLanguage: lang, isPartOf: { '@id': site }, about: { '@id': org } }
   ];
+  // The founder's page is a profile page about him, which search engines can show for his name.
+  if (k === 'founder') { graph[3].mainEntity = { '@id': founder }; graph[3].about = { '@id': founder }; }
   // The insights hub lists articles; each article is a dated piece by the founder, published by Djalumo Agro.
   if (k === 'insights') graph[3]['@type'] = 'CollectionPage';
   const art = insightOf(k);
@@ -140,7 +145,7 @@ function structuredData(k, lang) {
     graph[3].primaryImageOfPage = SITE_URL + '/img/insights/' + art.slug + '-share.jpg';
     graph.push({ '@type': 'Article', '@id': urlOf(k, lang) + '#article', headline: art.title[lang], description: art.summary[lang], inLanguage: lang,
       datePublished: art.date, dateModified: art.date, image: [SITE_URL + '/img/insights/' + art.slug + '-share.jpg', SITE_URL + '/img/insights/' + art.slug + '.webp'],
-      articleSection: art.rubric[lang], author: { '@id': founder }, publisher: { '@id': org }, mainEntityOfPage: { '@id': urlOf(k, lang) + '#webpage' }, isPartOf: { '@id': site } });
+      articleSection: art.rubric[lang], author: { '@type': 'Person', '@id': founder, name: 'Franck Junior Djandja Tomwa', url: SITE_URL + '/founder' }, publisher: { '@id': org }, mainEntityOfPage: { '@id': urlOf(k, lang) + '#webpage' }, isPartOf: { '@id': site } });
     graph.push({ '@type': 'BreadcrumbList', '@id': urlOf(k, lang) + '#breadcrumb', itemListElement: [
       { '@type': 'ListItem', position: 1, name: I18N[lang].insights.crumb, item: urlOf('insights', lang) },
       { '@type': 'ListItem', position: 2, name: art.title[lang], item: urlOf(k, lang) }] });

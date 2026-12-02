@@ -40,6 +40,8 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/_vercel/insights/script.js")
           [ "$code" = "200" ] && echo "::notice title=analytics::Web Analytics on" || echo "::warning title=analytics::Web Analytics not switched on in the Vercel project (HTTP $code)"
           # The error page: a real 404, kept out of search results
+          # The brand domain: what a visitor who types djalumo.com reaches (reported, never a failure).
+          for h in djalumo.com www.djalumo.com; do r=$(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' "https://$h/" || echo "no answer"); echo "::notice title=$h::$r"; done
           code=$(curl -s -o nf.html -w '%{http_code}' "$SITE/no-such-page-$(date +%s)")
           if [ "$code" = "404" ] && grep -q 'name="robots" content="noindex"' nf.html; then echo "::notice title=404::custom page, HTTP 404"; else echo "::error title=404::HTTP $code"; fail=1; fi
           # Every page of the sitemap, in both languages

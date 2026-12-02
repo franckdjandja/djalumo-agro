@@ -25,7 +25,7 @@ function insightHub() {
 function insightPage(slug) {
   const I = L().insights, a = INS.find((x) => x.slug === slug);
   const crumbs = '<nav class="crumbs small" aria-label="' + esc(I.crumb) + '"><a href="#insights">' + esc(I.crumb) + '</a><span aria-hidden="true"> · </span><span aria-current="page">' + esc(a.rubric[LANG]) + '</span></nav>';
-  const hero = '<section class="page-hero"><div class="wrap" style="position:relative">' + crumbs + '<h1 class="display ins-h1" tabindex="-1">' + esc(a.title[LANG]) + '</h1>' + insMeta(a).replace('ins-meta', 'ins-meta on-deep') + '</div></section>';
+  const hero = '<section class="page-hero"><div class="wrap" style="position:relative">' + crumbs + '<h1 class="display ins-h1" tabindex="-1">' + esc(a.title[LANG]) + '</h1>' + insMeta(a).replace('ins-meta', 'ins-meta on-deep') + '<p class="ins-by">' + esc(I.by) + ' <a href="#founder" rel="author">' + esc(L().about.name) + '</a>, ' + esc(I.role) + '</p></div></section>';
   const body = a.body[LANG].map((p, i) => '<p' + (i === 0 ? ' class="ins-lead"' : '') + '>' + esc(p) + '</p>').join('');
   const sources = a.sources.length ? '<div class="ins-src"><h2>' + esc(I.sources) + '</h2><ul>' + a.sources.map((s) => '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label[LANG]) + '</a>' : esc(s.label[LANG])) + '</li>').join('') + '</ul></div>' : '';
   const R = I.related[a.related] || I.related.home;
@@ -37,8 +37,21 @@ function insightPage(slug) {
     (others.length ? sec(head('', I.more) + '<div class="ins-grid rv">' + others.map(insCard).join('') + '</div><p class="ins-follow rv"><a class="btn btn-ghost" href="#insights">' + esc(I.all) + ARROW + '</a></p>') : '');
 }
 
+/* The founder's page: who he is, where to find him, and every article he signed. */
+function founderPage() {
+  const F = L().founder, A = L().about;
+  const links = F.links.map(([u, t]) => '<a href="' + u + '" target="_blank" rel="noopener me">' + esc(t) + '</a>').join('<span aria-hidden="true"> · </span>') +
+    '<span aria-hidden="true"> · </span><a href="mailto:franck.djandja@djalumo.com">franck.djandja@djalumo.com</a>';
+  return pageHero('', A.name, F.lead) +
+    sec('<div class="founder"><figure class="rv">' + img('founder-tomato', A.photoAlt, true) + '</figure><div class="rv"><div class="titles" style="margin-top:0">' + F.titles.map((t) => '<span>' + esc(t) + '</span>').join('') + '</div>' +
+      '<p class="small faint" style="margin-top:14px">' + esc(A.base) + '</p><div class="stack" style="--s:16px;margin-top:24px">' + F.bio.map((p) => '<p class="muted" style="font-size:16.5px">' + esc(p) + '</p>').join('') + '</div>' +
+      '<p class="small f-links" style="margin-top:22px">' + links + '</p><p style="margin-top:16px"><a class="glink" href="#about">' + esc(F.story) + ARROW + '</a></p></div></div>') +
+    sec(head('', F.artH, F.artLead(INS.length)) + '<div class="ins-grid rv">' + INS.map(insCard).join('') + '</div><p class="ins-follow rv">' + liBtn(L().insights.linkedin, 'btn-ghost', 'founder') + '</p>') +
+    ctaBand();
+}
+
 function insightPages() {
-  const pages = { insights: { html: insightHub } };
+  const pages = { insights: { html: insightHub }, founder: { html: founderPage } };
   INS.forEach((a) => { pages['insights/' + a.slug] = { html: () => insightPage(a.slug) }; });
   return pages;
 }
