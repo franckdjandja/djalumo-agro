@@ -1,0 +1,50 @@
+# Every Monday, and on demand: every link and image of every public page, in both languages.
+# A broken link inside the site fails the run; an outside source that no longer answers is reported
+# as a warning, since a news site can be down for an hour without the link being wrong.
+name: Link check
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check every link of the live site
+        env:
+          SITE: https://agro.djalumo.com
+          UA: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 DjalumoLinkCheck'
+        run: |
+          curl -s "$SITE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' > pages.txt
+          : > links.txt
+          while read -r p; do
+            curl -s -A "$UA" "$p" > page.html
+            grep -oE '(href|src)="[^"#]+' page.html | sed -E 's/^(href|src)="//' | while read -r u; do
+              case "$u" in
+                mailto:*|tel:*|data:*|javascript:*) ;;
+                http*) echo "$u|$p" ;;
+                /*) echo "$SITE$u|$p" ;;
+              esac
+            done >> links.txt
+          done < pages.txt
+          cut -d'|' -f1 links.txt | sed 's/&amp;/\&/g' | sort -u > unique.txt
+          echo "::notice title=scope::$(wc -l < pages.txt) pages, $(wc -l < unique.txt) distinct links"
+          bad_in=0; bad_out=0
+          while read -r u; do
+            code=$(curl -s -o /dev/null -L --max-redirs 5 -m 25 -A "$UA" -w '%{http_code}' "$u")
+            # Some sites refuse automated requests (403, 429) while the page is fine for a reader
+            case "$code" in
+              2*|3*) ;;
+              403|429|999) echo "::notice title=refuses robots::$u HTTP $code" ;;
+              *)
+                where=$(grep -F "$u|" links.txt | head -1 | cut -d'|' -f2)
+                if echo "$u" | grep -q "^$SITE"; then echo "::error title=broken link::$u HTTP $code (on $where)"; bad_in=$((bad_in+1));
+                else echo "::warning title=outside link::$u HTTP $code (on $where)"; bad_out=$((bad_out+1)); fi ;;
+            esac
+          done < unique.txt
+          echo "::notice title=result::$bad_in broken inside the site, $bad_out outside sources not answering"
+          { echo "### Link check"; echo; echo "Pages: $(wc -l < pages.txt). Distinct links: $(wc -l < unique.txt)."; echo "Broken inside the site: $bad_in. Outside sources not answering: $bad_out."; } >> "$GITHUB_STEP_SUMMARY"
+          [ "$bad_in" = "0" ]

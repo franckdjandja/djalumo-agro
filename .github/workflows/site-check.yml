@@ -29,6 +29,19 @@ jobs:
           echo "::notice title=health::$health"
           echo "$health" | grep -q '"database":"ok"' || { echo "::error title=database::not ok"; fail=1; }
           echo "$health" | grep -q '"mail":"ok"' || { echo "::error title=mail::not ok"; fail=1; }
+          # HTTPS is forced and the security headers are served
+          redir=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://agro.djalumo.com/)
+          case "$redir" in 30[178]\ https://*) echo "::notice title=https::plain HTTP redirected ($redir)" ;; *) echo "::error title=https::plain HTTP not redirected ($redir)"; fail=1 ;; esac
+          curl -sI "$SITE/" > head.txt
+          for h in strict-transport-security content-security-policy x-content-type-options x-frame-options referrer-policy permissions-policy; do
+            grep -qi "^$h:" head.txt || { echo "::error title=header::$h missing"; fail=1; }
+          done
+          # Audience measurement: the Vercel Web Analytics script answers only once it is switched on for the project
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/_vercel/insights/script.js")
+          [ "$code" = "200" ] && echo "::notice title=analytics::Web Analytics on" || echo "::warning title=analytics::Web Analytics not switched on in the Vercel project (HTTP $code)"
+          # The error page: a real 404, kept out of search results
+          code=$(curl -s -o nf.html -w '%{http_code}' "$SITE/no-such-page-$(date +%s)")
+          if [ "$code" = "404" ] && grep -q 'name="robots" content="noindex"' nf.html; then echo "::notice title=404::custom page, HTTP 404"; else echo "::error title=404::HTTP $code"; fail=1; fi
           # Every page of the sitemap, in both languages
           curl -s "$SITE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' > urls.txt
           total=$(wc -l < urls.txt); bad=0
