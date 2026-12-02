@@ -89,7 +89,8 @@ With the Vercel CLI you can use `npm run dev` instead of `scripts/serve.mjs`.
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | build / server | Cloudflare Turnstile challenge |
 | `RATE_LIMIT_SALT` | server | Salt for hashed client keys (no raw IP is stored) |
 | `FORM_MIN_FILL_MS` | server | Timing trap threshold |
-| `ANALYTICS_PROVIDER`, `ANALYTICS_ID` | build | `plausible` (domain) or `ga4` (measurement id) |
+| `ANALYTICS_PROVIDER`, `ANALYTICS_ID` | build | `vercel` by default (Web Analytics, no cookie), `plausible` (domain), `ga4` (measurement id) or `none` |
+| `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | build | Ownership codes for Google Search Console and Bing Webmaster Tools, written on the home page only |
 | `GMAIL_USER`, `GMAIL_APP_PASSWORD` | server | Sending through a Gmail account (no domain needed); enough to switch the reports on |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | server | Any SMTP server, for example the Djalumo Agro Zoho mailbox (`smtppro.zoho.com`, port 465 by default); the sender shows as Djalumo Agro |
 | `REPORTS_ENABLED` | server | `false` switches the PDF reports off (on by default once email works) |
@@ -149,7 +150,7 @@ Every visible string lives in `site/src/i18n.js`, in two parallel objects: `en` 
 
 ## Search engines
 
-Each page exists in English at `/page` and in French at `/fr/page`; the address sets the language, and a visitor who chose a language before is taken to it. The build runs the site script in jsdom to write the header, the text of the page and the footer into every HTML file, so search engines and link previews read the content without running the script; the world map, the heaviest drawing, is left to the browser. Titles and descriptions come from `site/src/i18n-seo.js`. Each page carries its canonical address, `hreflang` links to both languages and structured data describing the organization, its founder, the site and the page. The sitemap lists the 54 addresses with their language alternates.
+Each page exists in English at `/page` and in French at `/fr/page`; the address sets the language, and a visitor who chose a language before is taken to it. The build runs the site script in jsdom to write the header, the text of the page and the footer into every HTML file, so search engines and link previews read the content without running the script; the world map, the heaviest drawing, is left to the browser. Titles and descriptions come from `site/src/i18n-seo.js`. Each page carries its canonical address, `hreflang` links to both languages and structured data describing the organization, its founder, the site and the page. The sitemap lists every address with its language alternates. To prove ownership to Google Search Console or Bing Webmaster Tools with an HTML tag, put the code they give in `GOOGLE_SITE_VERIFICATION` or `BING_SITE_VERIFICATION` and redeploy; a DNS record on `djalumo.com` works as well and needs no change here.
 
 The crop guides at `/crops` and `/crops/<crop>` are written by the build from the engine itself: `guideData()` in `site/build.mjs` runs the Season Planner once per crop on a reference hectare in the Foumbot area (rented land, hired labour, a motor pump for the vegetables, rain alone for the long crops, a start in the least risky month), and `site/src/guides.js` lays out the budget, the calendar, the yields, the break even price, the risks and the sources of the knowledge base. The figures therefore change with the knowledge base, and a guide never disagrees with the planner. The texts are in `site/src/i18n-guides.js`; each guide adds a breadcrumb trail to its structured data and links to the planner with the crop selected (`/planner?crop=<crop>`).
 
@@ -178,6 +179,10 @@ npm test                                                   # validation and endp
 TEST_DATABASE_URL=postgres://... npm test                  # adds PostgreSQL integration tests
 npm run check:reports                                      # full check of the PDF reports
 ```
+
+Two scheduled checks watch the live site. `.github/workflows/site-check.yml` confirms that plain HTTP is redirected to HTTPS, that the security headers are sent, that the error page answers 404 and that Web Analytics is switched on. `.github/workflows/link-check.yml` runs every Monday, crawls the pages of the sitemap and fails only on a broken link inside the site; an outside source that does not answer is listed as a warning, because many hosts refuse requests from GitHub servers.
+
+Accessibility is checked with axe (WCAG 2.1 AA) on every page at desktop and phone width. Tables and charts that scroll sideways become named regions that the keyboard can reach (`scrollRegions()` in `site/src/core.js`), and headings follow one another without skipping a level.
 
 `npm run check:reports` builds the PDF report for about 120 visitor choices (every crop and product, both languages, budgets from 1,000 USD to 5 million USD, several currencies, water options, open field, shade net and greenhouse, very long names and places) and fails if any page shows a defect: a report that does not build, a page that is not A4, text outside the margins or over other text, an empty or broken value, a character missing from the font. It needs `pdftotext` (poppler) and the Python module `fonttools`. It also runs on GitHub whenever the report, the engine or its data change (`.github/workflows/report-check.yml`); a failure is emailed to the repository owner.
 

@@ -18,7 +18,7 @@ function insCard(a) {
 function insightHub() {
   const I = L().insights;
   return pageHero('', I.h1, I.lead) +
-    sec('<div class="ins-grid rv">' + INS.map(insCard).join('') + '</div>' +
+    sec('<h2 class="vh">' + esc(I.all) + '</h2><div class="ins-grid rv">' + INS.map(insCard).join('') + '</div>' +
       '<p class="ins-follow rv">' + liBtn(I.linkedin, 'btn-ghost', 'insights') + '</p>');
 }
 
@@ -29,7 +29,7 @@ function insightPage(slug) {
   const body = a.body[LANG].map((p, i) => '<p' + (i === 0 ? ' class="ins-lead"' : '') + '>' + esc(p) + '</p>').join('');
   const sources = a.sources.length ? '<div class="ins-src"><h2>' + esc(I.sources) + '</h2><ul>' + a.sources.map((s) => '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label[LANG]) + '</a>' : esc(s.label[LANG])) + '</li>').join('') + '</ul></div>' : '';
   const R = I.related[a.related] || I.related.home;
-  const rel = '<a class="card gcard ins-rel" href="#' + a.related + '"><h3>' + esc(R[0]) + '</h3><p>' + esc(R[1]) + '</p><span class="glink">' + esc(L().cta.more) + ARROW + '</span></a>';
+  const rel = '<a class="card gcard ins-rel" href="#' + a.related + '"><h2>' + esc(R[0]) + '</h2><p>' + esc(R[1]) + '</p><span class="glink">' + esc(L().cta.more) + ARROW + '</span></a>';
   const others = INS.filter((x) => x.slug !== slug).slice(0, 3);
   return hero +
     sec('<div class="ins-art"><article class="ins-text rv">' + body + sources + '</article><aside class="ins-aside rv"><figure class="ins-visual">' + insImg(a, true) + '</figure>' + rel +

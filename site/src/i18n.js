@@ -395,7 +395,7 @@ en: {
     tiersH: 'The depth of the plan grows with the capital.',
     posEyebrow: 'Positioning',
     posH: 'A distinct place in agricultural technology.',
-    posCols: ['', 'Global farm management platforms', 'Single link digital services', 'Djalumo Agro'],
+    posCols: ['Criterion', 'Global farm management platforms', 'Single link digital services', 'Djalumo Agro'],
     pos: [
       ['Starting point', 'Machinery and sensor data', 'One link: advice, credit or market access', 'The user’s capital'],
       ['Designed for', 'Mechanised, equipped farms', 'One step of the value chain', 'Any scale, from pilot plot to project'],
@@ -1049,7 +1049,7 @@ fr: {
     tiersH: 'La profondeur du plan grandit avec le capital.',
     posEyebrow: 'Positionnement',
     posH: 'Une place distincte dans la technologie agricole.',
-    posCols: ['', 'Plateformes mondiales de gestion d’exploitation', 'Services numériques sur un seul maillon', 'Djalumo Agro'],
+    posCols: ['Critère', 'Plateformes mondiales de gestion d’exploitation', 'Services numériques sur un seul maillon', 'Djalumo Agro'],
     pos: [
       ['Point de départ', 'Données des machines et capteurs', 'Un maillon : conseil, crédit ou accès au marché', 'Le capital de l’utilisateur'],
       ['Conçu pour', 'Exploitations mécanisées et équipées', 'Une étape de la chaîne de valeur', 'Toute échelle, de la parcelle pilote au projet'],

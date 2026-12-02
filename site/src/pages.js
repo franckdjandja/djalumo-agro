@@ -156,7 +156,7 @@ const PAGES = {
   contact: {
     html() {
       const C = L().contact;
-      return pageHero(C.eyebrow, C.h1, C.lead) + sec('<div class="form-wrap"><div class="rv">' + formHTML('contact', 'f-contact') + '</div><aside class="aside rv"><div class="card"><h3>' + esc(C.nextH) + '</h3><ul class="list-check" style="margin-top:14px">' + C.next.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div><div class="card"><h3>' + esc(C.whereH) + '</h3><dl class="kv" style="display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 0;font-size:14px">' + C.where.map(([k, v]) => '<dt class="faint mono" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px">' + esc(k) + '</dt><dd style="margin:0" class="muted">' + (/^[^\s@]+@[^\s@]+$/.test(v) ? '<a href="mailto:' + esc(v) + '">' + esc(v) + '</a>' : esc(v)) + '</dd>').join('') + '</dl></div><div class="card"><h3>' + esc(C.demoH) + '</h3><p>' + esc(C.demoD) + '</p><a class="btn btn-ghost btn-sm" style="margin-top:14px" href="#demo">' + esc(L().cta.demo) + ARROW + '</a></div></aside></div>');
+      return pageHero(C.eyebrow, C.h1, C.lead) + sec('<div class="form-wrap"><div class="rv">' + formHTML('contact', 'f-contact') + '</div><aside class="aside rv"><div class="card"><h2>' + esc(C.nextH) + '</h2><ul class="list-check" style="margin-top:14px">' + C.next.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div><div class="card"><h2>' + esc(C.whereH) + '</h2><dl class="kv" style="display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 0;font-size:14px">' + C.where.map(([k, v]) => '<dt class="faint mono" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px">' + esc(k) + '</dt><dd style="margin:0" class="muted">' + (/^[^\s@]+@[^\s@]+$/.test(v) ? '<a href="mailto:' + esc(v) + '">' + esc(v) + '</a>' : esc(v)) + '</dd>').join('') + '</dl></div><div class="card"><h3>' + esc(C.demoH) + '</h3><p>' + esc(C.demoD) + '</p><a class="btn btn-ghost btn-sm" style="margin-top:14px" href="#demo">' + esc(L().cta.demo) + ARROW + '</a></div></aside></div>');
     },
     mount(root) { bindForm($('#f-contact', root)); }
   },
@@ -206,7 +206,7 @@ const PAGES = {
   newsletter: {
     html() {
       const N = L().nl;
-      return pageHero(N.eyebrow, N.h1, N.lead) + sec('<div class="form-wrap"><div class="rv">' + formHTML('newsletter', 'nl-page') + '</div><aside class="aside rv"><div class="card"><h3>' + esc(N.getH) + '</h3><ul class="list-check" style="margin-top:14px">' + N.get.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div><div class="card"><h3>' + esc(N.privH) + '</h3><p>' + esc(N.priv) + '</p></div></aside></div>');
+      return pageHero(N.eyebrow, N.h1, N.lead) + sec('<div class="form-wrap"><div class="rv">' + formHTML('newsletter', 'nl-page') + '</div><aside class="aside rv"><div class="card"><h2>' + esc(N.getH) + '</h2><ul class="list-check" style="margin-top:14px">' + N.get.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div><div class="card"><h2>' + esc(N.privH) + '</h2><p>' + esc(N.priv) + '</p></div></aside></div>');
     },
     mount(root) { bindForm($('#nl-page', root)); }
   },

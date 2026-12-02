@@ -12,8 +12,8 @@ I18N.en.seo = {
   contact: ['Contact · Djalumo Agro', 'Contact Djalumo Agro about partnerships, the 2027 Foumbot pilot, investment or data collaboration, in English or French.'],
   demo: ['Request a demo · Djalumo Agro', 'Request a guided demo of the Season Planner with your own capital, crop and region.'],
   newsletter: ['Newsletter · Djalumo Agro', 'Field notes from Foumbot and progress on the models and data sources, sent occasionally in English or French.'],
-  privacy: ['Privacy policy · Djalumo Agro', 'How Djalumo Agro collects, uses and protects personal data.'],
-  terms: ['Terms of use · Djalumo Agro', 'Terms of use of the Djalumo Agro website and Season Planner.']
+  privacy: ['Privacy policy · Djalumo Agro', 'How Djalumo Agro collects, uses, stores and protects the personal data of its forms and reports, the providers it relies on, and your rights.'],
+  terms: ['Terms of use · Djalumo Agro', 'Terms of use of the Djalumo Agro website and Season Planner: estimates rather than advice, services on written quote, publisher, hosting and rights.']
 };
 I18N.fr.seo = {
   home: ['Djalumo Agro · Intelligence agricole pour l’Afrique', 'Djalumo Agro planifie une saison agricole avant l’engagement du capital, à toute échelle : quoi cultiver, quand, à quel coût et avec quel risque.'],
@@ -28,6 +28,6 @@ I18N.fr.seo = {
   contact: ['Contact · Djalumo Agro', 'Contactez Djalumo Agro pour un partenariat, le pilote de Foumbot en 2027, un investissement ou une collaboration sur les données.'],
   demo: ['Demander une démo · Djalumo Agro', 'Demandez une démonstration guidée du Planificateur de saison avec votre capital, votre culture et votre région.'],
   newsletter: ['Lettre d’information · Djalumo Agro', 'Notes de terrain de Foumbot, avancées des modèles et des sources de données, envoyées ponctuellement en français ou en anglais.'],
-  privacy: ['Politique de confidentialité · Djalumo Agro', 'Comment Djalumo Agro collecte, utilise et protège les données personnelles.'],
-  terms: ['Conditions d’utilisation · Djalumo Agro', 'Conditions d’utilisation du site et du Planificateur de saison Djalumo Agro.']
+  privacy: ['Politique de confidentialité · Djalumo Agro', 'Comment Djalumo Agro collecte, utilise, conserve et protège les données de ses formulaires et rapports, ses prestataires et vos droits.'],
+  terms: ['Conditions d’utilisation · Djalumo Agro', 'Conditions d’utilisation du site et du Planificateur Djalumo Agro : des estimations, pas des conseils, services sur devis écrit, éditeur et hébergement.']
 };

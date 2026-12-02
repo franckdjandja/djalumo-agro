@@ -428,3 +428,24 @@ function bindForm(form, opts) {
     });
   }
 }
+
+/* Tables and wide charts that scroll sideways on a phone: reachable with the keyboard and named for screen readers.
+   A table is always a named region; a chart only becomes one when it is wider than its box. */
+function regionName(el) {
+  const cap = el.querySelector('caption'); if (cap && cap.textContent.trim()) return cap.textContent.trim();
+  for (let n = el; n && n !== D.body; n = n.parentElement) {
+    for (let s = n.previousElementSibling; s; s = s.previousElementSibling) {
+      const hs = /^H[1-6]$/.test(s.tagName) ? [s] : $$('h1,h2,h3,h4,h5,h6', s);
+      const h = hs[hs.length - 1]; if (h && h.textContent.trim()) return h.textContent.trim();
+    }
+  }
+  return '';
+}
+function scrollRegions(root) {
+  $$('.tbl-wrap:not([role]), .chart-box:not([role])', root || D).forEach(el => {
+    if (el.classList.contains('chart-box') && !(el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)) return;
+    el.setAttribute('role', 'region'); el.tabIndex = 0;
+    const name = regionName(el); if (name) el.setAttribute('aria-label', name.slice(0, 120));
+  });
+}
+if (typeof MutationObserver !== 'undefined') new MutationObserver(() => scrollRegions(D)).observe(D.documentElement, { childList: true, subtree: true });

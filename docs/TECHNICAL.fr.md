@@ -91,7 +91,8 @@ Avec l’outil Vercel, `npm run dev` remplace `scripts/serve.mjs`.
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | construction / serveur | Vérification Cloudflare Turnstile |
 | `RATE_LIMIT_SALT` | serveur | Sel du hachage des clients (aucune adresse IP brute n’est stockée) |
 | `FORM_MIN_FILL_MS` | serveur | Seuil du piège temporel |
-| `ANALYTICS_PROVIDER`, `ANALYTICS_ID` | construction | `plausible` (domaine) ou `ga4` (identifiant de mesure) |
+| `ANALYTICS_PROVIDER`, `ANALYTICS_ID` | construction | `vercel` par défaut (Web Analytics, sans cookie), `plausible` (domaine), `ga4` (identifiant de mesure) ou `none` |
+| `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | construction | Codes de propriété pour Google Search Console et Bing Webmaster Tools, écrits sur la page d’accueil seulement |
 
 Les secrets ne sont lus que sur le serveur. Le navigateur ne reçoit que `SITE_URL`, la clé publique Turnstile et les réglages de mesure d’audience.
 
@@ -155,7 +156,7 @@ L’accueil montre une courte boucle silencieuse de trente secondes, `planner-te
 
 ## Moteurs de recherche
 
-Chaque page existe en anglais à `/page` et en français à `/fr/page` ; l’adresse fixe la langue, et un visiteur qui a déjà choisi une langue y est conduit. La construction exécute le script du site dans jsdom pour écrire l’en-tête, le texte de la page et le pied de page dans chaque fichier HTML : les moteurs de recherche et les aperçus de liens lisent ainsi le contenu sans exécuter le script ; la carte du monde, le dessin le plus lourd, reste dessinée par le navigateur. Les titres et descriptions viennent de `site/src/i18n-seo.js`. Chaque page porte son adresse canonique, des liens `hreflang` vers les deux langues et des données structurées décrivant l’organisation, son fondateur, le site et la page. Le plan du site liste les 74 adresses avec leurs équivalents dans l’autre langue.
+Chaque page existe en anglais à `/page` et en français à `/fr/page` ; l’adresse fixe la langue, et un visiteur qui a déjà choisi une langue y est conduit. La construction exécute le script du site dans jsdom pour écrire l’en-tête, le texte de la page et le pied de page dans chaque fichier HTML : les moteurs de recherche et les aperçus de liens lisent ainsi le contenu sans exécuter le script ; la carte du monde, le dessin le plus lourd, reste dessinée par le navigateur. Les titres et descriptions viennent de `site/src/i18n-seo.js`. Chaque page porte son adresse canonique, des liens `hreflang` vers les deux langues et des données structurées décrivant l’organisation, son fondateur, le site et la page. Le plan du site liste chaque adresse avec son équivalent dans l’autre langue. Pour prouver la propriété du site à Google Search Console ou à Bing Webmaster Tools par une balise HTML, placer le code qu’ils donnent dans `GOOGLE_SITE_VERIFICATION` ou `BING_SITE_VERIFICATION` puis redéployer ; un enregistrement DNS sur `djalumo.com` convient aussi et ne demande aucun changement ici.
 
 Les guides des cultures, à `/crops` et `/crops/<culture>`, sont écrits par la construction à partir du moteur lui-même : `guideData()` dans `site/build.mjs` exécute le Planificateur de saison une fois par culture sur un hectare de référence dans la zone de Foumbot (terrain loué, main d’œuvre payée, motopompe pour les légumes, pluie seule pour les cultures longues, démarrage au mois le moins risqué), et `site/src/guides.js` présente le budget, le calendrier, les rendements, le prix d’équilibre, les risques et les sources de la base de connaissances. Les chiffres suivent donc la base de connaissances, et un guide ne contredit jamais le planificateur. Les textes sont dans `site/src/i18n-guides.js` ; chaque guide ajoute un fil d’Ariane à ses données structurées et renvoie au planificateur avec la culture sélectionnée (`/planner?crop=<culture>`).
 
@@ -176,6 +177,10 @@ npm test                                                   # tests de validation
 TEST_DATABASE_URL=postgres://... npm test                  # ajoute les tests d’intégration PostgreSQL
 npm run check:reports                                      # contrôle complet des rapports PDF
 ```
+
+Deux contrôles programmés surveillent le site en ligne. `.github/workflows/site-check.yml` vérifie que le HTTP simple est redirigé vers HTTPS, que les en-têtes de sécurité sont envoyés, que la page d’erreur répond 404 et que Web Analytics est activé. `.github/workflows/link-check.yml` tourne chaque lundi, parcourt les pages du plan du site et n’échoue que sur un lien cassé à l’intérieur du site ; une source extérieure qui ne répond pas est signalée comme avertissement, car beaucoup d’hébergeurs refusent les requêtes venant des serveurs de GitHub.
+
+L’accessibilité est contrôlée avec axe (WCAG 2.1 AA) sur chaque page, en largeur ordinateur et téléphone. Les tableaux et graphiques qui défilent sur le côté deviennent des régions nommées que le clavier atteint (`scrollRegions()` dans `site/src/core.js`), et les titres se suivent sans sauter de niveau.
 
 `npm run check:reports` construit le rapport PDF pour environ 120 choix de visiteurs (toutes les cultures et leurs produits, les deux langues, des budgets de 1 000 USD à 5 millions USD, plusieurs devises, les modes d’irrigation, le plein champ, l’ombrière et la serre, des noms et des lieux très longs) et échoue si une page montre un défaut : rapport qui ne se construit pas, page hors A4, texte hors des marges ou sur un autre texte, valeur vide ou cassée, caractère absent de la police. Il demande `pdftotext` (poppler) et le module Python `fonttools`. Il tourne aussi sur GitHub à chaque changement du rapport, du moteur ou de ses données (`.github/workflows/report-check.yml`) ; un échec est signalé par courrier électronique au propriétaire du dépôt.
 

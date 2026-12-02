@@ -115,3 +115,44 @@
   const order = [1, 4, 3, 2, 6, 0, 5];
   ['en', 'fr'].forEach((lang) => { const S = I18N[lang].solutions; if (S && S.personas && S.personas.length === 7) S.personas = order.map((i) => S.personas[i]); });
 })();
+
+/* ---------- Legal pages, 2 December 2026: providers, offline copy, publisher and hosting, offers on written quote ---------- */
+(function () {
+  const put = (body, afterIdx, rows) => body.slice(0, afterIdx + 1).concat(rows, body.slice(afterIdx + 1));
+  const L = {
+    en: {
+      updated: 'Last updated 2 December 2026',
+      providers: ['Service providers', 'The site and its forms run on Vercel, in the United States, which also counts visits. Submissions are stored in a PostgreSQL database operated by Neon through Vercel. Emails leave from the Djalumo Agro mailbox hosted by Zoho. These providers may process data outside Rwanda and Cameroon; they act on our instructions and under their own security commitments.'],
+      security: ['Security', 'Every page is served over HTTPS only. The forms check each entry on our server, refuse automated submissions and limit repeated sending; to do so they keep a salted fingerprint of the network address, never the address itself. No secret key is ever sent to your browser.'],
+      cookies: 'This site sets no tracking cookies. Visits are counted with Vercel Web Analytics, which uses no cookie and stores no personal data: it records the page viewed, the referring site, the country and the type of device, as anonymous totals, so that we know which pages are read and where readers come from. Your language choice may be remembered in your own browser, and after a first visit your browser keeps a copy of the main pages and of the Season Planner so that they open without a connection. Both stay on your device and can be cleared in your browser settings.',
+      publisher: ['Publisher and hosting', 'This site is published by Franck Junior Djandja Tomwa, Founder of Djalumo Agro, an initiative whose legal registration is in progress. Contact: franck.djandja@djalumo.com. It is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States.'],
+      quotes: ['Offers and quotes', 'The services described on this site are provided on written quote. Nothing on the site is a binding offer: an engagement starts only once a quote has been accepted in writing. PDF reports from the Season Planner are reviewed by our team before they are sent and remain estimates.'],
+      links: ['Links to other sites', 'Links to sources and partners are given so that you can check our figures. We do not control those sites and are not responsible for their content.'],
+      changes: ['Changes to these terms', 'These terms may change as the platform develops. The date at the top of this page shows the version in force.'],
+      contact: ['Contact', 'Questions or disagreements about these terms can be sent through the contact form or to franck.djandja@djalumo.com. We will always look for an amicable solution first.']
+    },
+    fr: {
+      updated: 'Dernière mise à jour le 2 décembre 2026',
+      providers: ['Prestataires', 'Le site et ses formulaires fonctionnent chez Vercel, aux États-Unis, qui compte aussi les visites. Les envois sont conservés dans une base de données PostgreSQL exploitée par Neon via Vercel. Les courriers électroniques partent de la messagerie Djalumo Agro hébergée par Zoho. Ces prestataires peuvent traiter des données hors du Rwanda et du Cameroun ; ils agissent sur nos instructions et selon leurs propres engagements de sécurité.'],
+      security: ['Sécurité', 'Toutes les pages sont servies uniquement en HTTPS. Les formulaires vérifient chaque saisie sur notre serveur, refusent les envois automatisés et limitent les envois répétés ; pour cela ils conservent une empreinte salée de l’adresse réseau, jamais l’adresse elle-même. Aucune clé secrète n’est jamais envoyée à votre navigateur.'],
+      cookies: 'Ce site ne dépose aucun cookie de suivi. Les visites sont comptées avec Vercel Web Analytics, qui n’utilise aucun cookie et ne conserve aucune donnée personnelle : il enregistre la page vue, le site d’origine, le pays et le type d’appareil, en totaux anonymes, pour savoir quelles pages sont lues et d’où viennent les lecteurs. Votre choix de langue peut être mémorisé dans votre propre navigateur et, après une première visite, votre navigateur garde une copie des pages principales et du Planificateur de saison pour qu’elles s’ouvrent sans connexion. Les deux restent sur votre appareil et s’effacent dans les réglages de votre navigateur.',
+      publisher: ['Éditeur et hébergement', 'Ce site est édité par Franck Junior Djandja Tomwa, fondateur de Djalumo Agro, initiative dont l’immatriculation est en cours. Contact : franck.djandja@djalumo.com. Il est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.'],
+      quotes: ['Offres et devis', 'Les services présentés sur ce site sont fournis sur devis écrit. Rien sur le site ne constitue une offre ferme : un engagement ne commence qu’une fois un devis accepté par écrit. Les rapports PDF du Planificateur de saison sont relus par notre équipe avant leur envoi et restent des estimations.'],
+      links: ['Liens vers d’autres sites', 'Les liens vers des sources et des partenaires sont donnés pour que vous puissiez vérifier nos chiffres. Nous ne contrôlons pas ces sites et ne répondons pas de leur contenu.'],
+      changes: ['Évolution de ces conditions', 'Ces conditions peuvent évoluer avec la plateforme. La date en haut de cette page indique la version en vigueur.'],
+      contact: ['Contact', 'Les questions ou désaccords sur ces conditions peuvent être envoyés via le formulaire de contact ou à franck.djandja@djalumo.com. Nous chercherons toujours d’abord une solution à l’amiable.']
+    }
+  };
+  ['en', 'fr'].forEach((lang) => {
+    const o = L[lang], P = I18N[lang].privacy, T = I18N[lang].terms;
+    let pb = P.body.map((b, i) => (i === 4 ? [b[0], o.cookies] : b));
+    pb = put(pb, 3, [o.providers, o.security]);
+    I18N[lang].privacy = Object.assign({}, P, { updated: o.updated, body: pb });
+    let tb = T.body.slice(0, -1);
+    tb = put(tb, 0, [o.publisher]);
+    tb = put(tb, 2, [o.quotes]);
+    tb = put(tb, 4, [o.links]);
+    tb = tb.concat([o.changes, o.contact]);
+    I18N[lang].terms = Object.assign({}, T, { updated: o.updated, body: tb });
+  });
+})();

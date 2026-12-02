@@ -94,7 +94,7 @@ function worldMount(root) {
     else mk = '<circle class="mk dot ' + (kind === 'c' ? 'c' : 'm ' + st) + '" data-px="' + (kind === 'c' ? 3.2 : 4.4) + '" cx="' + x + '" cy="' + y + '" fill="#fff" stroke="' + (st === 'today' ? '#17794D' : '#1F5FAD') + '" stroke-width="2" vector-effect="non-scaling-stroke"/>';
     return '<g class="pt" data-n="' + k + '" data-g="' + g + '" tabindex="0" role="button" aria-label="' + esc(Wd.places[k][0] + ', ' + Wd.places[k][1]) + '">' + mk + '<text class="lbl' + (kind === 'c' ? ' sm' : '') + '" data-l="' + k + '" x="' + x + '" y="' + y + '">' + esc(Wd.places[k][0]) + '</text></g>';
   }).join('');
-  stage.insertAdjacentHTML('afterbegin', '<svg class="wm-svg" viewBox="0 0 ' + G.W + ' ' + G.H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(Wd.mapAria) + '">' +
+  stage.insertAdjacentHTML('afterbegin', '<svg class="wm-svg" viewBox="0 0 ' + G.W + ' ' + G.H + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="' + esc(Wd.mapAria) + '">' +
     '<path class="sph" d="' + G.sphere + '"/><path class="grat" d="' + G.grat + '"/><path class="lnd" d="' + G.land + '" opacity="0"/>' +
     '<path class="dk0" d="' + dotD(0) + '" stroke="#BFCBDA" stroke-linecap="round" stroke-width="2.6" vector-effect="non-scaling-stroke" fill="none"/>' +
     '<path class="dk1" d="' + dotD(1) + '" stroke="#8FA9C6" stroke-linecap="round" stroke-width="2.8" vector-effect="non-scaling-stroke" fill="none"/>' +

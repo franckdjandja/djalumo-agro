@@ -81,8 +81,13 @@ for (const lang of ['en', 'fr']) {
 parts.push(`const GUIDES = ${JSON.stringify(GUIDES)};`, `Object.assign(I18N.en.seo, ${JSON.stringify(guideSeo.en)}); Object.assign(I18N.fr.seo, ${JSON.stringify(guideSeo.fr)});`);
 // Insights: each publication of the LinkedIn page, kept on the site as a dated article (site/data/insights.txt).
 const INSIGHTS = insightData();
-for (const lang of ['en', 'fr']) for (const a of INSIGHTS) I18N[lang].seo['insights/' + a.slug] = [a.title[lang] + ' · Djalumo Agro', a.summary[lang]];
-parts.push(`const INSIGHTS = ${JSON.stringify(INSIGHTS)};`, `for (const a of INSIGHTS) { I18N.en.seo['insights/' + a.slug] = [a.title.en + ' · Djalumo Agro', a.summary.en]; I18N.fr.seo['insights/' + a.slug] = [a.title.fr + ' · Djalumo Agro', a.summary.fr]; }`);
+// Search results show about 60 characters of a title and 160 of a description: the brand is added only when the title
+// leaves room for it, and a long summary is cut at a word with an ellipsis (the article itself keeps the full text).
+const SEO_FN = `const seoTitle = (t) => ((t + ' · Djalumo Agro').length <= 62 ? t + ' · Djalumo Agro' : t);
+const seoDesc = (s) => { if (s.length <= 160) return s; const c = s.slice(0, 157); return c.slice(0, c.lastIndexOf(' ')).replace(/[\\s,;:.]+$/, '') + '…'; };`;
+const { seoTitle, seoDesc } = new Function(SEO_FN + ' return { seoTitle, seoDesc };')();
+for (const lang of ['en', 'fr']) for (const a of INSIGHTS) I18N[lang].seo['insights/' + a.slug] = [seoTitle(a.title[lang]), seoDesc(a.summary[lang])];
+parts.push(`const INSIGHTS = ${JSON.stringify(INSIGHTS)};`, SEO_FN, `for (const a of INSIGHTS) { I18N.en.seo['insights/' + a.slug] = [seoTitle(a.title.en), seoDesc(a.summary.en)]; I18N.fr.seo['insights/' + a.slug] = [seoTitle(a.title.fr), seoDesc(a.summary.fr)]; }`);
 parts.push(read('src/viz.js'), read('src/planner.js'), read('src/report.js'), read('src/world.js'), read('src/field.js'), read('src/guides.js'), read('src/insights.js'), read('src/pages.js'));
 if (target === 'android') parts.push(read('src/app.js'));
 // Minified with esbuild: identifiers shortened, comments and spaces removed; the text of the page stays in UTF-8.
@@ -151,13 +156,17 @@ function structuredData(k, lang) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
+// Search Console and Bing Webmaster Tools ownership tags, read from the environment and placed on the home page only.
+const VERIFY = (k) => k !== 'home' ? [] : [['google-site-verification', process.env.GOOGLE_SITE_VERIFICATION], ['msvalidate.01', process.env.BING_SITE_VERIFICATION]]
+  .filter(([, v]) => v && /^[\w-]{6,100}$/.test(v)).map(([n, v]) => `<meta name="${n}" content="${v}">`);
+
 function page(k, assets, lang = 'en', body) {
   let html = template;
   if (target === 'production') {
     const alt = [['en', 'en'], ['fr', 'fr'], ['x-default', 'en']].map(([h, l]) => `<link rel="alternate" hreflang="${h}" href="${urlOf(k, l)}">`);
     const art = insightOf(k), share = art ? `${SITE_URL}/img/insights/${art.slug}-share.jpg` : `${SITE_URL}/img/djalumo-agro-preview.png`;
     const head = [`<link rel="canonical" href="${urlOf(k, lang)}">`, ...alt, `<meta property="og:url" content="${urlOf(k, lang)}">`,
-      '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">',
+      '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">', ...VERIFY(k),
       `<link rel="alternate" type="application/rss+xml" title="${attr(I18N[lang].insights.feedTitle)}" href="${SITE_URL}${lang === 'fr' ? '/fr' : ''}/feed.xml">`,
       `<meta property="og:image" content="${share}">`, `<meta property="og:image:type" content="image/${art ? 'jpeg' : 'png'}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="627">',
       `<meta property="og:image:alt" content="${attr(art ? art.title[lang] : lang === 'fr' ? 'Djalumo Agro, intelligence agricole pour l’Afrique' : 'Djalumo Agro, agricultural decision intelligence for Africa')}">`, `<meta name="twitter:image" content="${share}">`, ...(art ? [`<meta property="article:published_time" content="${art.date}">`] : []),
