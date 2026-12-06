@@ -1,7 +1,7 @@
 name: Veille
 # Collecte chaque soir les actualités agricoles des sources de scripts/veille/sources.json
 # et les range sur la branche veille-data (veille/AAAA-MM-JJ.json et veille/latest.json).
-# Cette branche ne contient que des données : Vercel ne la déploie pas (voir vercel.json).
+# Cette branche ne contient que des données : son propre vercel.json, écrit à chaque passage, empêche Vercel de la déployer.
 on:
   schedule:
     # Le soir (22 h 23 à Nairobi), pour que la collecte soit prête avant la veille du matin même quand GitHub la retarde.
@@ -44,6 +44,8 @@ jobs:
             cd "$WT" && git checkout --orphan veille-data && git rm -rfq . && git clean -fdxq
             printf '%s\n' "Données de veille de Djalumo Agro, produites chaque nuit par .github/workflows/veille.yml sur la branche main." > README.md
           fi
+          # Vercel lit le vercel.json de la branche construite : celui-ci coupe tout déploiement de la branche de données.
+          printf '%s\n' '{' '  "$schema": "https://openapi.vercel.sh/vercel.json",' '  "git": {' '    "deploymentEnabled": false' '  }' '}' > vercel.json
           mkdir -p veille
           cp "$OUT"/*.json veille/
           find veille -name '20??-??-??.json' -mtime +90 -delete
