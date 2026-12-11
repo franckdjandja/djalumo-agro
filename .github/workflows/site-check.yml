@@ -29,6 +29,9 @@ jobs:
           if [ "$code" = "200" ]; then echo "::notice title=admin::page HTTP $code"; else echo "::error title=admin::page HTTP $code"; fail=1; fi
           code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/api/admin?r=me")
           if [ "$code" = "401" ]; then echo "::notice title=admin api::locked without a session (HTTP 401)"; else echo "::error title=admin api::HTTP $code, expected 401"; fail=1; fi
+          # A login request for an address without access: no email is sent, but the answer needs the admin tables (migration 0002)
+          resp=$(curl -s -w ' %{http_code}' -X POST -H 'Content-Type: application/json' -H 'X-DJ-Admin: 1' -H "Origin: $SITE" --data '{"action":"login_request","email":"site-check@example.com"}' "$SITE/api/admin")
+          case "$resp" in *'"status":"ok"'*' 200') echo "::notice title=admin schema::the admin tables answer";; *) echo "::error title=admin schema::$resp"; fail=1;; esac
           health=$(curl -s "$SITE/api/health?mail=verify")
           echo "::notice title=health::$health"
           echo "$health" | grep -q '"database":"ok"' || { echo "::error title=database::not ok"; fail=1; }
