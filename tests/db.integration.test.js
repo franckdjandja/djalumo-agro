@@ -1,24 +1,28 @@
 // Runs against a real PostgreSQL when TEST_DATABASE_URL is set (skipped otherwise).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import postgres from 'postgres';
 import { createRepository, createPostgresRateStore } from '../lib/db.js';
+import { migrate } from '../lib/migrations.js';
 
 const url = process.env.TEST_DATABASE_URL;
 const opts = { skip: !url && 'TEST_DATABASE_URL not set' };
-let sql, repo;
+let sql, repo, lock;
 
 before(async () => {
   if (!url) return;
+  lock = postgres(url, { max: 1, onnotice: () => {} });
+  await lock`select pg_advisory_lock(20261211)`; // the database test files share one database: one at a time
   sql = postgres(url, { max: 2, onnotice: () => {} });
-  await sql.unsafe('drop table if exists submission_events, admin_users, rate_limits, newsletter_subscribers, demo_requests, contact_inquiries cascade');
-  const schema = fs.readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8');
-  await sql.unsafe(schema);
-  await sql.unsafe(schema); // idempotent
+  await sql.unsafe('drop schema public cascade; create schema public;');
+  await migrate(sql);
+  assert.deepEqual((await migrate(sql)).applied, []); // a second run applies nothing
   repo = createRepository(sql);
 });
-after(async () => { if (sql) await sql.end(); });
+after(async () => {
+  if (sql) await sql.end();
+  if (lock) { await lock`select pg_advisory_unlock(20261211)`; await lock.end(); }
+});
 
 test('inquiry is stored with status NEW and timestamps', opts, async () => {
   const row = await repo.insertInquiry({ name: 'Ada Ngono', email: 'ada@example.org', organization: null, country: 'CM', phone: null, organizationType: 'FARM', subject: 'PILOT', message: 'We would like to join the Foumbot pilot season in 2027.', uiLanguage: 'fr' });

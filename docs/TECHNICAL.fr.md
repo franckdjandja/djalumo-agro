@@ -18,7 +18,8 @@ Porteur du projet : Franck Junior Djandja Tomwa · Zone pilote : Foumbot, Ouest 
 | Graphiques | Chiffres sourcés des terres et de l’irrigation au Cameroun, profondeur temporelle des données publiques, feuille de route avec jalons, explorateur d’architecture |
 | Formulaires | Contact, demande de démo, lettre d’information : validation côté client et serveur, pot de miel, piège temporel, limitation de débit, Cloudflare Turnstile en option, consentement |
 | Backend | `POST /api/contact`, `POST /api/demo`, `POST /api/newsletter`, `GET /api/unsubscribe`, `GET /api/health` |
-| Base de données | Schéma PostgreSQL avec statuts, horodatages, index, table d’audit et table des comptes administrateurs, prêt pour un futur `/admin` |
+| Base de données | PostgreSQL à migrations versionnées : une fiche par personne reliée à tous ses envois, journal d’audit non modifiable, rôles, sessions, fonction d’effacement |
+| Administration | `/admin` : connexion sans mot de passe, rôles, boîte de réception unifiée, contacts, newsletter, notes, exports CSV, équipe, journal, santé de la base |
 | Courriels | Couche de notification pour Resend ou Brevo, sélectionnée par variable d’environnement |
 | Mesure d’audience | Couche d’événements indépendante du fournisseur ; adaptateurs Plausible ou GA4 activés seulement s’ils sont configurés |
 
@@ -33,7 +34,9 @@ Le Planificateur de saison fonctionne aujourd’hui sur ce site. Le reste de la 
 ```
 api/                 points d’accès serverless (un fichier par route)
 lib/                 configuration, validation, sécurité, base de données, e-mails, synchronisation newsletter, gestionnaires
-db/schema.sql        schéma PostgreSQL (rejouable)
+db/migrations/       migrations PostgreSQL numérotées (0001_baseline.sql, 0002_crm_and_admin.sql…), appliquées une seule fois
+lib/admin/           espace d’administration : requêtes, sécurité, point d’accès /api/admin
+site/admin/          interface /admin (HTML, JavaScript et CSS sans dépendance)
 site/src/            sources du site : i18n.js et i18n-v3.js (tout le contenu, EN et FR), core.js, viz.js, world.js (carte des corridors),
                      field.js (preuves terrain et visionneuse), pages.js, analytics.js, styles.css
 site/src/engine.cjs  moteur du Planificateur (fonctions pures, exécutées dans le navigateur et dans les tests Node)
@@ -71,7 +74,7 @@ Avec l’outil Vercel, `npm run dev` remplace `scripts/serve.mjs`.
 
 1. Importer le dépôt dans Vercel. La commande de construction et le dossier de sortie sont définis dans `vercel.json`. Le site répond à `https://agro.djalumo.com`, son adresse publique ; `djalumo-agro.vercel.app` et `www.djalumo.com` y renvoient les visiteurs (la seconde par une redirection temporaire, pour garder le domaine de la marque libre pour un futur site d’ensemble). Régler `SITE_URL` pour le construire pour une autre adresse.
 2. Dans le projet Vercel, ouvrir Storage et créer une base PostgreSQL Neon reliée au projet. Elle fournit `DATABASE_URL`.
-3. Redéployer : chaque construction applique `db/schema.sql` automatiquement (rejouable), les tables sont donc créées sans aucune manipulation.
+3. Redéployer : chaque construction applique les migrations manquantes de `db/migrations` (voir plus bas), les tables sont donc créées sans aucune manipulation.
 4. Ajouter les variables facultatives de `.env.example` (courriels, Turnstile, `RATE_LIMIT_SALT`). Pour réserver les formulaires à l’adresse publique, régler `ALLOWED_ORIGINS`.
 5. Vérifier `https://votre-domaine/api/health` : la réponse doit contenir `"database":"ok"`.
 
@@ -133,11 +136,38 @@ Chaque nuit à 01 h 30 UTC, le flux `.github/workflows/veille.yml` lance `script
 
 ## Base de données
 
-Tables : `contact_inquiries`, `demo_requests`, `quote_requests`, `newsletter_subscribers`, `report_requests`, `rate_limits`, `admin_users`, `submission_events`. Statuts : `NEW`, `CONTACTED`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED`. Les listes déroulantes sont stockées sous forme de codes indépendants de la langue (par exemple `subject = PILOT`, `interest = FOUMBOT_PILOT`), prêts pour un CRM ou un tableau d’administration.
+PostgreSQL (Neon, relié au projet Vercel). Le schéma évolue uniquement par migrations versionnées.
 
-### Préparation de l’administration
+### Migrations
 
-Un futur espace `/admin` demandera : une authentification par un fournisseur d’identité (Auth.js, Clerk ou Supabase Auth) reliée à `admin_users`, des requêtes de liste et de filtre sur les colonnes indexées `status` et `created_at`, un export CSV, et l’écriture des changements de statut dans `submission_events`. Aucun point d’accès public ne lit les envois aujourd’hui.
+Chaque fichier `db/migrations/NNNN_nom.sql` est appliqué une seule fois, dans l’ordre, à l’intérieur d’une transaction, puis inscrit dans `schema_migrations` avec son empreinte SHA-256. Un verrou consultatif empêche deux déploiements de migrer en même temps. Une migration déjà appliquée ne se modifie jamais : toute évolution est un nouveau fichier, et un fichier modifié après coup arrête la migration. À la construction (`npm run build`), une base injoignable laisse passer le déploiement, mais une migration en échec l’arrête : une version du code ne part jamais en ligne sur une base qui ne lui correspond pas. `npm run db:migrate` applique à la main, `node scripts/migrate.mjs --status` liste ce qui est appliqué et ce qui attend.
+
+### Modèle
+
+| Table | Rôle |
+|---|---|
+| `contacts` | Une fiche par personne, clé : l’adresse e-mail normalisée. |
+| `contact_inquiries`, `demo_requests`, `quote_requests`, `report_requests`, `newsletter_subscribers` | Les envois des formulaires. Chacun porte `contact_id`, renseigné par un déclencheur de la base : aucun envoi ne reste orphelin, quel que soit le code qui l’écrit. |
+| `notes` | Notes internes sur une personne (`person`) ou un envoi (`message`, `demo`, `quote`, `report`, `newsletter`). |
+| `admin_users` | Comptes de l’administration, rôles `owner`, `editor`, `viewer`. Jamais supprimés, désactivés. Un déclencheur garde toujours au moins un propriétaire actif. |
+| `admin_login_tokens`, `admin_sessions` | Liens de connexion à usage unique et sessions. Seules les empreintes SHA-256 des secrets sont stockées. |
+| `audit_log` | Journal des connexions et des modifications. Ajout seulement : un déclencheur refuse toute modification ou suppression. Les changements de statut y sont écrits par déclencheur, avec l’administrateur qui agit ou `console` pour un changement fait en SQL. |
+| `rate_limits`, `schema_migrations` | Compteurs anti-abus (adresses réseau hachées) et versions du schéma. |
+
+Vues : `admin_inbox` (tous les envois sous une forme commune) et `admin_contacts` (fiches avec leur nombre de demandes). Fonctions : `erase_contact(id)` pour le droit à l’effacement (données personnelles remplacées partout, notes supprimées, fait conservé au journal) et `purge_expired()` pour le ménage des liens, sessions et compteurs expirés. Statuts des formulaires : `NEW`, `CONTACTED`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED`. Les listes déroulantes sont stockées sous forme de codes indépendants de la langue (par exemple `subject = PILOT`).
+
+## Administration
+
+L’espace `/admin` (non indexé, hors du plan du site et du cache hors ligne) s’appuie sur un seul point d’accès, `/api/admin`.
+
+* Connexion sans mot de passe : l’adresse saisie reçoit un lien personnel valable 15 minutes, une seule fois. La réponse est identique pour une adresse inconnue. Le lien porte le secret après `#`, que les navigateurs n’envoient pas aux serveurs : les outils de messagerie qui ouvrent les liens ne peuvent pas le consommer.
+* Session dans un cookie `__Host-` `HttpOnly`, `Secure`, `SameSite=Strict`, de 12 heures au plus, fermée après 2 heures sans activité, révocable depuis « Mon compte ». Retirer l’accès d’une personne ferme ses sessions.
+* Toute modification exige l’en-tête `X-DJ-Admin` et l’origine du site (protection CSRF), un corps JSON, un rôle suffisant et des données validées (Zod). Demandes de lien limitées par adresse réseau et par adresse e-mail.
+* Rôles : `viewer` lit ; `editor` change les statuts, écrit des notes et exporte ; `owner` gère aussi l’équipe, le journal, la page base de données et l’effacement.
+* Pages : tableau de bord, demandes (tous formulaires, filtres, recherche), fiche d’une demande (statut, notes, historique, autres demandes de la personne), contacts, newsletter, équipe, journal, base de données (tables, tailles, versions du schéma), mon compte (sessions).
+* Exports CSV pour tableur : UTF-8 avec BOM, formules neutralisées, chaque export inscrit au journal.
+* Le premier propriétaire est l’adresse publique `franck.djandja@djalumo.com`. `ADMIN_OWNER_EMAIL` (liste séparée par des virgules) ajoute ou rétablit des propriétaires à chaque déploiement.
+* Les rapports PDF se décident toujours depuis le lien d’examen reçu par e-mail, qui génère et envoie le document : l’administration les affiche sans changer leur statut.
 
 ## Contenu et langues
 

@@ -18,7 +18,8 @@ Project leader: Franck Junior Djandja Tomwa · Pilot zone: Foumbot, West Cameroo
 | Charts | Sourced land and irrigation figures for Cameroon, temporal coverage of public datasets, roadmap with gates, architecture explorer |
 | Forms | Contact, demo request, newsletter: client and server validation, honeypot, timing trap, rate limiting, optional Cloudflare Turnstile, consent |
 | Backend | `POST /api/contact`, `POST /api/demo`, `POST /api/newsletter`, `GET /api/unsubscribe`, `GET /api/health` |
-| Database | PostgreSQL schema with statuses, timestamps, indexes, audit table and admin accounts table, ready for a future `/admin` |
+| Database | PostgreSQL with versioned migrations: one contact record per person linked to every submission, append only audit log, roles, sessions, erasure function |
+| Administration | `/admin`: passwordless login, roles, unified inbox, contacts, newsletter, notes, CSV exports, team, journal, database health |
 | Email | Notification layer for Resend or Brevo, switchable by environment variable |
 | Analytics | Provider neutral event layer; Plausible or GA4 adapters activate only when configured |
 
@@ -33,7 +34,9 @@ The Season Planner runs on this site today. The rest of the product platform (mo
 ```
 api/                 serverless endpoints (one file per route)
 lib/                 config, validation, security, database, email, newsletter sync, handlers
-db/schema.sql        PostgreSQL schema (idempotent)
+db/migrations/       numbered PostgreSQL migrations (0001_baseline.sql, 0002_crm_and_admin.sql…), each applied once
+lib/admin/           admin area: queries, security, /api/admin endpoint
+site/admin/          /admin interface (dependency free HTML, JavaScript and CSS)
 site/src/            website sources: i18n.js and i18n-v3.js (all content, EN and FR), core.js, viz.js, world.js (corridor map),
                      field.js (field evidence and viewer), pages.js, analytics.js, styles.css
 site/src/engine.cjs  Season Planner engine (pure functions, runs in the browser and in Node tests)
@@ -71,7 +74,7 @@ With the Vercel CLI you can use `npm run dev` instead of `scripts/serve.mjs`.
 
 1. Import the repository in Vercel. Build command and output folder are set in `vercel.json`. The site answers at `https://agro.djalumo.com`, its public address; `djalumo-agro.vercel.app` and `www.djalumo.com` send visitors there (the second with a temporary redirect, so that the brand domain stays free for a future umbrella site). Set `SITE_URL` to build it for another address.
 2. In the Vercel project, open Storage and create a Neon PostgreSQL database connected to the project. It provides `DATABASE_URL`.
-3. Redeploy: every build applies `db/schema.sql` automatically (idempotent), so the tables are created without any manual step.
+3. Redeploy: every build applies the pending migrations in `db/migrations` (see below), so the tables are created without any manual step.
 4. Add the optional variables from `.env.example` (email, Turnstile, `RATE_LIMIT_SALT`). To restrict the forms to the public address, set `ALLOWED_ORIGINS`.
 5. Check `https://your-domain/api/health`: it must answer `"database":"ok"`.
 
@@ -138,11 +141,38 @@ Every night at 01:30 UTC the `.github/workflows/veille.yml` workflow runs `scrip
 
 ## Database
 
-Tables: `contact_inquiries`, `demo_requests`, `quote_requests`, `newsletter_subscribers`, `report_requests`, `rate_limits`, `admin_users`, `submission_events`. Statuses: `NEW`, `CONTACTED`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED`. Select fields are stored as language independent codes (for example `subject = PILOT`, `interest = FOUMBOT_PILOT`), so the data is ready for a CRM or an admin dashboard.
+PostgreSQL (Neon, linked to the Vercel project). The schema only changes through versioned migrations.
 
-### Admin readiness
+### Migrations
 
-A future `/admin` area needs: authentication through an identity provider (Auth.js, Clerk or Supabase Auth) mapped to `admin_users`, list and filter queries on the indexed `status` and `created_at` columns, CSV export, and status changes written to `submission_events`. No public endpoint reads submissions today.
+Each `db/migrations/NNNN_name.sql` file is applied once, in order, inside a transaction, and recorded in `schema_migrations` with its SHA-256 checksum. An advisory lock keeps two deployments from migrating at the same time. An applied migration is never edited: every change is a new file, and a file edited afterwards stops the run. During the build (`npm run build`) an unreachable database lets the deployment through, but a failing migration stops it, so code never goes live on a database it does not match. `npm run db:migrate` applies by hand; `node scripts/migrate.mjs --status` lists applied and pending files.
+
+### Model
+
+| Table | Purpose |
+|---|---|
+| `contacts` | One record per person, keyed by the normalised email. |
+| `contact_inquiries`, `demo_requests`, `quote_requests`, `report_requests`, `newsletter_subscribers` | Form submissions. Each carries `contact_id`, set by a database trigger, so no submission is left unlinked whatever code writes it. |
+| `notes` | Internal notes on a person (`person`) or a submission (`message`, `demo`, `quote`, `report`, `newsletter`). |
+| `admin_users` | Admin accounts with roles `owner`, `editor`, `viewer`. Never deleted, deactivated. A trigger always keeps one active owner. |
+| `admin_login_tokens`, `admin_sessions` | Single use login links and sessions. Only SHA-256 hashes of the secrets are stored. |
+| `audit_log` | Journal of logins and changes. Append only: a trigger refuses updates and deletes. Status changes are written by trigger, with the acting administrator, or `console` for a change made in SQL. |
+| `rate_limits`, `schema_migrations` | Abuse counters (hashed network addresses) and schema versions. |
+
+Views: `admin_inbox` (every submission in one shape) and `admin_contacts` (people with their number of submissions). Functions: `erase_contact(id)` for erasure requests (personal data replaced everywhere, notes deleted, the fact kept in the journal) and `purge_expired()` for expired links, sessions and counters. Form statuses: `NEW`, `CONTACTED`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED`. Select fields are stored as language independent codes (for example `subject = PILOT`).
+
+## Administration
+
+The `/admin` area (not indexed, outside the sitemap and the offline cache) uses a single endpoint, `/api/admin`.
+
+* Passwordless login: the address receives a personal link valid for 15 minutes, once. The answer is the same for an unknown address. The secret sits after `#`, which browsers never send to servers, so mail scanners that open links cannot use it up.
+* Session in a `__Host-` cookie, `HttpOnly`, `Secure`, `SameSite=Strict`, 12 hours at most, closed after 2 idle hours, revocable from "Mon compte". Removing someone's access closes their sessions.
+* Every change requires the `X-DJ-Admin` header and the site origin (CSRF protection), a JSON body, a sufficient role and validated input (Zod). Link requests are rate limited per network address and per email.
+* Roles: `viewer` reads; `editor` changes statuses, writes notes and exports; `owner` also manages the team, the journal, the database page and erasure.
+* Pages: dashboard, submissions (all forms, filters, search), submission detail (status, notes, history, the person's other submissions), contacts, newsletter, team, journal, database (tables, sizes, schema versions), account (sessions).
+* CSV exports for spreadsheets: UTF-8 with BOM, formulas neutralised, every export journaled.
+* The first owner is the public address `franck.djandja@djalumo.com`. `ADMIN_OWNER_EMAIL` (comma separated) adds or restores owners on every deployment.
+* PDF reports are still decided from the review link in the email, which generates and sends the document: the admin area shows them without changing their status.
 
 ## Content and languages
 

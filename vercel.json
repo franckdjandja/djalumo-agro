@@ -31,7 +31,8 @@
   "git": {
     "deploymentEnabled": {
       "veille-data": false,
-      "diag-mail": false
+      "diag-mail": false,
+      "admin-db": false
     }
   },
   "functions": {
@@ -59,6 +60,10 @@
       "maxDuration": 30,
       "memory": 1024,
       "includeFiles": "{site/src/engine.cjs,site/src/i18n.js,site/src/i18n-v3.js,site/src/i18n-v4.js,site/src/i18n-v5.js,site/src/i18n-v7.js,site/data/kb.json,lib/report/fonts/*.ttf}"
+    },
+    "api/admin.js": {
+      "maxDuration": 15,
+      "memory": 256
     }
   },
   "headers": [
@@ -92,6 +97,19 @@
         {
           "key": "Cross-Origin-Opener-Policy",
           "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     },

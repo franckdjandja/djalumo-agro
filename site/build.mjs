@@ -427,6 +427,12 @@ self.addEventListener('fetch', (e) => {
     });
     fs.writeFileSync(path.join(out, l === 'fr' ? 'fr/feed.xml' : 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>${xml(I.feedTitle)}</title>\n    <link>${urlOf('insights', l)}</link>\n    <description>${xml(I.feedDesc)}</description>\n    <language>${l === 'fr' ? 'fr' : 'en'}</language>\n    <atom:link href="${self}" rel="self" type="application/rss+xml"/>\n    <lastBuildDate>${rfc822(newest)}</lastBuildDate>\n${items.join('\n')}\n  </channel>\n</rss>\n`);
   }
-  fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  // Administration area: /admin, out of the sitemap and of the offline cache, served by /api/admin (lib/admin).
+  const adminSrc = path.join(root, 'admin'), adminOut = path.join(out, 'admin');
+  const adminVersion = crypto.createHash('sha256').update(fs.readFileSync(path.join(adminSrc, 'app.js'))).update(fs.readFileSync(path.join(adminSrc, 'app.css'))).digest('hex').slice(0, 10);
+  fs.mkdirSync(adminOut, { recursive: true });
+  for (const f of ['app.js', 'app.css']) fs.copyFileSync(path.join(adminSrc, f), path.join(adminOut, f));
+  fs.writeFileSync(path.join(out, 'admin.html'), fs.readFileSync(path.join(adminSrc, 'admin.html'), 'utf8').replaceAll('__V__', adminVersion));
   console.log(`production build: ${ROUTES.length} pages in English and French (${prerendered} prerendered), ${assets.js} (${(js.length / 1024).toFixed(0)} KB), ${assets.css}`);
 }

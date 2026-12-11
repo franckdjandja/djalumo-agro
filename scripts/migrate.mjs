@@ -1,9 +1,12 @@
-// Applies db/schema.sql (idempotent).
-//   npm run db:migrate            -> fails if no database is configured
-//   node scripts/migrate.mjs --if-configured   -> used by the deployment build: skips quietly without a database
-//                                                 and never blocks the deployment if the database is unreachable
-import fs from 'node:fs';
+// Applies the versioned migrations in db/migrations (see lib/migrations.js).
+//   npm run db:migrate                        -> fails if no database is configured
+//   node scripts/migrate.mjs --if-configured  -> used by the deployment build: skips quietly without a database
+//                                                or when the database cannot be reached, but a migration that
+//                                                fails stops the build, so a version never goes live on a
+//                                                database it does not match.
+//   node scripts/migrate.mjs --status         -> lists applied and pending migrations
 import postgres from 'postgres';
+import { migrate, ensureOwners, listMigrations } from '../lib/migrations.js';
 
 const soft = process.argv.includes('--if-configured');
 // Neon's Vercel integration provides DATABASE_URL (pooled) and DATABASE_URL_UNPOOLED (direct, preferred for schema changes)
@@ -14,12 +17,29 @@ if (!url) {
 }
 const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url) || url.includes('host=/');
 const sql = postgres(url, { ssl: local ? false : 'require', max: 1, connect_timeout: 15, onnotice: () => {} });
+
 try {
-  await sql.unsafe(fs.readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8'));
-  console.log('[migrate] Schema applied.');
+  await sql`select 1`;
 } catch (e) {
-  console.error('[migrate] Migration failed:', e.message);
-  if (!soft) process.exitCode = 1;
+  console.error('[migrate] Database unreachable:', e.message);
+  await sql.end({ timeout: 2 }).catch(() => {});
+  process.exit(soft ? 0 : 1);
+}
+
+try {
+  if (process.argv.includes('--status')) {
+    const done = await sql`select version, name, applied_at from schema_migrations order by version`.catch(() => []);
+    const have = new Set(done.map((r) => r.version));
+    for (const r of done) console.log(`applied  ${String(r.version).padStart(4, '0')}_${r.name}  ${r.applied_at.toISOString()}`);
+    for (const m of listMigrations()) if (!have.has(m.version)) console.log(`pending  ${m.file}`);
+  } else {
+    const r = await migrate(sql, { log: (m) => console.log(m) });
+    const owners = await ensureOwners(sql, process.env.ADMIN_OWNER_EMAIL);
+    console.log(`[migrate] Database at version ${r.current}${r.applied.length ? '' : ' (nothing to apply)'}${owners ? `, ${owners} owner(s) ensured` : ''}.`);
+  }
+} catch (e) {
+  console.error('[migrate]', e.message);
+  process.exitCode = 1;
 } finally {
   await sql.end({ timeout: 5 });
 }
