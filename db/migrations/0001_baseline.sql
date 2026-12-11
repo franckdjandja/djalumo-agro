@@ -1,5 +1,6 @@
--- Djalumo Agro · website database schema (PostgreSQL 14+)
--- Idempotent: safe to run more than once. Apply with `npm run db:migrate`.
+-- Migration 0001 · baseline: the website schema as it stood before versioned migrations (PostgreSQL 14+).
+-- Idempotent, so it records cleanly on a database that already had these tables. Never edit an applied migration:
+-- add a new numbered file instead. Applied by `npm run db:migrate` and by every deployment build.
 
 create extension if not exists pgcrypto;
 

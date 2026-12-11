@@ -1,0 +1,37 @@
+# Every push and pull request: the whole test suite, including the database tests on a real PostgreSQL 16
+# (migrations, contacts, audit log, roles, sessions, erasure and the /api/admin endpoint).
+name: Tests
+on:
+  push:
+    branches-ignore: [veille-data, diag-mail]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dj
+          POSTGRES_PASSWORD: dj
+          POSTGRES_DB: dj_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U dj -d dj_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://dj:dj@localhost:5432/dj_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Migrations apply on an empty database and a second run applies nothing
+        run: |
+          DATABASE_URL=$TEST_DATABASE_URL node scripts/migrate.mjs
+          DATABASE_URL=$TEST_DATABASE_URL node scripts/migrate.mjs | grep -q 'nothing to apply'

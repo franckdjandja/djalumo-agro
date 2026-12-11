@@ -25,6 +25,10 @@ jobs:
             if [ "$code" = "200" ]; then echo "::notice title=page $p::HTTP $code"; else echo "::error title=page $p::HTTP $code"; fail=1; fi
           done
           curl -s "$SITE/fr/offers" | grep -q 'id="f-quote"' && echo "::notice title=offers form::present" || { echo "::error title=offers form::missing"; fail=1; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/admin")
+          if [ "$code" = "200" ]; then echo "::notice title=admin::page HTTP $code"; else echo "::error title=admin::page HTTP $code"; fail=1; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/api/admin?r=me")
+          if [ "$code" = "401" ]; then echo "::notice title=admin api::locked without a session (HTTP 401)"; else echo "::error title=admin api::HTTP $code, expected 401"; fail=1; fi
           health=$(curl -s "$SITE/api/health?mail=verify")
           echo "::notice title=health::$health"
           echo "$health" | grep -q '"database":"ok"' || { echo "::error title=database::not ok"; fail=1; }
