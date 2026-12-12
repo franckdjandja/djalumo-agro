@@ -165,7 +165,7 @@ en: {
     crop: 'Crop', area: 'Area requested', areaUnit: 'ha',
     month: 'Start month', monthHint: 'Sowing, or nursery for transplanted crops',
     irrig: 'Irrigation available on site', equip: 'Add irrigation equipment (pilot reference USD 5,000)',
-    crops: { tomato: 'Tomato', cucumber: 'Cucumber', greenbean: 'Green bean', zucchini: 'Zucchini', pepper: 'Pepper', chili: 'Chili pepper' },
+    crops: { tomato: 'Tomato', cucumber: 'Cucumber', greenbean: 'Green bean', zucchini: 'Zucchini', pepper: 'Sweet pepper', chili: 'Chili pepper' },
     cropTag: { tomato: 'MVP', other: 'V2' },
     kArea: 'Feasible area', kTier: 'Budget tier', kCycle: 'Season length',
     weeks: 'weeks', capitalUsd: 'Capital in USD',
@@ -221,7 +221,7 @@ en: {
 
   ev: [
     { img: 'clearing', p: 'Phase 1 · Sept to Oct 2024', t: 'Launch on 1 ha', d: 'Strong early growth; extreme heat yellowed the cucumbers at harvest; pump irrigation costly and insufficient.', r: 'Partial harvest, negative result' },
-    { img: 'bulk-sacks', p: 'Phase 2 · Nov 2024 to Mar 2025', t: 'Secondary marshy site', d: 'Heat at flowering without automated irrigation destroyed the pepper; bulk sales in 50 kg sacks.', r: 'Costs covered at best' },
+    { img: 'bulk-sacks', p: 'Phase 2 · Nov 2024 to Mar 2025', t: 'Secondary marshy site', d: 'Heat at flowering without automated irrigation destroyed the sweet pepper; bulk sales in 50 kg sacks.', r: 'Costs covered at best' },
     { img: 'tomato-rows', p: 'Phase 3 · Apr to Jul 2025', t: 'Staked tomato', d: 'Whitefly pressure and fruit rot, partly controlled; good quality but low local prices.', r: 'No profit' },
     { img: 'harvest-2025', p: 'Phase 4 · Aug to Oct 2025', t: 'Relaunch of the main site', d: 'Good growth and a harvest from mid October; an election crisis then closed markets and transport.', r: 'Total commercial loss' }
   ],
@@ -471,7 +471,7 @@ en: {
     lessonsH: 'Each field problem became a product requirement.',
     prob: 'Field problem', req: 'Djalumo Agro requirement',
     lessons: [
-      ['Heat at flowering', 'Cucumbers yellowed, pepper lost', 'Climate risk score for each planting window, heat alerts, irrigation need in every Season Plan'],
+      ['Heat at flowering', 'Cucumbers yellowed, sweet pepper lost', 'Climate risk score for each planting window, heat alerts, irrigation need in every Season Plan'],
       ['Costly, insufficient irrigation', 'Manual pumping from a marshy source', 'Water budget and irrigation cost line, with equipment options sized to the budget'],
       ['Pest pressure', 'Whiteflies, caterpillars, fruit rot', 'Pest and disease risk calendar by crop stage, alerts, photo diagnosis in a later release'],
       ['Site exposure', 'Monkeys, remote site, expensive transport', 'Site score: water, road access, wildlife exposure, distance to market'],
@@ -517,7 +517,7 @@ en: {
       ['Engineering studies', 'Telecommunications engineer', 'The technical training that made it possible to bring technology into farming.'],
       ['September 2021', 'The vision presented in Kigali', 'After a stay on the father’s plantation (tomato, eggplant, cucumber), the project is presented to entrepreneurs, people in the sector and potential investors.'],
       ['September 2024', 'Cam_Agri For Africa pilot launched', 'Main site of 1 ha, USD 5,000 of own capital; heat, water and packaging problems.'],
-      ['Nov 2024 to Jul 2025', 'Secondary marshy site', 'Cucumber, pepper and zucchini, then staked tomato; pests and low prices.'],
+      ['Nov 2024 to Jul 2025', 'Secondary marshy site', 'Cucumber, sweet pepper and zucchini, then staked tomato; pests and low prices.'],
       ['Aug to Oct 2025', 'Relaunch of the main site', 'Good crop, but an election crisis closed markets at harvest: total commercial loss.'],
       ['September 2026', 'Advanced data analytics certification', 'Google Advanced Data Analytics Professional Certificate: Python, machine learning.'],
       ['October 2026', 'Djalumo Agro designed', 'A decision platform for any budget, in English and French.']
@@ -540,7 +540,7 @@ en: {
     expCols: ['Release', 'Crops', 'Geography', 'Criterion to move on'],
     exp: [
       ['MVP', 'Tomato', 'Foumbot and surroundings', '30 active growers complete a season and rate the Season Plan useful'],
-      ['Version 2', 'Adds cucumber, green beans, zucchini, pepper', 'Noun division and Bafoussam', 'Yield predictions measured against a real season; first paying subscribers'],
+      ['Version 2', 'Adds cucumber, green beans, zucchini, sweet pepper', 'Noun division and Bafoussam', 'Yield predictions measured against a real season; first paying subscribers'],
       ['Version 3', 'Adds maize, sorghum and other staple crops', 'West region, then other regions of Cameroon', 'At least one partnership signed with a financial institution'],
       ['Version 4', 'Broad crop catalogue', 'Central, West and East Africa, starting with Rwanda and Kenya', 'Sustainable business model in Cameroon']
     ],
