@@ -198,3 +198,9 @@
   I18N.en.seo.founder = ['Franck Junior Djandja Tomwa, founder of Djalumo Agro', 'Franck Junior Djandja Tomwa, engineer and data analyst, founded Djalumo Agro. His story and his articles on farm budgets, soil, water and markets in Africa.'];
   I18N.fr.seo.founder = ['Franck Junior Djandja Tomwa, fondateur de Djalumo Agro', 'Franck Junior Djandja Tomwa, ingénieur et analyste de données, a fondé Djalumo Agro. Son parcours et ses articles sur l’agriculture en Afrique.'];
 })();
+
+/* Topics, 13 December 2026: every article carries its topics, and each topic with two articles or more has its own page. */
+(function () {
+  Object.assign(I18N.en.insights, { topics: 'Topics', browse: 'Browse by topic', topic: 'Topic', count: (n) => n + (n > 1 ? ' articles' : ' article') });
+  Object.assign(I18N.fr.insights, { topics: 'Thèmes', browse: 'Parcourir par thème', topic: 'Thème', count: (n) => n + (n > 1 ? ' articles' : ' article') });
+})();

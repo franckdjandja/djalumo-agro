@@ -1,4 +1,5 @@
 @@ from-ridges-to-harvest-cucumber-foumbot|2026-11-14|Field journal|Journal de terrain|billon-recolte|field
+K: field-record, cucumber, cameroon
 T: From ridges to harvest: one hectare of cucumber in Foumbot
 T: Du billon à la récolte : un hectare de concombre à Foumbot
 S: The first phase of our commercial pilot, September and October 2024: a field that held, and a result decided elsewhere.
@@ -20,6 +21,7 @@ Sur la parcelle elle-même, la saison s’est déroulée comme prévu : le sol e
 
 C’est pour cette raison qu’un score de site, qui tient compte de l’accès à l’eau, de l’accès routier, de l’exposition à la faune et de la distance au marché, fait partie de la prochaine version du Planificateur de saison. Un bon champ au mauvais endroit reste un risque, à Foumbot comme partout ailleurs en Afrique.
 @@ a-note-from-our-founder|2026-11-15|Perspective|Perspective|mot-du-fondateur|about
+K: season-planner, finance, cameroon
 T: A note from our founder
 T: Un mot de notre fondateur
 S: Farming in Africa deserves to be a modern, industrial and respected trade. Capital follows evidence: why Djalumo Agro decides the season before planting it.
@@ -45,6 +47,7 @@ Djalumo Agro est bâti sur cette leçon : décider la saison avant de la planter
 
 Franck Junior Djandja Tomwa, fondateur de Djalumo Agro
 @@ decide-the-season-before-you-plant-it|2026-11-16|Launch|Lancement|lancement-v2|planner
+K: season-planner, finance
 T: Decide the season before you plant it
 T: Décider la saison avant de la planter
 S: A farming season is decided in its first weeks. The Season Planner brings the facts forward, before the capital is committed, at any scale.
@@ -66,6 +69,7 @@ Il est né du terrain. De septembre 2024 à octobre 2025, nous avons conduit un 
 
 Nous commençons au Cameroun, mais la question est africaine : comment engager du capital dans l’agriculture avec les faits en main. Nous partagerons ici ce que nous mesurons, ce que nous apprenons et la préparation de la saison pilote de 2027, avec les entreprises, les investisseurs et les institutions qui financent l’agriculture africaine, parmi lesquels la Banque africaine de développement, le FIDA et l’AGRA.
 @@ the-field-record-2024-2025|2026-11-17|Field journal|Journal de terrain|post-02_releve-terrain|field
+K: field-record, cameroon
 T: The field record behind Djalumo Agro, 2024 to 2025
 T: Le relevé terrain qui fonde Djalumo Agro, 2024 à 2025
 S: Four production phases, two sites, seventy-three photographs. Each loss had a cause we could name, and each cause is now a line in the Season Plan.
@@ -107,6 +111,7 @@ Chacune est désormais une ligne du Plan de saison, chiffrée avant tout engagem
 
 Aucune de ces causes n’est propre à Foumbot. La chaleur à la floraison, l’eau et la manutention après récolte pèsent sur les projets agricoles de toute l’Afrique, et elles sont au cœur des travaux du World Vegetable Center et du CGIAR.
 @@ petrol-pump-or-solar-pump|2026-11-18|Solutions and technologies|Solutions et technologies|pompe-solaire-v2|planner
+K: water, equipment, tomato
 T: Petrol pump or solar pump? The answer is in the operating account
 T: Motopompe ou pompe solaire ? La réponse est dans le compte d’exploitation
 S: On one hectare of dry-season tomato, petrol costs about 735,000 FCFA over three seasons; about 126,000 USD at 100 hectares. What solar changes.
@@ -134,6 +139,7 @@ La bonne question est celle du coût énergétique que le projet porte sur sa du
 SRC: MINADER, tomato technical and economic sheet, 2024|MINADER, fiche technico-économique de la tomate, 2024|
 SRC: Efficiency for Access, Solar Water Pumps brief, June 2021|Efficiency for Access, note sur les pompes solaires, juin 2021|
 @@ the-dry-season-has-begun-in-west-cameroon|2026-11-19|Climate and season|Climat et saison|saison-seche|planner
+K: climate, water, cameroon
 T: The dry season has begun in West Cameroon
 T: La saison sèche a commencé dans l’Ouest du Cameroun
 S: From November to February, Foumbot receives about 78 mm of rain against 556 mm of evaporative demand. Three decisions for any dry-season investment.
@@ -161,6 +167,7 @@ Les pluies reviennent en général en mars et s’installent en avril. Le Planif
 SRC: Climate-Data.org, modelled climatology 1991 to 2021, Foumbot|Climate-Data.org, climatologie modélisée 1991 à 2021, Foumbot|https://en.climate-data.org
 SRC: FAO, Irrigation and Drainage Paper 56, Hargreaves method|FAO, Bulletin d’irrigation et de drainage 56, méthode de Hargreaves|https://www.fao.org/4/x0490e/x0490e00.htm
 @@ this-week-in-agriculture-1|2026-11-20|This week in agriculture No. 1|L’essentiel agricole n° 1|essentiel-agricole-01|home
+K: weekly-digest, cameroon, finance, climate
 T: This week in agriculture: five facts for those who invest in African farming
 T: L’essentiel agricole : cinq faits pour ceux qui investissent dans l’agriculture africaine
 S: Rice in Ndop, Cameroon’s milk gap, African Development Bank capital through local banks, COP31 and the climate finance gap for agriculture.
@@ -194,6 +201,7 @@ Cette semaine en agriculture : cinq faits pour ceux qui investissent dans l’ag
 
 Notre lecture : la demande est là, les importations le prouvent, mais le capital n’est pas encore là où est le besoin. Les projets chiffrés avant de démarrer seront les premiers servis.
 @@ staked-tomato-from-nursery-to-fruit-set|2026-11-21|Field journal|Journal de terrain|tomate-tuteuree|field
+K: field-record, tomato
 T: Staked tomato, from nursery to fruit set
 T: La tomate tuteurée, de la pépinière à la nouaison
 S: About 25,000 stakes per hectare, 2.5 million for 100 hectares: at project scale, staking becomes a supply question. Our secondary site in Foumbot, 2025.
@@ -219,6 +227,7 @@ Le tuteurage est un travail discret, mais il façonne la récolte. Un plant tute
 
 Sur ce site, la qualité a suivi. La marge, non : mouches blanches, chenilles et pourriture des fruits ont dû être combattues toute la saison, et les prix locaux sont restés bas. Le tuteurage protège la culture ; seuls un calendrier phytosanitaire et un plan de vente protègent le résultat.
 @@ youth-jobs-and-agricultural-investment|2026-11-22|Perspective|Perspective|emploi-jeunes|home
+K: finance, policy
 T: Youth, jobs and agricultural investment in Africa
 T: Jeunes, emploi et investissement agricole en Afrique
 S: More than 330 million young people in Sub-Saharan Africa will reach working age between 2025 and 2035. Africa’s jobs question is largely an agricultural investment question.
@@ -245,6 +254,7 @@ L’argent commence à bouger. Le Groupe de la Banque mondiale prévoit de plus 
 C’est le travail que Djalumo Agro a choisi, à partir du Cameroun et pour tout le continent.
 SRC: World Bank, The Global Jobs Challenge, March 2026|Banque mondiale, The Global Jobs Challenge, mars 2026|
 @@ the-break-even-price-in-one-minute|2026-11-23|Understand|Comprendre|prix-equilibre|planner
+K: season-planner, tomato, markets
 T: The break-even price, in one minute
 T: Le prix d’équilibre, en une minute
 S: One hectare of irrigated tomato planted in December breaks even at 121 FCFA per kilogram: the price can fall by half before it loses money.
@@ -275,6 +285,7 @@ Le plan attend environ 251 FCFA le kilogramme à la récolte, de mars à mai. Le
 Un prix d’équilibre ne prédit rien. Il mesure la marge de manœuvre d’un projet avant l’engagement du capital.
 SRC: MINADER, tomato technical and economic sheet, 2024|MINADER, fiche technico-économique de la tomate, 2024|
 @@ 500000-usd-of-tomato-four-outcomes|2026-11-24|The numbers|Les chiffres|planificateur-500k|planner
+K: season-planner, tomato, finance
 T: 500,000 USD of tomato: four outcomes, not a forecast
 T: 500 000 USD de tomate : quatre issues, pas une prévision
 S: The Season Planner on 39 hectares of tomato in West Cameroon: an expected margin of about 177,000 USD, and about one chance in seven of losing 194,000 USD.
@@ -320,6 +331,7 @@ Le plan pose aussi la décision suivante, avant de planter : au rendement moyen,
 
 Vous investissez ou produisez en Afrique : quelle ligne regardez-vous en premier ?
 @@ read-the-soil-before-committing-capital|2026-11-25|Solutions and technologies|Solutions et technologies|analyse-sols|planner
+K: fertiliser, tomato, cameroon
 T: Read the soil before committing capital
 T: Lire le sol avant d’engager le capital
 S: Cameroon is mapping its soils with 27,300 samples. On 100 hectares of tomato, some 142 million FCFA of fertiliser rest on a recommendation a soil test can confirm.
@@ -364,6 +376,7 @@ SRC: Cameroon Tribune, 2 October 2026|Cameroon Tribune, 2 octobre 2026|
 SRC: African Union, Africa Fertilizer and Soil Health Summit, 2024|Union africaine, sommet sur les engrais et la santé des sols, 2024|
 SRC: Hengl et al., African soil properties and nutrients mapped at 30 m, Scientific Reports, 2021|Hengl et al., propriétés et éléments nutritifs des sols africains à 30 m, Scientific Reports, 2021|
 @@ tomato-in-cameroon-month-by-month|2026-11-26|Markets and prices|Marchés et prix|tomate-mois-par-mois|planner
+K: tomato, markets, cameroon
 T: Tomato in Cameroon, month by month
 T: La tomate au Cameroun, mois par mois
 S: Foumbot supplies almost 40% of Cameroon’s tomatoes, and in March 2026 a crate sold below its cost. What the price calendar says, and when it fails.
@@ -400,6 +413,7 @@ SRC: Ministry of Agriculture, quoted by EcoMatin, 23 September 2026|Ministère d
 SRC: KOACI, 9 March 2026|KOACI, 9 mars 2026|
 SRC: Pressenza, 25 February 2026|Pressenza, 25 février 2026|
 @@ this-week-in-agriculture-2|2026-11-27|This week in agriculture No. 2|L’essentiel agricole n° 2|essentiel-agricole-02|home
+K: weekly-digest, finance, water, east-africa
 T: This week in agriculture: where capital went in African farming
 T: L’essentiel agricole : où est allé le capital agricole en Afrique
 S: Projects screened in Yaoundé, irrigation prepared in Kenya, long-term money for seed, a fund for cooperatives and tickets for food processors.
@@ -446,6 +460,7 @@ SRC: FMO, 19 November 2026|FMO, 19 novembre 2026|https://www.fmo.nl/news-detail/
 SRC: FMO, 18 November 2026|FMO, 18 novembre 2026|
 SRC: Africa Private Equity News, 17 November 2026|Africa Private Equity News, 17 novembre 2026|
 @@ the-harvest-that-never-reached-the-market|2026-11-28|Field journal|Journal de terrain|relance-2025|field
+K: field-record, cucumber, post-harvest, markets
 T: The harvest that never reached the market
 T: La récolte qui n’a jamais atteint le marché
 S: One hectare of cucumber relaunched in 2025, sown in three waves and ready in mid-October, lost when the unrest after the election closed roads and markets.
@@ -479,6 +494,7 @@ Pour un investisseur, la leçon dépasse un hectare : un projet a besoin de plus
 
 Si vous produisez ou financez des produits périssables : quel est votre plan quand la route du marché se ferme ?
 @@ climate-a-line-in-every-investment-case|2026-11-29|Perspective|Perspective|climat|planner
+K: climate, finance
 T: Climate, a line in every farm investment case
 T: Le climat, une ligne de chaque dossier d’investissement agricole
 S: Since 1961, climate change has cut the growth of Africa’s farm productivity by 34%. Three decisions taken before planting give it a cost.
@@ -522,6 +538,7 @@ Si vous examinez des dossiers d’investissement agricole : le climat y a-t-il d
 SRC: IPCC, Sixth Assessment Report, Working Group II, 2022|GIEC, sixième rapport, groupe de travail II, 2022|
 SRC: WMO, State of the Climate in Africa 2025, June 2026|OMM, État du climat en Afrique 2025, juin 2026|
 @@ agriconnect-in-one-minute|2026-11-30|Understand|Comprendre|agriconnect|home
+K: policy, finance, cameroon
 T: AgriConnect in one minute
 T: AgriConnect en une minute
 S: Cameroon’s AgriConnect compact needs about 1.87 billion USD by 2030. The state brings 18% and expects the rest from partners and private capital.
@@ -563,6 +580,7 @@ SRC: IFAD, 22 October 2026|FIDA, 22 octobre 2026|
 SRC: Cameroon Tribune, 16 September and 22 October 2026|Cameroon Tribune, 16 septembre et 22 octobre 2026|
 SRC: Business in Cameroon, 26 November 2026|Business in Cameroon, 26 novembre 2026|
 @@ the-first-season-pays-for-the-equipment|2026-12-01|The numbers|Les chiffres|premiere-saison|planner
+K: equipment, water, finance, tomato
 T: The first season pays for the equipment
 T: La première saison paie le matériel
 S: One hectare of drip-irrigated tomato needs about 6.93 million FCFA in its first season, 2.89 million of it equipment: a project needs two financings.
@@ -601,6 +619,7 @@ Notre lecture : un projet demande deux financements, pas un. Le matériel qui du
 Banques et fonds : financez-vous le matériel et le fonds de roulement de la saison ensemble, ou séparément ?
 SRC: Djalumo Agro Season Planner, 1 ha per crop, nursery or sowing from 4 January 2027; the 100 ha figure multiplies the 1 ha figures and is not a quote|Planificateur de saison Djalumo Agro, 1 ha par culture, pépinière ou semis à partir du 4 janvier 2027 ; le chiffre de 100 ha multiplie ceux d’un hectare, ce n’est pas un devis|
 @@ find-the-buyer-before-you-plant|2026-12-02|Solutions and technologies|Solutions et technologies|acheteur-avant|planner
+K: markets, east-africa
 T: Find the buyer before you plant
 T: Trouver l’acheteur avant de planter
 S: In Kenya and South Africa, growers who know their buyer before sowing sell their harvest. Two routes, one rule.
@@ -633,6 +652,7 @@ SRC: Nation (Kenya), September 2026|Nation (Kenya), septembre 2026|
 SRC: Tiger Brands, July 2025, December 2025 and April 2026|Tiger Brands, juillet 2025, décembre 2025 et avril 2026|
 SRC: SAnews, 2025|SAnews, 2025|
 @@ el-nino-at-its-peak-two-africas|2026-12-03|Climate and season|Climat et saison|el-nino|planner
+K: climate, east-africa
 T: El Niño at its peak: two Africas
 T: El Niño au plus fort : deux Afriques
 S: The strongest El Niño since 1950 points to a dry outlook for southern Africa’s 2027 harvest and wetter weeks in East Africa.
@@ -670,6 +690,7 @@ SRC: SADC, SARCOF-33 seasonal outlook, 27 August 2026|SADC, perspectives saisonn
 SRC: SADC, August 2024|SADC, août 2024|
 SRC: FAO and WFP, Hunger Hotspots, 27 November 2026|FAO et PAM, foyers de faim, 27 novembre 2026|
 @@ this-week-in-agriculture-3|2026-12-04|This week in agriculture No. 3|L’essentiel agricole n° 3|essentiel-agricole-03|home
+K: weekly-digest, policy, fertiliser
 T: This week in agriculture No. 3: Cameroon pulls its levers
 T: L’essentiel agricole n° 3 : le Cameroun actionne ses leviers
 S: Rice, import duties, a cocoa sales desk, a fertilizer plant and FAO in Accra: five verified news items from the week.
@@ -714,6 +735,7 @@ SRC: Agence Ecofin and World Fertilizer, 1 December 2026|Agence Ecofin et World 
 SRC: Graphic Online, 2 December 2026|Graphic Online, 2 décembre 2026|
 SRC: Fertilizer share: Djalumo Agro Season Planner, 1 ha of tomato on drip, West Cameroon, nursery on 4 January 2027|Part de l’engrais : Planificateur de saison, 1 ha de tomate au goutte-à-goutte, Ouest du Cameroun, pépinière le 4 janvier 2027|
 @@ from-sugar-sacks-to-crates|2026-12-05|Field journal|Journal de terrain|sacs-cageots|field
+K: field-record, post-harvest, cucumber, tomato
 T: From sugar sacks to crates
 T: Des sacs de sucre aux cageots
 S: Our first harvests left the field in reused sugar sacks and woven baskets. Packaging cost us on price; every Season Plan now costs it before planting.
@@ -747,6 +769,7 @@ Pour un investisseur, l’enjeu est ailleurs : le format est une décision comme
 
 Si vous achetez ou vendez des produits frais en Afrique : quel format vos acheteurs paient-ils le mieux ?
 @@ the-diaspora-already-invests-in-african-farming|2026-12-06|Perspective|Perspective|diaspora|about
+K: finance
 T: The diaspora already invests in African farming
 T: La diaspora investit déjà dans l’agriculture africaine
 S: Families who receive money from abroad invest about 22 billion USD a year in rural farming. What is missing are projects readable before the transfer.
@@ -781,6 +804,7 @@ C’est l’exigence que nous nous imposons à Foumbot, et celle que devrait rem
 Aux Africains de l’étranger qui envoient déjà de l’argent au pays : investiriez-vous dans un projet agricole si vous pouviez d’abord en lire le plan ?
 SRC: IFAD, Sending Money Home 2026, 14 September 2026|FIDA, Sending Money Home 2026, 14 septembre 2026|
 @@ fertilizer-nearly-a-third-of-running-costs|2026-12-07|Understand|Comprendre|engrais|planner
+K: fertiliser, tomato, cameroon
 T: Fertilizer, nearly a third of the running costs
 T: L’engrais, près d’un tiers des coûts de culture
 S: On a hectare of tomato in West Cameroon, fertilizer takes 29.7% of running costs, and about 80% of the fertilizer used in sub-Saharan Africa is imported.
@@ -818,6 +842,7 @@ SRC: Afreximbank, 30 November 2026|Afreximbank, 30 novembre 2026|
 SRC: Fertilizer Daily, 3 December 2026|Fertilizer Daily, 3 décembre 2026|
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato on drip, West Cameroon, nursery from 4 January 2027, rented land, hired labour; running costs exclude equipment and the reserve|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ au goutte-à-goutte, Ouest du Cameroun, pépinière au 4 janvier 2027, terrain loué, main-d’œuvre salariée ; coûts de culture hors matériel et réserve|
 @@ in-the-dry-season-water-decides-the-margin|2026-12-08|The numbers|Les chiffres|eau|planner
+K: water, tomato, climate
 T: In the dry season, water decides the margin
 T: En saison sèche, l’eau décide de la marge
 S: For a tomato nursery sown in December, reliable rain covers about a third of the need: the choice of water decides the season’s margin.
@@ -852,6 +877,7 @@ Notre pilote l’a appris en 2024 et 2025 : pomper depuis une source marécageus
 Producteurs : comment arroserez-vous cette saison sèche ?
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot area, nursery on 7 December 2026, rented land, hired labour, local sale; water balance after FAO-56 and FAO-33|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, zone de Foumbot, pépinière le 7 décembre 2026, terrain loué, main-d’œuvre salariée, vente locale ; bilan hydrique selon FAO-56 et FAO-33|
 @@ togo-rents-out-the-tractor|2026-12-09|Solutions and technologies|Solutions et technologies|tracteurs|planner
+K: equipment, west-africa, policy
 T: Togo rents out the tractor
 T: Le Togo loue le tracteur
 S: Togo launched ProMAI with 1,730 tractors served through hire centres. In our Planner, the hand is cheaper on one hectare and hiring is suggested from 2.5 hectares.
@@ -884,6 +910,7 @@ SRC: Togo Ministry of Finance and Budget, 6 December 2026|Ministère togolais de
 SRC: Togo First, 7 December 2026|Togo First, 7 décembre 2026|
 SRC: Hire prices: midpoints of a tomato budget for Cameroon dated June 2026|Prix de location : milieux de fourchette d’un budget de tomate pour le Cameroun daté de juin 2026|
 @@ a-price-floor-needs-a-silo|2026-12-10|Markets and prices|Marchés et prix|silos|planner
+K: post-harvest, markets, west-africa, policy
 T: A price floor needs a silo
 T: Un prix plancher a besoin d’un silo
 S: Ghana answers low maize prices with minimum prices and ten silos of 25,000 tonnes. A price floor holds only where someone can store and pay.
@@ -918,6 +945,7 @@ SRC: Cameroon Tribune, 15 May 2026|Cameroon Tribune, 15 mai 2026|https://www.cam
 SRC: FAO Food Price Index, 4 December 2026|Indice FAO des prix alimentaires, 4 décembre 2026|
 SRC: Tomato prices: Djalumo Agro Season Planner references, farm gate, West Cameroon|Prix de la tomate : références du Planificateur de saison, bord champ, Ouest du Cameroun|
 @@ this-week-in-agriculture-4|2026-12-11|This week in agriculture No. 4|L’essentiel agricole n° 4|essentiel-agricole-04|home
+K: weekly-digest, cameroon, policy
 T: This week in agriculture No. 4: water, budgets and buyers
 T: L’essentiel agricole n° 4 : l’eau, les budgets et les acheteurs
 S: Cameroon’s 2027 budget, banana exports up 28% in November, Africa RISE, HORTISUN and an irrigation app in Rwanda: five verified news items from the week.
@@ -962,6 +990,7 @@ SRC: World Bank, 8 December 2026|Banque mondiale, 8 décembre 2026|
 SRC: African Development Bank Group, December 2026|Groupe de la Banque africaine de développement, décembre 2026|
 SRC: Space in Africa, 8 December 2026|Space in Africa, 8 décembre 2026|
 @@ cucumber-in-flower-leaves-drying-out|2026-12-12|Field journal|Journal de terrain|concombre|field
+K: field-record, cucumber, climate
 T: Cucumber in flower, leaves drying out
 T: Concombre en fleur, feuilles desséchées
 S: A cucumber vine still in flower with dried leaves, Foumbot, February 2025. A cucumber sown in mid-December would flower in the same hot weeks.
@@ -993,6 +1022,7 @@ Producteurs : quel mois vous a coûté le plus de fleurs ?
 SRC: Climate: modelled averages 1991 to 2021 (Climate-Data.org), used by the Season Planner|Climat : moyennes modélisées 1991 à 2021 (Climate-Data.org), utilisées par le Planificateur de saison|
 SRC: Djalumo Agro Season Planner, cucumber, open field, Foumbot area, sown on 14 December 2026|Planificateur de saison Djalumo Agro, concombre, plein champ, zone de Foumbot, semis le 14 décembre 2026|
 @@ on-1-january-gabon-stops-importing-chicken|2026-12-13|Perspective|Perspective|gabon-poulet|home
+K: livestock, central-africa, policy
 T: On 1 January, Gabon stops importing chicken
 T: Au 1er janvier, le Gabon arrête d’importer du poulet
 S: Gabon bans broiler chicken imports from 1 January 2027. The local stock expected that day covers less than a week of past imports.

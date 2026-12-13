@@ -1,0 +1,107 @@
+{
+  "cameroon": {
+    "en": "Cameroon", "fr": "Cameroun", "tag": "#Cameroon",
+    "title": { "en": "Farming in Cameroon: costs, data and news", "fr": "Agriculture au Cameroun : coûts, données et actualité" },
+    "desc": { "en": "Farming in Cameroon in figures: season costs from the Season Planner, the field record from Foumbot, prices, policy and the week’s agricultural news.", "fr": "L’agriculture au Cameroun en chiffres : coûts de saison du Planificateur, relevé terrain de Foumbot, prix, politiques et actualité de la semaine." }
+  },
+  "central-africa": {
+    "en": "Central Africa", "fr": "Afrique centrale", "tag": "#CentralAfrica",
+    "title": { "en": "Central Africa: food trade and farm markets", "fr": "Afrique centrale : commerce alimentaire et marchés agricoles" },
+    "desc": { "en": "Central Africa and the CEMAC zone: import bans, food trade between neighbours and what they change for farm investment in Cameroon and the region.", "fr": "L’Afrique centrale et la zone CEMAC : interdictions d’importer, commerce alimentaire entre voisins et ce qu’ils changent pour l’investissement agricole." }
+  },
+  "west-africa": {
+    "en": "West Africa", "fr": "Afrique de l’Ouest", "tag": "#WestAfrica",
+    "title": { "en": "West Africa: farm policy and equipment", "fr": "Afrique de l’Ouest : politiques agricoles et équipement" },
+    "desc": { "en": "What West African countries try on farm equipment, storage, prices and inputs, read with the Season Planner for farmers and investors in Cameroon.", "fr": "Ce que tentent les pays d’Afrique de l’Ouest sur l’équipement, le stockage, les prix et les intrants, lu avec le Planificateur de saison." }
+  },
+  "east-africa": {
+    "en": "East and southern Africa", "fr": "Afrique de l’Est et australe", "tag": "#EastAfrica",
+    "title": { "en": "East and southern Africa: buyers, water, climate", "fr": "Afrique de l’Est et australe : acheteurs, eau, climat" },
+    "desc": { "en": "Lessons from Kenya, Rwanda and southern Africa on buyers, irrigation and the climate outlook, compared with farming in West and Central Africa.", "fr": "Les leçons du Kenya, du Rwanda et de l’Afrique australe sur les acheteurs, l’irrigation et le climat, comparées à l’agriculture d’Afrique centrale." }
+  },
+  "tomato": {
+    "en": "Tomato", "fr": "Tomate", "tag": "#Tomato",
+    "title": { "en": "Tomato in Africa: costs, prices, field notes", "fr": "La tomate en Afrique : coûts, prix et terrain" },
+    "desc": { "en": "Tomato costed hectare by hectare: break-even price, fertiliser, water, staking and the price calendar in West Cameroon, from the Season Planner and the field.", "fr": "La tomate chiffrée à l’hectare : prix d’équilibre, engrais, eau, tuteurage et calendrier des prix dans l’Ouest du Cameroun, du Planificateur au terrain." }
+  },
+  "cucumber": {
+    "en": "Cucumber", "fr": "Concombre", "tag": "#Cucumber",
+    "title": { "en": "Cucumber: the Foumbot field record", "fr": "Le concombre : le relevé terrain de Foumbot" },
+    "desc": { "en": "Cucumber grown in Foumbot from 2024 to 2025: sowing, heat at flowering, harvest, packaging and a market closed at harvest time, photographed and costed.", "fr": "Le concombre cultivé à Foumbot de 2024 à 2025 : semis, chaleur à la floraison, récolte, emballage et marché fermé à la récolte, photographiés et chiffrés." }
+  },
+  "peppers": {
+    "en": "Sweet and chili pepper", "fr": "Poivron et piment", "tag": "#Horticulture",
+    "title": { "en": "Sweet pepper and chili: costs and markets", "fr": "Poivron et piment : coûts et marchés" },
+    "desc": { "en": "Sweet pepper and chili pepper in Central Africa: season costs, heat risk at flowering and the export lane to Europe, from the Season Planner and the field.", "fr": "Le poivron et le piment en Afrique centrale : coûts de saison, risque de chaleur à la floraison et voie d’export vers l’Europe, du Planificateur au terrain." }
+  },
+  "cocoa": {
+    "en": "Cocoa", "fr": "Cacao", "tag": "#Cocoa",
+    "title": { "en": "Cocoa: traceability, prices and plantations", "fr": "Le cacao : traçabilité, prix et plantations" },
+    "desc": { "en": "Cocoa in Cameroon and West Africa: European deforestation rules, plot traceability, prices and what a new plantation costs before its first harvest.", "fr": "Le cacao au Cameroun et en Afrique de l’Ouest : règles européennes sur la déforestation, traçabilité des parcelles, prix et coût d’une plantation." }
+  },
+  "fertiliser": {
+    "en": "Fertiliser", "fr": "Engrais", "tag": "#Fertilizer",
+    "title": { "en": "Fertiliser in Africa: cost, supply, soil", "fr": "Les engrais en Afrique : coût, approvisionnement, sol" },
+    "desc": { "en": "Fertiliser takes close to a third of a tomato hectare’s running costs. Supply, imports, African plants and soil testing, costed with the Season Planner.", "fr": "Les engrais pèsent près d’un tiers des charges d’un hectare de tomate. Approvisionnement, importations, usines africaines et analyse des sols, chiffrés." }
+  },
+  "water": {
+    "en": "Water and irrigation", "fr": "Eau et irrigation", "tag": "#Irrigation",
+    "title": { "en": "Water and irrigation: what it costs per hectare", "fr": "Eau et irrigation : ce qu’elles coûtent à l’hectare" },
+    "desc": { "en": "Dry-season water decides the margin: petrol or solar pumps, drip kits, rainfall against need in Foumbot, and irrigation programmes across Africa.", "fr": "En saison sèche, l’eau décide de la marge : motopompe ou pompe solaire, goutte-à-goutte, pluie contre besoin à Foumbot et programmes d’irrigation africains." }
+  },
+  "climate": {
+    "en": "Climate", "fr": "Climat", "tag": "#ClimateAdaptation",
+    "title": { "en": "Climate and the farm season in Africa", "fr": "Le climat et la saison agricole en Afrique" },
+    "desc": { "en": "Heat at flowering, the dry season, El Niño and climate finance: how the weather becomes a line in a farm budget, with data from Foumbot and the Season Planner.", "fr": "Chaleur à la floraison, saison sèche, El Niño et finance climat : comment le temps devient une ligne du budget agricole, avec les données de Foumbot." }
+  },
+  "markets": {
+    "en": "Markets and prices", "fr": "Marchés et prix", "tag": "#AgriMarkets",
+    "title": { "en": "Farm markets and prices in Africa", "fr": "Marchés et prix agricoles en Afrique" },
+    "desc": { "en": "Farm-gate prices, break-even prices, buyers found before planting and price floors: the market side of a farm season, in Cameroon and across Africa.", "fr": "Prix bord champ, prix d’équilibre, acheteur trouvé avant de semer et prix plancher : le côté marché d’une saison agricole, au Cameroun et en Afrique." }
+  },
+  "post-harvest": {
+    "en": "Post-harvest and logistics", "fr": "Après-récolte et logistique", "tag": "#PostHarvest",
+    "title": { "en": "After the harvest: packaging, storage, roads", "fr": "Après la récolte : emballage, stockage, routes" },
+    "desc": { "en": "What happens between the field and the buyer: sacks or crates, silos, closed roads and markets, and the losses they cause, from Foumbot and other countries.", "fr": "Ce qui se passe entre le champ et l’acheteur : sacs ou cageots, silos, routes et marchés fermés, et les pertes qu’ils causent, de Foumbot à d’autres pays." }
+  },
+  "equipment": {
+    "en": "Equipment and mechanisation", "fr": "Équipement et mécanisation", "tag": "#Mechanization",
+    "title": { "en": "Farm equipment: buy, hire or do by hand", "fr": "Matériel agricole : acheter, louer ou faire à la main" },
+    "desc": { "en": "Pumps, drip kits and tractors: when equipment pays for itself, when hiring is cheaper and how the first season carries the investment, costed per hectare.", "fr": "Pompes, goutte-à-goutte et tracteurs : quand le matériel se rembourse, quand louer coûte moins cher et comment la première saison porte l’investissement." }
+  },
+  "finance": {
+    "en": "Investment and finance", "fr": "Investissement et financement", "tag": "#AgriFinance",
+    "title": { "en": "Investing in African agriculture", "fr": "Investir dans l’agriculture africaine" },
+    "desc": { "en": "Where farm capital comes from and how it is lost: diaspora money, development banks, public compacts and the four outcomes of a season, from success to failure.", "fr": "D’où vient le capital agricole et comment il se perd : argent de la diaspora, banques de développement, programmes publics et quatre issues d’une saison." }
+  },
+  "policy": {
+    "en": "Policy and trade", "fr": "Politiques et commerce", "tag": "#FoodSecurity",
+    "title": { "en": "Farm policy, budgets and food trade in Africa", "fr": "Politiques agricoles, budgets et commerce alimentaire" },
+    "desc": { "en": "Budgets, import bans, duties and public programmes that change the cost or the market of a farm season in Cameroon and across Africa, with dated sources.", "fr": "Budgets, interdictions d’importer, droits de douane et programmes publics qui changent le coût ou le marché d’une saison agricole, sources datées à l’appui." }
+  },
+  "livestock": {
+    "en": "Livestock", "fr": "Élevage", "tag": "#Livestock",
+    "title": { "en": "Livestock and poultry in Central Africa", "fr": "Élevage et volaille en Afrique centrale" },
+    "desc": { "en": "Poultry, pigs and cattle in Cameroon and its neighbours: import bans, local supply, feed and the investment needed to fill the gap, with dated sources.", "fr": "Volaille, porcs et bovins au Cameroun et chez ses voisins : interdictions d’importer, offre locale, alimentation et investissements nécessaires." }
+  },
+  "agro-industry": {
+    "en": "African agro-industry", "fr": "Agro-industrie africaine", "tag": "#Agribusiness",
+    "title": { "en": "African agro-industry: plants, inputs, processing", "fr": "Agro-industrie africaine : usines, intrants, transformation" },
+    "desc": { "en": "Fertiliser plants, rice mills and processing hubs built by African industrial groups, and what they change for the farmer’s costs and buyers.", "fr": "Usines d’engrais, rizeries et pôles de transformation des groupes industriels africains, et ce qu’ils changent pour les coûts et les acheteurs du producteur." }
+  },
+  "field-record": {
+    "en": "Field record, Foumbot", "fr": "Relevé terrain, Foumbot", "tag": "#FieldData",
+    "title": { "en": "The Foumbot field record, 2024 to 2025", "fr": "Le relevé terrain de Foumbot, 2024 à 2025" },
+    "desc": { "en": "Our commercial pilot in Foumbot, Cameroon, told plate by plate: two sites, four phases, real costs and losses, and what each one changed in the Season Planner.", "fr": "Notre pilote commercial à Foumbot, au Cameroun, planche par planche : deux sites, quatre phases, coûts et pertes réels, et leur effet sur le Planificateur." }
+  },
+  "season-planner": {
+    "en": "Season Planner", "fr": "Planificateur de saison", "tag": "#DecisionIntelligence",
+    "title": { "en": "The Season Planner, explained with examples", "fr": "Le Planificateur de saison, expliqué par l’exemple" },
+    "desc": { "en": "How the Season Planner costs a farm season before the capital is committed: budget line by line, break-even price, water, risks and four outcomes.", "fr": "Comment le Planificateur chiffre une saison agricole avant d’engager le capital : budget ligne par ligne, prix d’équilibre, eau, risques et quatre issues." }
+  },
+  "weekly-digest": {
+    "en": "The week in agriculture", "fr": "L’essentiel agricole", "tag": "#AgricultureNews",
+    "title": { "en": "The week in African agriculture, every Friday", "fr": "L’essentiel agricole de la semaine, chaque vendredi" },
+    "desc": { "en": "Every Friday, five verified news items from the week in African agriculture, Cameroon and Central Africa first, each read with a figure from the Season Planner.", "fr": "Chaque vendredi, cinq actualités vérifiées de la semaine agricole africaine, Cameroun et Afrique centrale d’abord, chacune lue avec un chiffre du Planificateur." }
+  }
+}

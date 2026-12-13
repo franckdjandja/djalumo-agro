@@ -1053,3 +1053,14 @@ html.data-wait #main{opacity:.72;transition:opacity .2s .15s}
 .today-go{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#9BD0A8;white-space:nowrap}
 .today-link:hover .today-t{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.today-link{gap:6px 12px;padding:12px 0}.today-t{flex-basis:100%;order:3}.today-go{order:4}}
+
+/* Topics: small chips under an article, and the topic bar of the insights hub and the topic pages */
+.ins-tags{margin-top:28px}
+.ins-tags h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);margin:0 0 10px}
+.ins-tags p{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.ins-tags-bar{margin:0 0 26px}
+.ins-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--fg);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .15s ease,background .15s ease}
+.ins-tag:hover{border-color:var(--green);background:rgba(18,122,91,.06)}
+.ins-tag.is-on{background:var(--green);border-color:var(--green);color:#fff}
+.ins-tag-n{font-size:12px;font-weight:600;color:var(--fg-3)}
+.ins-tag.is-on .ins-tag-n{color:rgba(255,255,255,.8)}

@@ -80,14 +80,22 @@ for (const lang of ['en', 'fr']) {
 }
 parts.push(`const GUIDES = ${JSON.stringify(GUIDES)};`, `Object.assign(I18N.en.seo, ${JSON.stringify(guideSeo.en)}); Object.assign(I18N.fr.seo, ${JSON.stringify(guideSeo.fr)});`);
 // Insights: each publication of the LinkedIn page, kept on the site as a dated article (site/data/insights.txt).
+// Topics (site/data/topics.json) are a closed list: the same words tag the articles here and the posts on LinkedIn.
+const TOPICS = JSON.parse(read('data/topics.json'));
 const INSIGHTS = insightData();
+// A topic gets its own page once two published articles carry it, so that no page lists a single article.
+const TOPIC_PAGES = Object.keys(TOPICS).filter((t) => INSIGHTS.filter((a) => a.topics.includes(t)).length >= 2);
+const topicOf = (k) => (k.startsWith('topics/') ? k.slice(7) : null);
 // Search results show about 60 characters of a title and 160 of a description: the brand is added only when the title
 // leaves room for it, and a long summary is cut at a word with an ellipsis (the article itself keeps the full text).
 const SEO_FN = `const seoTitle = (t) => ((t + ' · Djalumo Agro').length <= 62 ? t + ' · Djalumo Agro' : t);
 const seoDesc = (s) => { if (s.length <= 160) return s; const c = s.slice(0, 157); return c.slice(0, c.lastIndexOf(' ')).replace(/[\\s,;:.]+$/, '') + '…'; };`;
 const { seoTitle, seoDesc } = new Function(SEO_FN + ' return { seoTitle, seoDesc };')();
 for (const lang of ['en', 'fr']) for (const a of INSIGHTS) I18N[lang].seo['insights/' + a.slug] = [seoTitle(a.title[lang]), seoDesc(a.summary[lang])];
-parts.push(`const INSIGHTS = ${JSON.stringify(INSIGHTS)};`, SEO_FN, `for (const a of INSIGHTS) { I18N.en.seo['insights/' + a.slug] = [seoTitle(a.title.en), seoDesc(a.summary.en)]; I18N.fr.seo['insights/' + a.slug] = [seoTitle(a.title.fr), seoDesc(a.summary.fr)]; }`);
+for (const lang of ['en', 'fr']) for (const t of TOPIC_PAGES) I18N[lang].seo['topics/' + t] = [seoTitle(TOPICS[t].title[lang]), TOPICS[t].desc[lang]];
+const topicSeo = (lang) => Object.fromEntries(TOPIC_PAGES.map((t) => ['topics/' + t, I18N[lang].seo['topics/' + t]]));
+parts.push(`const INSIGHTS = ${JSON.stringify(INSIGHTS)};`, `const TOPICS = ${JSON.stringify(Object.fromEntries(Object.entries(TOPICS).map(([k, v]) => [k, { en: v.en, fr: v.fr, desc: v.desc }])))};`,
+  `const TOPIC_PAGES = ${JSON.stringify(TOPIC_PAGES)};`, `Object.assign(I18N.en.seo, ${JSON.stringify(topicSeo('en'))}); Object.assign(I18N.fr.seo, ${JSON.stringify(topicSeo('fr'))});`, SEO_FN, `for (const a of INSIGHTS) { I18N.en.seo['insights/' + a.slug] = [seoTitle(a.title.en), seoDesc(a.summary.en)]; I18N.fr.seo['insights/' + a.slug] = [seoTitle(a.title.fr), seoDesc(a.summary.fr)]; }`);
 parts.push(read('src/viz.js'), read('src/planner.js'), read('src/report.js'), read('src/world.js'), read('src/field.js'), read('src/guides.js'), read('src/insights.js'), read('src/pages.js'));
 if (target === 'android') parts.push(read('src/app.js'));
 // Minified with esbuild: identifiers shortened, comments and spaces removed; the text of the page stays in UTF-8.
@@ -101,7 +109,7 @@ const js = minify ? esbuild.transformSync(jsSrc, { minify: true, target: 'es2020
 const css = minify ? esbuild.transformSync(cssSrc, { loader: 'css', minify: true, legalComments: 'none', charset: 'utf8' }).code : cssSrc;
 const template = read('template.html');
 
-const ROUTES = ['home', 'planner', 'field', 'platform', 'intelligence', 'solutions', 'data', 'impact', 'about', 'founder', 'contact', 'demo', 'offers', 'newsletter', 'privacy', 'terms', 'crops', ...Object.keys(kb.crops).map((id) => 'crops/' + id), 'insights', ...INSIGHTS.map((a) => 'insights/' + a.slug)];
+const ROUTES = ['home', 'planner', 'field', 'platform', 'intelligence', 'solutions', 'data', 'impact', 'about', 'founder', 'contact', 'demo', 'offers', 'newsletter', 'privacy', 'terms', 'crops', ...Object.keys(kb.crops).map((id) => 'crops/' + id), 'insights', ...INSIGHTS.map((a) => 'insights/' + a.slug), ...TOPIC_PAGES.map((t) => 'topics/' + t)];
 const insightOf = (k) => (k.startsWith('insights/') ? INSIGHTS.find((a) => 'insights/' + a.slug === k) : null);
 const EN = I18N.en;
 const titleOf = (k, lang = 'en') => I18N[lang].seo[k][0];
@@ -139,13 +147,25 @@ function structuredData(k, lang) {
   if (k === 'founder') { graph[3].mainEntity = { '@id': founder }; graph[3].about = { '@id': founder }; }
   // The insights hub lists articles; each article is a dated piece by the founder, published by Djalumo Agro.
   if (k === 'insights') graph[3]['@type'] = 'CollectionPage';
+  // A topic page collects the articles on one subject, under the insights hub.
+  const top = topicOf(k);
+  if (top) {
+    const list = INSIGHTS.filter((a) => a.topics.includes(top));
+    Object.assign(graph[3], { '@type': 'CollectionPage', about: { '@type': 'Thing', name: TOPICS[top][lang] }, breadcrumb: { '@id': urlOf(k, lang) + '#breadcrumb' },
+      mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: urlOf('insights/' + a.slug, lang), name: a.title[lang] })) } });
+    graph.push({ '@type': 'BreadcrumbList', '@id': urlOf(k, lang) + '#breadcrumb', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: I18N[lang].insights.crumb, item: urlOf('insights', lang) },
+      { '@type': 'ListItem', position: 2, name: TOPICS[top][lang], item: urlOf(k, lang) }] });
+  }
   const art = insightOf(k);
   if (art) {
     graph[3].breadcrumb = { '@id': urlOf(k, lang) + '#breadcrumb' };
     graph[3].primaryImageOfPage = SITE_URL + '/img/insights/' + art.slug + '-share.jpg';
     graph.push({ '@type': 'Article', '@id': urlOf(k, lang) + '#article', headline: art.title[lang], description: art.summary[lang], inLanguage: lang,
       datePublished: art.date, dateModified: art.date, image: [SITE_URL + '/img/insights/' + art.slug + '-share.jpg', SITE_URL + '/img/insights/' + art.slug + '.webp'],
-      articleSection: art.rubric[lang], author: { '@type': 'Person', '@id': founder, name: 'Franck Junior Djandja Tomwa', url: SITE_URL + '/founder' }, publisher: { '@id': org }, mainEntityOfPage: { '@id': urlOf(k, lang) + '#webpage' }, isPartOf: { '@id': site } });
+      articleSection: art.rubric[lang], keywords: art.topics.map((t) => TOPICS[t][lang]).join(', '), about: art.topics.map((t) => ({ '@type': 'Thing', name: TOPICS[t][lang] })),
+      // The sources listed under the article, as the works it cites.
+      citation: art.sources.filter((s) => s.url).map((s) => ({ '@type': 'CreativeWork', name: s.label[lang], url: s.url })), author: { '@type': 'Person', '@id': founder, name: 'Franck Junior Djandja Tomwa', url: SITE_URL + '/founder' }, publisher: { '@id': org }, mainEntityOfPage: { '@id': urlOf(k, lang) + '#webpage' }, isPartOf: { '@id': site } });
     graph.push({ '@type': 'BreadcrumbList', '@id': urlOf(k, lang) + '#breadcrumb', itemListElement: [
       { '@type': 'ListItem', position: 1, name: I18N[lang].insights.crumb, item: urlOf('insights', lang) },
       { '@type': 'ListItem', position: 2, name: art.title[lang], item: urlOf(k, lang) }] });
@@ -174,7 +194,8 @@ function page(k, assets, lang = 'en', body) {
       '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">', ...VERIFY(k),
       `<link rel="alternate" type="application/rss+xml" title="${attr(I18N[lang].insights.feedTitle)}" href="${SITE_URL}${lang === 'fr' ? '/fr' : ''}/feed.xml">`,
       `<meta property="og:image" content="${share}">`, `<meta property="og:image:type" content="image/${art ? 'jpeg' : 'png'}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="627">',
-      `<meta property="og:image:alt" content="${attr(art ? art.title[lang] : lang === 'fr' ? 'Djalumo Agro, intelligence agricole pour l’Afrique' : 'Djalumo Agro, agricultural decision intelligence for Africa')}">`, `<meta name="twitter:image" content="${share}">`, ...(art ? [`<meta property="article:published_time" content="${art.date}">`] : []),
+      `<meta property="og:image:alt" content="${attr(art ? art.title[lang] : lang === 'fr' ? 'Djalumo Agro, intelligence agricole pour l’Afrique' : 'Djalumo Agro, agricultural decision intelligence for Africa')}">`, `<meta name="twitter:image" content="${share}">`, ...(art ? [`<meta property="article:published_time" content="${art.date}">`, `<meta property="article:modified_time" content="${art.date}">`, `<meta property="article:author" content="${SITE_URL}/founder">`,
+        `<meta property="article:section" content="${attr(art.rubric[lang])}">`, ...art.topics.map((t) => `<meta property="article:tag" content="${attr(TOPICS[t][lang])}">`)] : []),
       '<link rel="icon" href="/favicon.ico" sizes="48x48">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="manifest" href="/manifest.webmanifest">',
       '<link rel="preload" href="/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin="anonymous">',
       `<link rel="stylesheet" href="/assets/${assets.css}">`, `<script defer src="/assets/${assets.js}"></script>`,
@@ -304,12 +325,14 @@ function insightData() {
     const [tEn, tFr] = pick('T'), [sEn, sFr] = pick('S');
     const en = block.indexOf('\nEN:\n'), fr = block.indexOf('\nFR:\n'), src = block.search(/\nSRC: /);
     const paras = (from, to) => block.slice(from, to < 0 ? undefined : to).split(/\n\s*\n/).map((x) => x.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+    const topics = (pick('K')[0] || '').split(',').map((x) => x.trim()).filter(Boolean);
+    for (const t of topics) if (!TOPICS[t]) throw new Error('insights.txt: unknown topic ' + t + ' in ' + slug + ' (add it to site/data/topics.json)');
     const sources = pick('SRC').map((l) => { const [e, f, u] = l.split('|').map((x) => x.trim()); return { label: { en: e, fr: f || e }, url: u || '' }; });
     if (!slug || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !tEn || !tFr || !sEn || !sFr || en < 0 || fr < 0) throw new Error('insights.txt: incomplete article ' + (slug || '?'));
     if (!fs.existsSync(path.join(root, 'img/insights', slug + '.webp'))) throw new Error('insights.txt: missing visual for ' + slug);
     // French typography: thousands and units stay on one line, and no line starts with a colon or a semicolon.
     const frt = (t) => t.replace(/(\d) (?=\d{3}\b)/g, '$1\u202f').replace(/(\d) (?=(FCFA|USD|%|°C|mm|ha|kg|t|m|millions?|milliards?)\b)/g, '$1\u00a0').replace(/ ([:;?!])/g, '\u00a0$1');
-    out.push({ slug, date, rubric: { en: rubEn, fr: frt(rubFr) }, related: related || 'home', title: { en: tEn, fr: frt(tFr) }, summary: { en: sEn, fr: frt(sFr) },
+    out.push({ slug, date, rubric: { en: rubEn, fr: frt(rubFr) }, related: related || 'home', topics, title: { en: tEn, fr: frt(tFr) }, summary: { en: sEn, fr: frt(sFr) },
       body: { en: paras(en + 5, fr), fr: paras(fr + 5, src).map(frt) }, sources });
   }
   // An article goes online on its own date, Cameroon time: one prepared ahead stays out of the build until that day.
@@ -411,12 +434,14 @@ self.addEventListener('fetch', (e) => {
   let codeDate = today;
   try { codeDate = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'site/src', 'site/data/kb.json', 'site/template.html'], { cwd: repo, encoding: 'utf8' }).trim() || today; } catch { /* no history */ }
   const newest = INSIGHTS.length ? INSIGHTS[0].date : codeDate;
-  const lastmod = (k) => (insightOf(k) ? insightOf(k).date : ['home', 'insights'].includes(k) ? (newest > codeDate ? newest : codeDate) : codeDate);
-  const prio = (k) => (k === 'home' ? '1.0' : ['privacy', 'terms'].includes(k) ? '0.3' : insightOf(k) ? '0.7' : '0.8');
+  // A topic page changes when an article joins it: it takes the date of its newest article.
+  const topicNewest = (t) => INSIGHTS.find((a) => a.topics.includes(t)).date;
+  const lastmod = (k) => (insightOf(k) ? insightOf(k).date : topicOf(k) ? topicNewest(topicOf(k)) : ['home', 'insights'].includes(k) ? (newest > codeDate ? newest : codeDate) : codeDate);
+  const prio = (k) => (k === 'home' ? '1.0' : ['privacy', 'terms'].includes(k) ? '0.3' : insightOf(k) ? '0.7' : topicOf(k) ? '0.6' : '0.8');
   const alts = (k) => ['en', 'fr'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${urlOf(k, l)}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(k, 'en')}"/>`;
   const xml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const imgs = (k, l) => { const a = insightOf(k); return a ? ['-share.jpg', '.webp'].map((x) => `<image:image><image:loc>${SITE_URL}/img/insights/${a.slug}${x}</image:loc></image:image>`).join('') : ''; };
-  const urls = ['en', 'fr'].flatMap((l) => ROUTES.map((k) => `  <url><loc>${urlOf(k, l)}</loc><lastmod>${lastmod(k)}</lastmod><changefreq>${['home', 'insights'].includes(k) ? 'daily' : 'monthly'}</changefreq><priority>${prio(k)}</priority>${alts(k)}${imgs(k, l)}</url>`));
+  const urls = ['en', 'fr'].flatMap((l) => ROUTES.map((k) => `  <url><loc>${urlOf(k, l)}</loc><lastmod>${lastmod(k)}</lastmod><changefreq>${['home', 'insights'].includes(k) ? 'daily' : topicOf(k) ? 'weekly' : 'monthly'}</changefreq><priority>${prio(k)}</priority>${alts(k)}${imgs(k, l)}</url>`));
   fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
   // One news feed per language (/feed.xml and /fr/feed.xml): readers, aggregators and search engines pick up each new article.
   const rfc822 = (d) => new Date(d + 'T08:00:00Z').toUTCString();
@@ -425,7 +450,7 @@ self.addEventListener('fetch', (e) => {
     const items = INSIGHTS.slice(0, 50).map((a) => {
       const img = path.join(root, 'img/insights', a.slug + '-share.jpg');
       const enc = fs.existsSync(img) ? `<enclosure url="${SITE_URL}/img/insights/${a.slug}-share.jpg" length="${fs.statSync(img).size}" type="image/jpeg"/>` : '';
-      return `    <item><title>${xml(a.title[l])}</title><link>${urlOf('insights/' + a.slug, l)}</link><guid isPermaLink="true">${urlOf('insights/' + a.slug, l)}</guid><pubDate>${rfc822(a.date)}</pubDate><category>${xml(a.rubric[l])}</category><description>${xml(a.summary[l])}</description>${enc}</item>`;
+      return `    <item><title>${xml(a.title[l])}</title><link>${urlOf('insights/' + a.slug, l)}</link><guid isPermaLink="true">${urlOf('insights/' + a.slug, l)}</guid><pubDate>${rfc822(a.date)}</pubDate><category>${xml(a.rubric[l])}</category>${a.topics.map((t) => `<category>${xml(TOPICS[t][l])}</category>`).join('')}<description>${xml(a.summary[l])}</description>${enc}</item>`;
     });
     fs.writeFileSync(path.join(out, l === 'fr' ? 'fr/feed.xml' : 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>${xml(I.feedTitle)}</title>\n    <link>${urlOf('insights', l)}</link>\n    <description>${xml(I.feedDesc)}</description>\n    <language>${l === 'fr' ? 'fr' : 'en'}</language>\n    <atom:link href="${self}" rel="self" type="application/rss+xml"/>\n    <lastBuildDate>${rfc822(newest)}</lastBuildDate>\n${items.join('\n')}\n  </channel>\n</rss>\n`);
   }
