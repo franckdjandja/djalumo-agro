@@ -1,6 +1,6 @@
 /* ---------- Page templates, router, chrome ---------- */
 // Six entries; the other pages stay one click away in the footer and from the pages that cite them.
-const NAV = ['planner', 'field', 'insights', 'platform', 'offers', 'about'];
+const NAV = ['home', 'planner', 'field', 'insights', 'platform', 'offers', 'about'];
 const ey = () => ''; // v4: no label or rule above titles
 const head = (e, h, lead) => '<div class="sec-head rv"><h2 class="h2">' + esc(h) + '</h2>' + (lead ? '<p class="lead">' + esc(lead) + '</p>' : '<span></span>') + '</div>';
 const sec = (inner, attrs) => '<section class="sec"' + (attrs || '') + '><div class="wrap">' + inner + '</div></section>';
@@ -25,7 +25,10 @@ const PAGES = {
       const I = L().insights, latest = INS.length ? sec(head('', I.homeH, I.homeLead) + '<div class="ins-grid rv">' + INS.slice(0, 3).map(insCard).join('') + '</div>' +
         '<p class="ins-follow ins-actions rv"><a class="btn btn-ghost" href="#insights">' + esc(I.all) + ARROW + '</a>' + liBtn(I.follow, 'btn-primary', 'home') + '</p>', ' id="latest"') : '';
       // The promise and the planner first, then the field record that backs them, the problem, the latest articles.
-      return homeHeroHTML() + sim + evidence + problem + latest + ctaBand();
+      // At the very top, under the menu, the day’s article: visitors see today’s news before anything else.
+      const top = INS[0], todayK = top && top.date === new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Douala' }).format(new Date()) ? I.today : I.latestOne;
+      const strip = top ? '<section class="today-strip" aria-label="' + esc(todayK) + '"><div class="wrap"><a class="today-link" href="' + insHref(top) + '"><span class="today-k">' + esc(todayK) + '</span><time datetime="' + top.date + '">' + esc(insDate(top.date)) + '</time><span class="today-t">' + esc(top.title[LANG]) + '</span><span class="today-go">' + esc(I.read) + ARROW + '</span></a></div></section>' : '';
+      return strip + homeHeroHTML() + sim + evidence + problem + latest + ctaBand();
     },
     mount(root) {
       Router.cleanups.push(teaserMount(root));
@@ -285,7 +288,7 @@ function headerHTML() {
     '<div class="hdr-tools"><div class="lang" role="group" aria-label="' + esc(N.lang) + '"><button type="button" data-lang="en" aria-pressed="' + (LANG === 'en') + '" lang="en">EN</button><button type="button" data-lang="fr" aria-pressed="' + (LANG === 'fr') + '" lang="fr">FR</button></div>' +
     '<a class="btn btn-primary btn-sm hdr-cta" href="#contact" data-cta="header_contact">' + esc(N.cta) + '</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="sheet" aria-label="' + esc(N.menu) + '" data-menu><span></span></button></div></div></header>' +
     '<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="' + esc(N.menu) + '" hidden><div class="sheet-top"><a class="brand" href="#home" aria-label="Djalumo Agro">' + LOGO + '<span class="brand-sub">Agro</span></a><button type="button" class="btn btn-ghost btn-sm" data-close>' + esc(N.close) + '</button></div>' +
-    ['home'].concat(NAV, ['contact', 'newsletter']).map((k, i) => '<a class="sl" href="#' + k + '"><span>' + esc(N[k]) + '</span><span class="mono">' + String(i + 1).padStart(2, '0') + '</span></a>').join('') +
+    NAV.concat(['contact', 'newsletter']).map((k, i) => '<a class="sl" href="#' + k + '"><span>' + esc(N[k]) + '</span><span class="mono">' + String(i + 1).padStart(2, '0') + '</span></a>').join('') +
     '<a class="btn btn-primary" href="#demo">' + esc(L().hero.demo) + ARROW + '</a><div class="lang" role="group" aria-label="' + esc(N.lang) + '" style="align-self:flex-start;margin-top:12px"><button type="button" data-lang="en" aria-pressed="' + (LANG === 'en') + '">EN</button><button type="button" data-lang="fr" aria-pressed="' + (LANG === 'fr') + '">FR</button></div></div>';
 }
 function footerHTML() {

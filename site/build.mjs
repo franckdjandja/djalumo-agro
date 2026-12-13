@@ -312,7 +312,9 @@ function insightData() {
     out.push({ slug, date, rubric: { en: rubEn, fr: frt(rubFr) }, related: related || 'home', title: { en: tEn, fr: frt(tFr) }, summary: { en: sEn, fr: frt(sFr) },
       body: { en: paras(en + 5, fr), fr: paras(fr + 5, src).map(frt) }, sources });
   }
-  return out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  // An article goes online on its own date, Cameroon time: one prepared ahead stays out of the build until that day.
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Douala' }).format(new Date());
+  return out.filter((a) => process.env.INSIGHTS_ALL === '1' || a.date <= today).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
 function copyImages(dest) {

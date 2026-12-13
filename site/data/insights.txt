@@ -445,3 +445,585 @@ SRC: KBC, 23 November 2026|KBC, 23 novembre 2026|https://www.kbc.co.ke/kenya-tap
 SRC: FMO, 19 November 2026|FMO, 19 novembre 2026|https://www.fmo.nl/news-detail/5ef74f96-7f4e-4b48-8fde-0dc38e3dee6f/fmo-backs-seed-co-to-strengthen-climate-adaptation-and-food-security-in-africa
 SRC: FMO, 18 November 2026|FMO, 18 novembre 2026|
 SRC: Africa Private Equity News, 17 November 2026|Africa Private Equity News, 17 novembre 2026|
+@@ the-harvest-that-never-reached-the-market|2026-11-28|Field journal|Journal de terrain|relance-2025|field
+T: The harvest that never reached the market
+T: La récolte qui n’a jamais atteint le marché
+S: One hectare of cucumber relaunched in 2025, sown in three waves and ready in mid-October, lost when the unrest after the election closed roads and markets.
+S: Un hectare de concombre relancé en 2025, semé en trois vagues et prêt à la mi-octobre, perdu quand les troubles après l’élection ont fermé routes et marchés.
+EN:
+Foumbot, October 2025: the cucumbers were ready. The markets were closed.
+
+From August to October 2025, we relaunched our main site with one hectare of cucumber. The four photographs follow it: the land cleared, the emergence, the field in full growth, the first harvest in mid-October.
+
+We sowed in three waves over three weeks, so that the harvest would reach buyers week after week rather than all at once.
+
+Days after the first picking, the unrest that followed the presidential election halted intercity transport and closed markets in several regions, Bafoussam included. Harvests like this one found no buyers and stayed in the field. The season ended in a total commercial loss.
+
+We publish it because it belongs to the record. Agronomy was not the problem this time; the context was. Since then, every Season Plan flags the context of the harvest weeks, and a calendar of elections, holidays and road conditions will follow.
+
+For an investor, the lesson reaches beyond one hectare: a project needs more than one outlet. A buyer under contract in the city, cold storage or a processing line can carry a harvest through a week of closed roads.
+
+If you grow or finance perishables: what is your plan when the road to the market closes?
+FR:
+Foumbot, octobre 2025 : les concombres étaient prêts. Les marchés étaient fermés.
+
+D’août à octobre 2025, nous avons relancé notre site principal avec un hectare de concombre. Les quatre photographies le suivent : le terrain défriché, la levée, le champ en pleine croissance, la première récolte à la mi-octobre.
+
+Nous avons semé en trois vagues sur trois semaines, pour que la récolte arrive aux acheteurs semaine après semaine plutôt qu’en une seule fois.
+
+Quelques jours après la première cueillette, les troubles qui ont suivi l’élection présidentielle ont arrêté le transport interurbain et fermé les marchés dans plusieurs régions, Bafoussam compris. Les récoltes comme celle-ci n’ont pas trouvé d’acheteurs et sont restées au champ. La saison s’est soldée par une perte commerciale totale.
+
+Nous le publions parce que cela fait partie du relevé. Cette fois, l’agronomie n’était pas en cause ; le contexte, si. Depuis, chaque Plan de saison signale le contexte des semaines de récolte, et un calendrier des élections, des fêtes et de l’état des routes suivra.
+
+Pour un investisseur, la leçon dépasse un hectare : un projet a besoin de plus d’un débouché. Un acheteur sous contrat en ville, une chambre froide ou une unité de transformation peuvent faire tenir une récolte pendant une semaine de routes fermées.
+
+Si vous produisez ou financez des produits périssables : quel est votre plan quand la route du marché se ferme ?
+@@ climate-a-line-in-every-investment-case|2026-11-29|Perspective|Perspective|climat|planner
+T: Climate, a line in every farm investment case
+T: Le climat, une ligne de chaque dossier d’investissement agricole
+S: Since 1961, climate change has cut the growth of Africa’s farm productivity by 34%. Three decisions taken before planting give it a cost.
+S: Depuis 1961, le changement climatique a réduit de 34 % la croissance de la productivité agricole africaine. Trois décisions prises avant de planter lui donnent un coût.
+EN:
+Since 1961, climate change has cut the growth of Africa's farm productivity by 34%, more than in any other region.
+
+The figure comes from the IPCC. The continent is among the smallest emitters of the gases behind it. In 2025, according to the World Meteorological Organization, Africa's land temperature was about 0.51 °C above the 1991 to 2020 average, and only about four in ten African countries have multi-hazard early warning systems.
+
+Seen from a field in Foumbot, this is concrete. In our pilot, extreme heat yellowed cucumbers at harvest; months later, heat at flowering destroyed a sweet pepper crop on a site without automated irrigation.
+
+Our view: climate is now a line in every agricultural investment case, like land and labour. It shapes three decisions made before planting:
+
+1. The window, chosen against heat at flowering and disease.
+
+2. The water, secured before the dry season, not during it.
+
+3. The structure, open field, shade net or greenhouse, sized to the value of the crop.
+
+Each has a cost that can be calculated in advance. The cost of ignoring them shows at harvest, when nothing can be changed.
+
+If you review farm investment cases: does climate already have its own line?
+FR:
+Depuis 1961, le changement climatique a réduit de 34 % la croissance de la productivité agricole en Afrique, plus que dans toute autre région.
+
+Le chiffre vient du GIEC. Le continent est l’un des plus faibles émetteurs des gaz qui en sont la cause. En 2025, selon l’Organisation météorologique mondiale, la température des terres africaines a dépassé d’environ 0,51 °C la moyenne 1991 à 2020, et seuls quatre pays africains sur dix environ disposent de systèmes d’alerte précoce multirisques.
+
+Vu d’un champ de Foumbot, c’est concret. Dans notre pilote, une chaleur extrême a jauni des concombres à la récolte ; quelques mois plus tard, la chaleur à la floraison a détruit une culture de poivron sur un site sans irrigation automatisée.
+
+Notre analyse : le climat est désormais une ligne de chaque dossier d’investissement agricole, comme la terre et la main-d’œuvre. Il commande trois décisions prises avant de planter :
+
+1. La fenêtre, choisie contre la chaleur à la floraison et les maladies.
+
+2. L’eau, sécurisée avant la saison sèche, pas pendant.
+
+3. La structure, plein champ, ombrière ou serre, dimensionnée à la valeur de la culture.
+
+Chacune a un coût calculable à l’avance. Le coût de les ignorer apparaît à la récolte, quand plus rien ne peut changer.
+
+Si vous examinez des dossiers d’investissement agricole : le climat y a-t-il déjà sa propre ligne ?
+SRC: IPCC, Sixth Assessment Report, Working Group II, 2022|GIEC, sixième rapport, groupe de travail II, 2022|
+SRC: WMO, State of the Climate in Africa 2025, June 2026|OMM, État du climat en Afrique 2025, juin 2026|
+@@ agriconnect-in-one-minute|2026-11-30|Understand|Comprendre|agriconnect|home
+T: AgriConnect in one minute
+T: AgriConnect en une minute
+S: Cameroon’s AgriConnect compact needs about 1.87 billion USD by 2030. The state brings 18% and expects the rest from partners and private capital.
+S: Le pacte AgriConnect du Cameroun demande environ 1,87 milliard USD d’ici 2030. L’État apporte 18 % et attend le reste des partenaires et du capital privé.
+EN:
+Cameroon's new farm compact needs about 1.87 billion USD by 2030. The state plans to bring less than a fifth of it.
+
+What it is. A national compact launched in Yaoundé on 21 October by the government and the World Bank Group, with IFAD among the partners. It runs from 2026 to 2030.
+
+What it covers. Eight value chains: maize, rice, cassava, oil palm, cocoa, soybean, dairy, and fisheries and aquaculture. About 24 interventions, costed at some 1.87 billion USD, close to 1,120 billion FCFA.
+
+What it aims for. A food import bill cut by 28%, from about 1.6 to 1.15 billion USD a year by 2030.
+
+Who pays. The state has announced 201.6 billion FCFA, about 18% of the total. The other 82% is expected from development partners and private investors, through blended finance, agricultural investment funds and public private partnerships.
+
+Our reading: the compact is an open call to capital, and capital asks the same questions everywhere. Who holds the land? What does a season cost? What can go wrong, and how often? Who buys the harvest? Projects that answer before they ask will be first in line.
+
+Vegetables, the focus of our pilot in Foumbot, are not among the eight chains. The same questions apply to them.
+
+Investors and agribusinesses looking at Cameroon: which of the eight chains do you follow most closely?
+FR:
+Le nouveau pacte agricole du Cameroun demande environ 1,87 milliard USD d’ici 2030. L’État prévoit d’en apporter moins d’un cinquième.
+
+Ce que c’est. Un pacte national lancé à Yaoundé le 21 octobre par le gouvernement et le Groupe de la Banque mondiale, avec le FIDA parmi les partenaires. Il couvre la période 2026 à 2030.
+
+Ce qu’il couvre. Huit filières : maïs, riz, manioc, palmier à huile, cacao, soja, lait, pêche et aquaculture. Environ 24 interventions, chiffrées à quelque 1,87 milliard USD, près de 1 120 milliards de FCFA.
+
+Ce qu’il vise. Une facture d’importations alimentaires réduite de 28 %, d’environ 1,6 à 1,15 milliard USD par an en 2030.
+
+Qui paie. L’État a annoncé 201,6 milliards de FCFA, environ 18 % du total. Les 82 % restants sont attendus des partenaires au développement et des investisseurs privés, par des financements mixtes, des fonds d’investissement agricoles et des partenariats public-privé.
+
+Notre lecture : le pacte est un appel ouvert au capital, et le capital pose partout les mêmes questions. Qui tient la terre ? Que coûte une saison ? Qu’est-ce qui peut mal tourner, et à quelle fréquence ? Qui achète la récolte ? Les projets qui répondent avant de demander passeront en premier.
+
+Les légumes, cœur de notre pilote de Foumbot, ne figurent pas parmi les huit filières. Les mêmes questions s’y posent.
+
+Investisseurs et entreprises agricoles qui regardent le Cameroun : quelle filière suivez-vous de plus près ?
+SRC: World Bank, 21 October 2026|Banque mondiale, 21 octobre 2026|
+SRC: IFAD, 22 October 2026|FIDA, 22 octobre 2026|
+SRC: Cameroon Tribune, 16 September and 22 October 2026|Cameroon Tribune, 16 septembre et 22 octobre 2026|
+SRC: Business in Cameroon, 26 November 2026|Business in Cameroon, 26 novembre 2026|
+@@ the-first-season-pays-for-the-equipment|2026-12-01|The numbers|Les chiffres|premiere-saison|planner
+T: The first season pays for the equipment
+T: La première saison paie le matériel
+S: One hectare of drip-irrigated tomato needs about 6.93 million FCFA in its first season, 2.89 million of it equipment: a project needs two financings.
+S: Un hectare de tomate au goutte-à-goutte demande environ 6,93 millions de FCFA la première saison, dont 2,89 millions de matériel : un projet demande deux financements.
+EN:
+One hectare of drip-irrigated tomato in Cameroon needs about 6.9 million FCFA for its first season. More than 40% of it is equipment.
+
+We asked our Season Planner what one hectare costs from nothing: open field in West Cameroon, nursery in January 2027, rented land, hired labour, drip kit, pump and tools bought, local market sale, a 10% reserve.
+
+The first season needs about 6.93 million FCFA (about 11,900 USD). Of this, 2.89 million is equipment. The drip kit alone is 2.38 million.
+
+On the same hectare, with the equipment already bought, the next season needs about 3.76 million.
+
+Across six vegetable crops, equipment is 37% of the first season for chili and up to 62% for zucchini.
+
+At 100 hectares, simply multiplied: about 693 million FCFA (1.19 million USD) for the first season, 289 million of it equipment. An order of magnitude, not a quote.
+
+Our reading: a project needs two financings, not one. Equipment that lasts several seasons fits a medium term loan or equity. Each season's working capital fits a campaign credit, repaid at harvest. Shown as a single first season figure, a hectare looks close to twice as expensive as it is to run.
+
+Banks and funds: do you finance equipment and season working capital together, or apart?
+FR:
+Un hectare de tomate au goutte-à-goutte au Cameroun demande environ 6,9 millions de FCFA pour sa première saison. Plus de 40 % sont du matériel.
+
+Nous avons demandé au Planificateur de saison ce que coûte un hectare en partant de zéro : plein champ dans l’Ouest du Cameroun, pépinière en janvier 2027, terrain loué, main-d’œuvre salariée, goutte-à-goutte, motopompe et outils achetés, vente au marché local, réserve de 10 %.
+
+La première saison demande environ 6,93 millions de FCFA (environ 11 900 USD). Dont 2,89 millions de matériel. Le kit goutte-à-goutte pèse à lui seul 2,38 millions.
+
+Sur le même hectare, matériel déjà acheté, la saison suivante demande environ 3,76 millions.
+
+Sur six cultures maraîchères, le matériel va de 37 % de la première saison pour le piment à 62 % pour la courgette.
+
+À 100 hectares, par simple multiplication : environ 693 millions de FCFA (1,19 million USD) pour la première saison, dont 289 millions de matériel. Un ordre de grandeur, pas un devis.
+
+Notre lecture : un projet demande deux financements, pas un. Le matériel qui dure plusieurs saisons relève d’un prêt à moyen terme ou de fonds propres. Le fonds de roulement de chaque saison relève d’un crédit de campagne, remboursé à la récolte. Présenté en un seul chiffre de première saison, un hectare paraît presque deux fois plus cher qu’il ne l’est à exploiter.
+
+Banques et fonds : financez-vous le matériel et le fonds de roulement de la saison ensemble, ou séparément ?
+SRC: Djalumo Agro Season Planner, 1 ha per crop, nursery or sowing from 4 January 2027; the 100 ha figure multiplies the 1 ha figures and is not a quote|Planificateur de saison Djalumo Agro, 1 ha par culture, pépinière ou semis à partir du 4 janvier 2027 ; le chiffre de 100 ha multiplie ceux d’un hectare, ce n’est pas un devis|
+@@ find-the-buyer-before-you-plant|2026-12-02|Solutions and technologies|Solutions et technologies|acheteur-avant|planner
+T: Find the buyer before you plant
+T: Trouver l’acheteur avant de planter
+S: In Kenya and South Africa, growers who know their buyer before sowing sell their harvest. Two routes, one rule.
+S: Au Kenya et en Afrique du Sud, les producteurs qui connaissent leur acheteur avant de semer vendent leur récolte. Deux voies, une règle.
+EN:
+In Kenya, a grower lost a tomato season to brokers' prices. Her company now matches farmers to buyers' orders.
+
+Cherotich Rutto harvested tomatoes in Nanyuki that brokers priced below her cost. Today her company, Tawi Fresh, links more than 2,000 smallholder farmers, 65% of them women and 29% youth, to institutional buyers. Orders come first and are then matched to farmers on the platform. In September she won 25,000 USD at the Women Agripreneurs of the Year Awards in Kigali.
+
+In South Africa, the same rule runs through a processor. Tiger Brands gives growers in Musina the tomato seedlings its All Gold sauce requires, technical support and, in 2025, irrigation equipment. Smallholder farmers in the programme delivered more than 3,386 tonnes, about 135,400 crates. One of them now holds a renewable annual supply contract.
+
+Two routes, one rule: the buyer is known before the seed goes in the ground.
+
+Last Saturday we told the other side: in October 2025 our cucumbers in Foumbot found no buyer when roads and markets closed. A contract would not have opened the roads. It would have given the harvest an address.
+
+Growers and buyers in Africa: in your value chain, who commits first, the farm or the buyer?
+FR:
+Au Kenya, une productrice a perdu une saison de tomate aux prix des intermédiaires. Son entreprise relie désormais les producteurs aux commandes des acheteurs.
+
+Cherotich Rutto a récolté à Nanyuki des tomates que les intermédiaires ont payées en dessous de son coût. Aujourd’hui, son entreprise, Tawi Fresh, relie plus de 2 000 petits producteurs, dont 65 % de femmes et 29 % de jeunes, à des acheteurs institutionnels. La commande vient d’abord, puis elle est attribuée aux producteurs de la plateforme. En septembre, elle a reçu 25 000 USD aux Women Agripreneurs of the Year Awards, à Kigali.
+
+En Afrique du Sud, la même règle passe par un transformateur. Tiger Brands fournit aux producteurs de Musina les plants de tomate qu’exige sa sauce All Gold, un appui technique et, en 2025, du matériel d’irrigation. Les petits producteurs du programme ont livré plus de 3 386 tonnes, environ 135 400 caisses. L’un d’eux tient désormais un contrat d’approvisionnement annuel renouvelable.
+
+Deux voies, une règle : l’acheteur est connu avant que la graine entre en terre.
+
+Samedi dernier, nous racontions l’autre côté : en octobre 2025, nos concombres de Foumbot n’ont trouvé aucun acheteur quand routes et marchés ont fermé. Un contrat n’aurait pas rouvert les routes. Il aurait donné une adresse à la récolte.
+
+Producteurs et acheteurs en Afrique : dans votre filière, qui s’engage en premier, l’exploitation ou l’acheteur ?
+SRC: Nation (Kenya), September 2026|Nation (Kenya), septembre 2026|
+SRC: Tiger Brands, July 2025, December 2025 and April 2026|Tiger Brands, juillet 2025, décembre 2025 et avril 2026|
+SRC: SAnews, 2025|SAnews, 2025|
+@@ el-nino-at-its-peak-two-africas|2026-12-03|Climate and season|Climat et saison|el-nino|planner
+T: El Niño at its peak: two Africas
+T: El Niño au plus fort : deux Afriques
+S: The strongest El Niño since 1950 points to a dry outlook for southern Africa’s 2027 harvest and wetter weeks in East Africa.
+S: L’El Niño le plus fort depuis 1950 annonce des perspectives sèches pour la récolte 2027 de l’Afrique australe et des semaines plus humides en Afrique de l’Est.
+EN:
+For southern Africa's next harvest, the outlook to March is dry.
+
+The World Meteorological Organization's update of 2 December calls it the strongest El Niño since 1950, with the tropical Pacific about 3.6 °C above normal from December to February. An El Niño is declared at 0.5 °C. WMO gives it close to 100% odds of lasting through March 2027.
+
+Southern Africa. The regional outlook issued by SADC favours below-normal rain from January to March 2027 across much of Angola, Namibia, Botswana, Zimbabwe, Zambia and parts of South Africa. The last strong El Niño, in 2023 and 2024, left about 68 million people in the SADC region in need of assistance.
+
+East Africa. Until the end of December, the same outlook favours above-normal rain over most of Tanzania and eastern DRC.
+
+Central Africa. WMO gives no specific projection for Cameroon. The reference there is the seasonal bulletin of ONACC, the national climate observatory.
+
+Our reading: for lenders, insurers and grain buyers exposed to southern Africa, the 2027 harvest is a risk to price now, while planting decisions are still open. Our Season Planner works from average climate; a seasonal outlook is a second check before planting.
+
+Lenders, insurers and grain buyers: how does this outlook show in your 2027 plans?
+FR:
+Pour la prochaine récolte de l’Afrique australe, les perspectives jusqu’en mars sont sèches.
+
+Selon la mise à jour du 2 décembre de l’Organisation météorologique mondiale, c’est l’El Niño le plus fort depuis 1950, avec un Pacifique tropical environ 3,6 °C au-dessus de la normale de décembre à février. Un El Niño est déclaré à partir de 0,5 °C. L’OMM lui donne près de 100 % de chances de durer jusqu’en mars 2027.
+
+Afrique australe. Les perspectives régionales publiées par la SADC privilégient des pluies inférieures à la normale de janvier à mars 2027 sur une grande partie de l’Angola, de la Namibie, du Botswana, du Zimbabwe, de la Zambie et d’une partie de l’Afrique du Sud. Le dernier El Niño fort, en 2023 et 2024, avait laissé environ 68 millions de personnes de la région SADC dans le besoin d’une aide.
+
+Afrique de l’Est. Jusqu’à la fin de décembre, les mêmes perspectives privilégient des pluies supérieures à la normale sur la majeure partie de la Tanzanie et l’est de la RDC.
+
+Afrique centrale. L’OMM ne donne pas de projection propre au Cameroun. La référence y est le bulletin saisonnier de l’ONACC, l’observatoire national du climat.
+
+Notre lecture : pour les prêteurs, assureurs et acheteurs de céréales exposés à l’Afrique australe, la récolte 2027 est un risque à chiffrer maintenant, tant que les décisions de semis sont ouvertes. Notre Planificateur de saison part du climat moyen ; une perspective saisonnière est un second contrôle avant de planter.
+
+Prêteurs, assureurs et acheteurs de céréales : comment cette perspective apparaît-elle dans vos plans 2027 ?
+SRC: WMO, update of 2 December 2026|OMM, mise à jour du 2 décembre 2026|
+SRC: SADC, SARCOF-33 seasonal outlook, 27 August 2026|SADC, perspectives saisonnières SARCOF-33, 27 août 2026|
+SRC: SADC, August 2024|SADC, août 2024|
+SRC: FAO and WFP, Hunger Hotspots, 27 November 2026|FAO et PAM, foyers de faim, 27 novembre 2026|
+@@ this-week-in-agriculture-3|2026-12-04|This week in agriculture No. 3|L’essentiel agricole n° 3|essentiel-agricole-03|home
+T: This week in agriculture No. 3: Cameroon pulls its levers
+T: L’essentiel agricole n° 3 : le Cameroun actionne ses leviers
+S: Rice, import duties, a cocoa sales desk, a fertilizer plant and FAO in Accra: five verified news items from the week.
+S: Riz, droits d’importation, guichet de vente du cacao, usine d’engrais et FAO à Accra : cinq actualités vérifiées de la semaine.
+EN:
+Cameroon moved on rice, import duties and cocoa sales in the same week.
+
+1. The World Bank announces 60 million USD more, about 36 billion FCFA, for VIVA Bénoué rice irrigation, now due to end in June 2029. Two rice mills, in Yaoundé and Bertoua, are due to start in early 2027. (Business in Cameroon, 27 Nov and 2 Dec)
+
+2. The 2027 draft budget puts a 10% duty on some imported rice and fish and 5% on some wheat. Half would feed a 30 billion FCFA fund for local production. Parliament still has to vote. (Investir au Cameroun, 1 Dec)
+
+3. GEO-CACAO opens a one-stop sales desk for growers in Douala on 4 December. Five companies made about 70% of declared cocoa purchases in 2025/26. (Business in Cameroon, 1 Dec)
+
+4. Afreximbank and other lenders signed 1.45 billion USD with AMUFERT on 30 November for a urea plant in Soyo, Angola, sized at 1.4 million tonnes a year. (Agence Ecofin, 1 Dec)
+
+5. FAO country representatives meet in Accra from 7 to 10 December, a first south of the Sahara. Ghana brings about 1.2 billion USD of investment cases in cassava, poultry, rice and soybean. (Graphic Online, 2 Dec)
+
+Our reading: in our Season Planner, fertilizer is close to 30% of the running costs of one hectare of drip-irrigated tomato in West Cameroon. A plant or a duty changes a season when it reaches that line.
+
+Growers and investors: which of these levers changes your 2027 plans the most?
+FR:
+La même semaine, le Cameroun a agi sur le riz, les droits d’importation et la vente du cacao.
+
+1. La Banque mondiale annonce 60 millions USD de plus, environ 36 milliards de FCFA, pour l’irrigation rizicole VIVA Bénoué, qui doit désormais finir en juin 2029. Deux rizeries, à Yaoundé et à Bertoua, doivent démarrer début 2027.
+
+2. Le projet de budget 2027 fixe un droit de 10 % sur certains riz et poissons importés et de 5 % sur certains blés. La moitié irait à un fonds de 30 milliards de FCFA pour la production locale. Le Parlement doit encore voter.
+
+3. GEO-CACAO ouvre le 4 décembre à Douala un guichet unique de vente pour les producteurs. Cinq sociétés ont fait environ 70 % des achats déclarés de cacao en 2025-2026.
+
+4. Afreximbank et d’autres prêteurs ont signé 1,45 milliard USD avec AMUFERT le 30 novembre pour une usine d’urée de 1,4 million de tonnes par an à Soyo, en Angola.
+
+5. Les représentants de la FAO se réunissent à Accra du 7 au 10 décembre, une première au sud du Sahara. Le Ghana y présente environ 1,2 milliard USD de dossiers d’investissement : manioc, volaille, riz, soja.
+
+Notre lecture : dans notre Planificateur de saison, l’engrais pèse près de 30 % des charges d’un hectare de tomate au goutte-à-goutte dans l’Ouest du Cameroun. Une usine ou un droit change une saison quand il atteint cette ligne.
+
+Producteurs et investisseurs : lequel de ces leviers change le plus vos plans pour 2027 ?
+SRC: Business in Cameroon, 27 November, 1 and 2 December 2026|Business in Cameroon, 27 novembre, 1er et 2 décembre 2026|
+SRC: World Bank, 28 October 2026|Banque mondiale, 28 octobre 2026|
+SRC: Investir au Cameroun, 30 November and 1 December 2026|Investir au Cameroun, 30 novembre et 1er décembre 2026|
+SRC: Cameroon Tribune|Cameroon Tribune|
+SRC: Agence Ecofin and World Fertilizer, 1 December 2026|Agence Ecofin et World Fertilizer, 1er décembre 2026|
+SRC: Graphic Online, 2 December 2026|Graphic Online, 2 décembre 2026|
+SRC: Fertilizer share: Djalumo Agro Season Planner, 1 ha of tomato on drip, West Cameroon, nursery on 4 January 2027|Part de l’engrais : Planificateur de saison, 1 ha de tomate au goutte-à-goutte, Ouest du Cameroun, pépinière le 4 janvier 2027|
+@@ from-sugar-sacks-to-crates|2026-12-05|Field journal|Journal de terrain|sacs-cageots|field
+T: From sugar sacks to crates
+T: Des sacs de sucre aux cageots
+S: Our first harvests left the field in reused sugar sacks and woven baskets. Packaging cost us on price; every Season Plan now costs it before planting.
+S: Nos premières récoltes ont quitté le champ en sacs de sucre réutilisés et en paniers. L’emballage nous a coûté sur le prix ; chaque Plan de saison le chiffre désormais avant la plantation.
+EN:
+Foumbot, November 2024: our cucumbers left the field in reused 50 kg sugar sacks.
+
+That is how our first harvests were sold. Cucumbers in sacks, tomatoes in woven baskets covered with grass against the sun. Reused sacks cost almost nothing.
+
+They cost us on price. A sack is sold whole, by the bag, and bulk formats cut the price we obtained per kilogram.
+
+The lesson is now a line in every Season Plan. Crates, transport and the choice between the local market and city wholesale are costed before planting, with their effect on price and losses.
+
+The numbers are modest. In the planner, a 20 kg crate costs about 300 FCFA, or 15 FCFA per kilogram. The reference farm gate price for tomato is 275 FCFA per kilogram, 5,500 FCFA per crate, observed in Dschang from March to June 2024. Packaging is about 5% of the sale. On one hectare of tomato at average yield, the plan counts about 259,000 FCFA of crates.
+
+For an investor, the point is elsewhere: the format is a sales decision, taken before harvest, with a buyer in mind. A processor, a supermarket and a city wholesaler each pay for a different format.
+
+If you buy or sell fresh produce in Africa: which format do your buyers pay best for?
+FR:
+Foumbot, novembre 2024 : nos concombres quittaient le champ dans des sacs de sucre de 50 kg réutilisés.
+
+C’est ainsi que nos premières récoltes ont été vendues. Les concombres en sacs, les tomates en paniers tressés couverts d’herbe contre le soleil. Les sacs réutilisés ne coûtent presque rien.
+
+Ils nous ont coûté sur le prix. Un sac se vend entier, au sac, et ces formats en vrac ont réduit le prix obtenu par kilogramme.
+
+La leçon est devenue une ligne de chaque Plan de saison. Cageots, transport et choix entre marché local et vente en gros en ville sont chiffrés avant la plantation, avec leur effet sur le prix et les pertes.
+
+Les montants sont modestes. Dans le planificateur, un cageot de 20 kg coûte environ 300 FCFA, soit 15 FCFA par kilogramme. Le prix bord champ de référence de la tomate est de 275 FCFA le kilogramme, 5 500 FCFA le cageot, relevé à Dschang de mars à juin 2024. L’emballage pèse environ 5 % de la vente. Sur un hectare de tomate à rendement moyen, le plan compte environ 259 000 FCFA de cageots.
+
+Pour un investisseur, l’enjeu est ailleurs : le format est une décision commerciale, prise avant la récolte, en pensant à un acheteur. Un transformateur, un supermarché et un grossiste en ville paient chacun pour un format différent.
+
+Si vous achetez ou vendez des produits frais en Afrique : quel format vos acheteurs paient-ils le mieux ?
+@@ the-diaspora-already-invests-in-african-farming|2026-12-06|Perspective|Perspective|diaspora|about
+T: The diaspora already invests in African farming
+T: La diaspora investit déjà dans l’agriculture africaine
+S: Families who receive money from abroad invest about 22 billion USD a year in rural farming. What is missing are projects readable before the transfer.
+S: Les familles qui reçoivent de l’argent de l’étranger investissent environ 22 milliards USD par an dans l’agriculture rurale. Il manque des projets lisibles avant l’envoi.
+EN:
+Families who receive money from abroad invest about 22 billion USD a year in rural farming and food.
+
+The estimate comes from IFAD's Sending Money Home 2026 report, published in September. In 2025, migrants sent 728.6 billion USD to low and middle income countries, more than four times global development aid. Africa received 124.2 billion USD, 86% more than ten years earlier. Almost one dollar in three sent home reaches rural areas.
+
+Djalumo Agro is itself a diaspora project. Its founder is a Cameroonian living abroad; its fields are in Foumbot.
+
+The capital is there, and part of it already chooses agriculture. What a family abroad rarely gets is a project it can read before the money leaves: a costed season, the risks written down, a buyer identified, and results reported after the harvest, losses included.
+
+IFAD calls for cheaper transfers and for more ways for families to save, insure themselves and invest. A farm project with a plan and a record can be one of those ways.
+
+That is the standard we hold ourselves to in Foumbot, and the one any project seeking diaspora money should meet.
+
+To Africans abroad who already send money home: would you invest in a farm project if you could read its plan first?
+FR:
+Les familles qui reçoivent de l’argent de l’étranger investissent environ 22 milliards USD par an dans l’agriculture et l’alimentation rurales.
+
+L’estimation vient du rapport Sending Money Home 2026 du FIDA, publié en septembre. En 2025, les migrants ont envoyé 728,6 milliards USD vers les pays à revenu faible et intermédiaire, plus de quatre fois l’aide publique au développement mondiale. L’Afrique a reçu 124,2 milliards USD, 86 % de plus qu’il y a dix ans. Près d’un dollar envoyé sur trois arrive en zone rurale.
+
+Djalumo Agro est lui-même un projet de la diaspora. Son fondateur est un Camerounais qui vit à l’étranger ; ses champs sont à Foumbot.
+
+Le capital est là, et une partie choisit déjà l’agriculture. Ce qu’une famille à l’étranger obtient rarement, c’est un projet qu’elle peut lire avant que l’argent parte : une saison chiffrée, des risques écrits, un acheteur identifié, des résultats rendus après la récolte, pertes comprises.
+
+Le FIDA demande des transferts moins chers et davantage de moyens pour que les familles épargnent, s’assurent et investissent. Un projet agricole doté d’un plan et d’un relevé peut être l’un de ces moyens.
+
+C’est l’exigence que nous nous imposons à Foumbot, et celle que devrait remplir tout projet qui sollicite l’argent de la diaspora.
+
+Aux Africains de l’étranger qui envoient déjà de l’argent au pays : investiriez-vous dans un projet agricole si vous pouviez d’abord en lire le plan ?
+SRC: IFAD, Sending Money Home 2026, 14 September 2026|FIDA, Sending Money Home 2026, 14 septembre 2026|
+@@ fertilizer-nearly-a-third-of-running-costs|2026-12-07|Understand|Comprendre|engrais|planner
+T: Fertilizer, nearly a third of the running costs
+T: L’engrais, près d’un tiers des coûts de culture
+S: On a hectare of tomato in West Cameroon, fertilizer takes 29.7% of running costs, and about 80% of the fertilizer used in sub-Saharan Africa is imported.
+S: Sur un hectare de tomate dans l’Ouest du Cameroun, l’engrais prend 29,7 % des coûts de culture, et environ 80 % de l’engrais utilisé en Afrique subsaharienne est importé.
+EN:
+On a hectare of tomato in West Cameroon, fertilizer is the largest running cost. Its price is set far from the farm.
+
+We asked our Season Planner about one hectare: open field on drip, nursery from 4 January 2027, rented land, hired labour, local sale. Equipment, which lasts several seasons, is left aside.
+
+Running costs come to about 3.42 million FCFA. Fertilizer takes 1.02 million: 29.7%. Labour follows with 23.9%, crop protection 14.3% and poultry manure 11.7%.
+
+Why this line weighs so much. About 80% of the fertilizer used in sub-Saharan Africa is imported (AFIDA and IFDC, July 2026). Nitrogen fertilizer is made from natural gas. Before it feeds a plant in Foumbot, the bag has paid for gas, sea freight, the port and the exchange rate. The 2026 disruption at the Strait of Hormuz showed how fast that chain moves prices.
+
+Part of the answer is being built on the continent. On 30 November Afreximbank signed a 1.45 billion USD financing for Amufert's plant in Soyo, Angola, designed for about 4,000 tonnes of urea a day.
+
+What the farm controls is the dose: a soil analysis before buying, applications split through the cycle, manure counted in the total. Every 10% saved on fertilizer is worth about 100,000 FCFA per hectare.
+
+Growers: what share of your running costs goes to fertilizer?
+FR:
+Sur un hectare de tomate dans l’Ouest du Cameroun, l’engrais est le premier coût de culture. Son prix se fixe loin de la ferme.
+
+Nous avons interrogé le Planificateur de saison sur un hectare : plein champ au goutte-à-goutte, pépinière à partir du 4 janvier 2027, terrain loué, main-d’œuvre salariée, vente locale. Le matériel, qui dure plusieurs saisons, est mis de côté.
+
+Les coûts de culture atteignent environ 3,42 millions de FCFA. L’engrais en prend 1,02 million, soit 29,7 %. Suivent la main-d’œuvre (23,9 %), la protection des cultures (14,3 %) et la fiente de volaille (11,7 %).
+
+Pourquoi cette ligne pèse autant. Environ 80 % de l’engrais utilisé en Afrique subsaharienne est importé (AFIDA et IFDC, juillet 2026). L’engrais azoté est fabriqué à partir de gaz naturel. Avant de nourrir un plant à Foumbot, le sac a payé le gaz, le fret maritime, le port et le taux de change. La perturbation du détroit d’Ormuz en 2026 a montré à quelle vitesse cette chaîne fait bouger les prix.
+
+Une partie de la réponse se construit sur le continent. Le 30 novembre, Afreximbank a signé un financement de 1,45 milliard USD pour l’usine d’Amufert à Soyo, en Angola, conçue pour environ 4 000 tonnes d’urée par jour.
+
+Ce que la ferme maîtrise, c’est la dose : une analyse de sol avant d’acheter, des apports fractionnés au fil du cycle, la fiente comptée dans le total. Chaque 10 % économisé sur l’engrais vaut environ 100 000 FCFA par hectare.
+
+Producteurs : quelle part de vos coûts de culture va à l’engrais ?
+SRC: AFIDA and IFDC, Fertilizer Crisis Response Bulletin 22, 28 July 2026|AFIDA et IFDC, bulletin de réponse à la crise des engrais n° 22, 28 juillet 2026|
+SRC: Afreximbank, 30 November 2026|Afreximbank, 30 novembre 2026|
+SRC: Fertilizer Daily, 3 December 2026|Fertilizer Daily, 3 décembre 2026|
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato on drip, West Cameroon, nursery from 4 January 2027, rented land, hired labour; running costs exclude equipment and the reserve|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ au goutte-à-goutte, Ouest du Cameroun, pépinière au 4 janvier 2027, terrain loué, main-d’œuvre salariée ; coûts de culture hors matériel et réserve|
+@@ in-the-dry-season-water-decides-the-margin|2026-12-08|The numbers|Les chiffres|eau|planner
+T: In the dry season, water decides the margin
+T: En saison sèche, l’eau décide de la marge
+S: For a tomato nursery sown in December, reliable rain covers about a third of the need: the choice of water decides the season’s margin.
+S: Pour une pépinière de tomate semée en décembre, la pluie fiable couvre environ un tiers du besoin : le choix de l’eau décide de la marge de la saison.
+EN:
+A tomato nursery sown this week in Foumbot goes to the field in early January and flowers at the end of the month. In January and February, dependable rain brings nothing.
+
+We asked our Season Planner about one hectare of open field tomato: nursery on 7 December 2026, rented land, hired labour, local sale. Over its cycle the crop needs about 568 mm of water. Dependable rain brings about 182 mm, 32% of the need.
+
+On rain alone, the average yield falls to about 10 tonnes and the expected margin is a loss of about 1.24 million FCFA. With water, the same hectare averages about 35 tonnes. The question becomes how to bring some 6,400 m³ to the field.
+
+A motor pump bought at the start puts the first season's water bill at about 553,000 FCFA, equipment included. With irrigation already in place, it is about 305,000 FCFA. A drip kit with its pump costs the most, about 2.74 million FCFA, but uses a third less water and serves several seasons.
+
+Weighted by four outcomes, the expected margin is about 2.85 million FCFA with a new pump, 2.93 million with irrigation in place and 2.65 million with a new drip kit, equipment charged over its life.
+
+Our pilot learned this in 2024 and 2025: pumping from a marshy source was both costly and insufficient.
+
+Growers: how will you water this dry season?
+FR:
+Une pépinière de tomate semée cette semaine à Foumbot part au champ début janvier et fleurit à la fin du mois. En janvier et en février, la pluie fiable n’apporte rien.
+
+Nous avons interrogé le Planificateur de saison sur un hectare de tomate en plein champ : pépinière le 7 décembre 2026, terrain loué, main-d’œuvre salariée, vente locale. Sur son cycle, la culture a besoin d’environ 568 mm d’eau. La pluie fiable en apporte environ 182, soit 32 % du besoin.
+
+Avec la pluie seule, le rendement moyen tombe à environ 10 tonnes et la marge attendue est une perte d’environ 1,24 million de FCFA. Avec de l’eau, le même hectare donne en moyenne environ 35 tonnes. La question devient : comment amener quelque 6 400 m³ jusqu’au champ ?
+
+Avec une motopompe achetée au départ, l’eau de la première saison coûte environ 553 000 FCFA, matériel compris. Avec une irrigation déjà en place, environ 305 000 FCFA. Le goutte-à-goutte et sa pompe coûtent le plus cher, environ 2,74 millions de FCFA, mais consomment un tiers d’eau en moins et servent plusieurs saisons.
+
+Pondérée par quatre issues, la marge attendue est d’environ 2,85 millions de FCFA avec une motopompe neuve, 2,93 millions avec une irrigation en place et 2,65 millions avec un goutte-à-goutte neuf, le matériel étant réparti sur sa durée de vie.
+
+Notre pilote l’a appris en 2024 et 2025 : pomper depuis une source marécageuse était à la fois coûteux et insuffisant.
+
+Producteurs : comment arroserez-vous cette saison sèche ?
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot area, nursery on 7 December 2026, rented land, hired labour, local sale; water balance after FAO-56 and FAO-33|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, zone de Foumbot, pépinière le 7 décembre 2026, terrain loué, main-d’œuvre salariée, vente locale ; bilan hydrique selon FAO-56 et FAO-33|
+@@ togo-rents-out-the-tractor|2026-12-09|Solutions and technologies|Solutions et technologies|tracteurs|planner
+T: Togo rents out the tractor
+T: Le Togo loue le tracteur
+S: Togo launched ProMAI with 1,730 tractors served through hire centres. In our Planner, the hand is cheaper on one hectare and hiring is suggested from 2.5 hectares.
+S: Le Togo lance le ProMAI avec 1 730 tracteurs servis par des centres de location. Dans notre Planificateur, la main reste moins chère sur un hectare et la location est conseillée à partir de 2,5 hectares.
+EN:
+Togo has put 1,730 tractors into service. Most of its farmers will buy a day of work, not a machine.
+
+On 5 December in Kara, Togo launched ProMAI, its farm mechanisation and irrigation programme: 1,730 tractors, 537 power tillers, 208 combine harvesters and 730 irrigation kits for about 3,000 hectares. The equipment goes to regional mechanisation centres, six in all, which serve producers through local mechanisation firms. The government puts mechanisation at 3% of farm work and aims to double it in five years. BOAD has committed 105 billion FCFA of the 105.75 billion total.
+
+Our Season Planner prices both routes for one hectare of tomato in West Cameroon. By hand, clearing, ploughing and ridging cost about 290,000 FCFA, and the busiest step needs 6 workers on the same day. With hired machines, the same work costs about 369,000 FCFA, remaining hand work included, and needs less than one worker that day.
+
+On one hectare, the hand is cheaper. From 2.5 hectares, the busiest step needs more than 15 workers a day, and the Planner suggests hiring.
+
+Our reading: a small farm needs a price per hectare it can know before the season, and a machine free in the right week. That is what a hire centre sells.
+
+Growers: can you hire a tractor near you, and at what price per hectare?
+FR:
+Le Togo met en service 1 730 tracteurs. La plupart de ses producteurs achèteront une journée de travail, pas une machine.
+
+Le 5 décembre à Kara, le Togo a lancé le ProMAI, son programme de mécanisation agricole et d’irrigation : 1 730 tracteurs, 537 motoculteurs, 208 moissonneuses-batteuses et 730 kits d’irrigation pour environ 3 000 hectares. Le matériel va aux centres régionaux de mécanisation, six au total, qui servent les producteurs par l’intermédiaire d’entreprises locales de mécanisation. Le gouvernement estime la mécanisation à 3 % des travaux agricoles et veut la doubler en cinq ans. La BOAD a engagé 105 milliards de FCFA sur un coût total de 105,75 milliards.
+
+Notre Planificateur de saison chiffre les deux voies pour un hectare de tomate dans l’Ouest du Cameroun. À la main, défrichage, labour et billonnage coûtent environ 290 000 FCFA, et l’étape la plus chargée demande 6 ouvriers le même jour. Avec des machines louées, le même travail coûte environ 369 000 FCFA, travail manuel restant compris, et demande moins d’un ouvrier ce jour-là.
+
+Sur un hectare, la main reste moins chère. À partir de 2,5 hectares, l’étape la plus chargée demande plus de 15 ouvriers par jour, et le Planificateur propose la location.
+
+Notre lecture : une petite exploitation a besoin d’un prix à l’hectare connu avant la saison, et d’une machine libre la bonne semaine. C’est ce que vend un centre de location.
+
+Producteurs : pouvez-vous louer un tracteur près de chez vous, et à quel prix l’hectare ?
+SRC: Togo Ministry of Finance and Budget, 6 December 2026|Ministère togolais des Finances et du Budget, 6 décembre 2026|
+SRC: Togo First, 7 December 2026|Togo First, 7 décembre 2026|
+SRC: Hire prices: midpoints of a tomato budget for Cameroon dated June 2026|Prix de location : milieux de fourchette d’un budget de tomate pour le Cameroun daté de juin 2026|
+@@ a-price-floor-needs-a-silo|2026-12-10|Markets and prices|Marchés et prix|silos|planner
+T: A price floor needs a silo
+T: Un prix plancher a besoin d’un silo
+S: Ghana answers low maize prices with minimum prices and ten silos of 25,000 tonnes. A price floor holds only where someone can store and pay.
+S: Le Ghana répond aux prix bas du maïs par des prix minimums et dix silos de 25 000 tonnes. Un prix plancher ne tient que là où l’on peut stocker et payer.
+EN:
+In Ghana, food inflation fell to 2.8% this year, and maize farmers say prices no longer cover their costs. On 4 December the government answered with storage.
+
+At the National Farmers' Day in Sunyani, President Mahama announced minimum guaranteed prices, maize first. The 2027 budget allocates 550 million cedis to ten silos of 25,000 tonnes each, about 250,000 tonnes, to be run by private operators. The Buffer Stock Company, whose warehouses are full, gets about 200 million cedis to buy surplus grain. No price level or start date has been given.
+
+Cameroon met the same pressure in May and suspended maize imports so that local growers could sell their harvest. On world markets, the cereal price index of FAO fell 2.8% in November, while staying 7.6% above a year earlier.
+
+Our reading: a minimum price is a promise to buy. It holds only where there is room to store the grain and cash to pay for it at harvest. A silo turns a glut into stock that can be sold later in the year.
+
+Vegetables follow the same calendar at a smaller scale. In our Season Planner's references for West Cameroon, tomato sells about 42% cheaper from December to March than from July to November. The planting date chooses the price.
+
+Growers and buyers: after a good harvest, who holds the stock in your market?
+FR:
+Au Ghana, l’inflation alimentaire est tombée à 2,8 % cette année, et les producteurs de maïs disent que les prix ne couvrent plus leurs coûts. Le 4 décembre, le gouvernement a répondu par le stockage.
+
+À la Journée nationale des agriculteurs, à Sunyani, le président Mahama a annoncé des prix minimums garantis, d’abord pour le maïs. Le budget 2027 consacre 550 millions de cedis à dix silos de 25 000 tonnes chacun, environ 250 000 tonnes, confiés à des opérateurs privés. L’office des stocks régulateurs, dont les entrepôts sont pleins, reçoit environ 200 millions de cedis pour acheter les excédents. Aucun niveau de prix ni date de démarrage n’a été donné.
+
+Le Cameroun a connu la même pression en mai et suspendu les importations de maïs pour que ses producteurs puissent vendre leur récolte. Sur les marchés mondiaux, l’indice FAO des prix des céréales a reculé de 2,8 % en novembre, tout en restant 7,6 % au-dessus de son niveau d’il y a un an.
+
+Notre lecture : un prix minimum est une promesse d’achat. Il ne tient que là où il y a de la place pour stocker le grain et de l’argent pour le payer à la récolte. Un silo transforme un excédent en stock vendable plus tard dans l’année.
+
+Les légumes suivent le même calendrier, à plus petite échelle. Dans les références de notre Planificateur de saison pour l’Ouest du Cameroun, la tomate se vend environ 42 % moins cher de décembre à mars que de juillet à novembre. La date de plantation choisit le prix.
+
+Producteurs et acheteurs : après une bonne récolte, qui garde le stock sur votre marché ?
+SRC: Graphic Online, 5 December 2026|Graphic Online, 5 décembre 2026|
+SRC: Adom Online, 5 December 2026|Adom Online, 5 décembre 2026|
+SRC: Cameroon Tribune, 15 May 2026|Cameroon Tribune, 15 mai 2026|https://www.cameroon-tribune.cm/articles/11148/en/mais-le-cameroun-suspend-les-importations
+SRC: FAO Food Price Index, 4 December 2026|Indice FAO des prix alimentaires, 4 décembre 2026|
+SRC: Tomato prices: Djalumo Agro Season Planner references, farm gate, West Cameroon|Prix de la tomate : références du Planificateur de saison, bord champ, Ouest du Cameroun|
+@@ this-week-in-agriculture-4|2026-12-11|This week in agriculture No. 4|L’essentiel agricole n° 4|essentiel-agricole-04|home
+T: This week in agriculture No. 4: water, budgets and buyers
+T: L’essentiel agricole n° 4 : l’eau, les budgets et les acheteurs
+S: Cameroon’s 2027 budget, banana exports up 28% in November, Africa RISE, HORTISUN and an irrigation app in Rwanda: five verified news items from the week.
+S: Le budget 2027 du Cameroun, des exportations de bananes en hausse de 28 % en novembre, Africa RISE, HORTISUN et une application d’irrigation au Rwanda : cinq actualités vérifiées de la semaine.
+EN:
+Money went to water this week, and Cameroon voted its budget.
+
+1. Cameroon's National Assembly passed the 2027 budget on 7 December: 9,732.2 billion FCFA, up 10.4%. Its economic report plans 50 billion FCFA from 2027 to 2031 for CDC, PAMOL and UNVDA. (Cameroon Tribune, 7 Dec)
+
+2. Cameroon exported 23,751 tonnes of bananas in November, up 28% on a year earlier. Eleven months already exceed all of 2025. (Investir au Cameroun, 9 Dec)
+
+3. The World Bank and AUDA-NEPAD announced Africa RISE: 670 million USD from IDA to double access to irrigation and triple farm output in Eastern and Southern Africa. (World Bank, 8 Dec)
+
+4. The African Development Bank Group launched HORTISUN, a 990,000 USD grant for 30,000 tomato growers in Kaduna, Nigeria, against post-harvest losses. (AfDB, Dec)
+
+5. Rwanda Space Agency showed a first app that maps irrigation needs from satellite data. (Space in Africa, 8 Dec)
+
+Our reading: this money goes to water and to what happens after harvest. In our Season Planner, one hectare of tomato in West Cameroon, nursery on 4 January 2027, open field, rented land, motor pump, breaks even near 13 t/ha for an average 17.5 t/ha. Without irrigation, the expected result is a loss of about 1.16 million FCFA. Lose a quarter of that yield after picking and the season is back at break-even.
+
+Growers: where does your season lose the most, before or after harvest?
+FR:
+Cette semaine, l’argent est allé à l’eau, et le Cameroun a voté son budget.
+
+1. L’Assemblée nationale du Cameroun a adopté le budget 2027 le 7 décembre : 9 732,2 milliards de FCFA, en hausse de 10,4 %. Son rapport économique prévoit 50 milliards de FCFA de 2027 à 2031 pour la CDC, PAMOL et l’UNVDA.
+
+2. Le Cameroun a exporté 23 751 tonnes de bananes en novembre, en hausse de 28 % sur un an. Onze mois dépassent déjà toute l’année 2025.
+
+3. La Banque mondiale et l’AUDA-NEPAD ont annoncé Africa RISE : 670 millions USD de l’IDA pour doubler l’accès à l’irrigation et tripler la production en Afrique de l’Est et australe.
+
+4. Le Groupe de la Banque africaine de développement lance HORTISUN, un don de 990 000 USD pour 30 000 producteurs de tomates de Kaduna (Nigeria) contre les pertes après récolte.
+
+5. La Rwanda Space Agency a présenté une première application qui repère par satellite les besoins en irrigation.
+
+Notre lecture : cet argent va à l’eau et à l’après-récolte. Dans notre Planificateur de saison, un hectare de tomate dans l’Ouest du Cameroun, pépinière le 4 janvier 2027, plein champ, terrain loué, motopompe, atteint son seuil vers 13 t/ha pour un rendement moyen de 17,5 t/ha. Sans irrigation, le résultat attendu est une perte d’environ 1,16 million de FCFA. Perdre un quart du rendement après la cueillette ramène la saison au seuil.
+
+Producteurs : où votre saison perd-elle le plus, avant ou après la récolte ?
+SRC: Cameroon Tribune, 7 and 8 December 2026|Cameroon Tribune, 7 et 8 décembre 2026|
+SRC: Koaci, 7 December 2026|Koaci, 7 décembre 2026|
+SRC: Investir au Cameroun, 8 and 9 December 2026|Investir au Cameroun, 8 et 9 décembre 2026|
+SRC: Fruitnet, November 2026|Fruitnet, novembre 2026|
+SRC: World Bank, 8 December 2026|Banque mondiale, 8 décembre 2026|
+SRC: African Development Bank Group, December 2026|Groupe de la Banque africaine de développement, décembre 2026|
+SRC: Space in Africa, 8 December 2026|Space in Africa, 8 décembre 2026|
+@@ cucumber-in-flower-leaves-drying-out|2026-12-12|Field journal|Journal de terrain|concombre|field
+T: Cucumber in flower, leaves drying out
+T: Concombre en fleur, feuilles desséchées
+S: A cucumber vine still in flower with dried leaves, Foumbot, February 2025. A cucumber sown in mid-December would flower in the same hot weeks.
+S: Un plant de concombre encore en fleur aux feuilles desséchées, Foumbot, février 2025. Un concombre semé à la mi-décembre fleurirait pendant les mêmes semaines chaudes.
+EN:
+Foumbot, 20 February 2025. On our pilot field, this cucumber vine is still in flower while many of its leaves have dried and curled. The soil around it is dry and cracked. Our field record puts the damage down to heat.
+
+February is the hottest month of the year in Foumbot. In the climate data used by our Season Planner, the average maximum temperature reaches 32.2 °C, with about 10 mm of rain in the whole month. The Planner sets the heat limit for cucumber at 30 °C.
+
+The problem is the calendar, not the crop. A cucumber sown on 14 December would flower from about 21 January and be harvested from 2 February to 19 March 2027, in the hottest and driest weeks of the year. The Planner rates the heat risk high for that window. Irrigation removes the water risk; it does not remove the heat risk.
+
+Every Season Plan now scores heat at flowering, disease pressure and water stress for each of the twelve start months. For an irrigated cucumber in Foumbot, the window with the lowest risk starts in October.
+
+The field record of our pilot is on agro.djalumo.com/field
+
+Growers: which month has cost you the most flowers?
+FR:
+Foumbot, 20 février 2025. Sur notre champ pilote, ce plant de concombre est encore en fleur alors que beaucoup de ses feuilles ont séché et se sont recroquevillées. Le sol autour est sec et craquelé. Notre relevé de terrain attribue ces dégâts à la chaleur.
+
+Février est le mois le plus chaud de l’année à Foumbot. Dans les données climatiques de notre Planificateur de saison, la température maximale moyenne atteint 32,2 °C, avec environ 10 mm de pluie sur tout le mois. Le Planificateur fixe le seuil de chaleur du concombre à 30 °C.
+
+Le problème tient au calendrier, pas à la culture. Un concombre semé le 14 décembre fleurirait vers le 21 janvier et serait récolté du 2 février au 19 mars 2027, pendant les semaines les plus chaudes et les plus sèches de l’année. Le Planificateur juge le risque de chaleur élevé pour cette fenêtre. L’irrigation supprime le risque hydrique ; elle ne supprime pas le risque de chaleur.
+
+Chaque Plan de saison note désormais la chaleur à la floraison, la pression des maladies et le stress hydrique pour chacun des douze mois de départ. Pour un concombre irrigué à Foumbot, la fenêtre la moins risquée commence en octobre.
+
+Le relevé de terrain de notre pilote est sur agro.djalumo.com/field
+
+Producteurs : quel mois vous a coûté le plus de fleurs ?
+SRC: Climate: modelled averages 1991 to 2021 (Climate-Data.org), used by the Season Planner|Climat : moyennes modélisées 1991 à 2021 (Climate-Data.org), utilisées par le Planificateur de saison|
+SRC: Djalumo Agro Season Planner, cucumber, open field, Foumbot area, sown on 14 December 2026|Planificateur de saison Djalumo Agro, concombre, plein champ, zone de Foumbot, semis le 14 décembre 2026|
+@@ on-1-january-gabon-stops-importing-chicken|2026-12-13|Perspective|Perspective|gabon-poulet|home
+T: On 1 January, Gabon stops importing chicken
+T: Au 1er janvier, le Gabon arrête d’importer du poulet
+S: Gabon bans broiler chicken imports from 1 January 2027. The local stock expected that day covers less than a week of past imports.
+S: Le Gabon interdit les importations de poulet de chair au 1er janvier 2027. Le stock local attendu ce jour-là couvre moins d’une semaine des importations passées.
+EN:
+Gabon will ban broiler chicken imports from 1 January 2027. The question now is supply.
+
+The ban was announced on 30 May 2025 and reaffirmed by the government in November. From 19 November to 17 December, 262,400 day-old chicks are being delivered to 79 farmers in eight provinces. The government expects about 500 tonnes of local chicken on the market from 24 December, and close to 800 tonnes available on 1 January.
+
+Set against imports, it is a small start. Depending on the source and on whether offal is counted, Gabon imports between 55,000 and 83,000 tonnes of poultry a year, 1,000 to 1,600 tonnes a week. The stock expected on 1 January covers less than one week of past imports. The United States has also raised the measure at the World Trade Organization.
+
+Our reading: a ban moves demand, it does not create supply. Gabonese chicken will depend on chicks, feed and slaughter capacity, which take longer than a decree. Feed is mostly maize and soybean. Next door, Cameroon suspended maize imports in May so that its own growers could sell their harvest.
+
+For investors, the opportunity lies less in the ban than in what it requires: hatcheries, feed mills, cold chains and a regional supply of grain.
+
+Investors and producers in Central Africa: should a ban come before supply, or after it?
+FR:
+Le Gabon interdira les importations de poulet de chair à partir du 1er janvier 2027. La question est désormais l’offre.
+
+L’interdiction a été annoncée le 30 mai 2025 et réaffirmée par le gouvernement en novembre. Du 19 novembre au 17 décembre, 262 400 poussins d’un jour sont livrés à 79 éleveurs dans huit provinces. Le gouvernement attend environ 500 tonnes de poulet local sur le marché dès le 24 décembre, et près de 800 tonnes disponibles au 1er janvier.
+
+Face aux importations, c’est un petit départ. Selon les sources, et selon que les abats sont comptés ou non, le Gabon importe entre 55 000 et 83 000 tonnes de volaille par an, soit 1 000 à 1 600 tonnes par semaine. Le stock attendu au 1er janvier couvre moins d’une semaine des importations passées. Les États-Unis ont par ailleurs contesté la mesure devant l’Organisation mondiale du commerce.
+
+Notre lecture : une interdiction déplace la demande, elle ne crée pas l’offre. Le poulet gabonais dépendra des poussins, de l’aliment et des capacités d’abattage, qui prennent plus de temps qu’un décret. L’aliment, c’est surtout du maïs et du soja. Juste à côté, le Cameroun a suspendu en mai les importations de maïs pour que ses producteurs puissent vendre leur récolte.
+
+Pour les investisseurs, l’occasion tient moins à l’interdiction qu’à ce qu’elle exige : couvoirs, provenderies, chaîne du froid et approvisionnement régional en grain.
+
+Investisseurs et producteurs d’Afrique centrale : une interdiction doit-elle venir avant l’offre, ou après ?
+SRC: Government of Gabon, 11 November 2026|Gouvernement du Gabon, 11 novembre 2026|
+SRC: Gabon Media Time, 11 November 2026|Gabon Media Time, 11 novembre 2026|https://gabonmediatime.com/production-avicole-le-gouvernement-table-sur-7967-tonnes-de-poulets-de-chair-au-1er-janvier-2027/
+SRC: Africa 24, November 2026|Africa 24, novembre 2026|
+SRC: Imports: Gabon Ministry of Commerce via EcoMatin, and Gabonreview|Importations : ministère gabonais du Commerce via EcoMatin, et Gabonreview|
+SRC: WTO: Gabonreview and EcoMatin, September 2026|OMC : Gabonreview et EcoMatin, septembre 2026|
+SRC: Cameroon Tribune, 15 May 2026|Cameroon Tribune, 15 mai 2026|https://www.cameroon-tribune.cm/articles/11148/en/mais-le-cameroun-suspend-les-importations
