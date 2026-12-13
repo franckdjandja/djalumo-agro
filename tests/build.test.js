@@ -33,8 +33,13 @@ test('search engines get every page in English and French, with its text, its la
   const out = execFileSync(process.execPath, ['site/build.mjs', '--target=production'], { cwd: root, encoding: 'utf8', env: { ...process.env, SITE_URL: 'https://agro.djalumo.com' } });
   // 30 fixed pages, plus one per article already published (an article dated later waits for its day).
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Douala' }).format(new Date());
-  const published = [...fs.readFileSync(new URL('../site/data/insights.txt', import.meta.url), 'utf8').matchAll(/^@@ [^|]+\|(\d{4}-\d{2}-\d{2})\|/gm)].filter((m) => m[1] <= today).length;
-  assert.match(out, new RegExp(`\\b${2 * (30 + published)} prerendered`));
+  const arts = [...fs.readFileSync(new URL('../site/data/insights.txt', import.meta.url), 'utf8').matchAll(/^@@ [^|]+\|(\d{4}-\d{2}-\d{2})\|[^\n]*\nK: ([^\n]*)/gm)].filter((m) => m[1] <= today);
+  const published = arts.length;
+  // Plus one page per topic carried by two published articles or more.
+  const perTopic = {};
+  for (const m of arts) for (const t of m[2].split(',').map((x) => x.trim())) perTopic[t] = (perTopic[t] || 0) + 1;
+  const topicPages = Object.values(perTopic).filter((n) => n >= 2).length;
+  assert.match(out, new RegExp(`\\b${2 * (30 + published + topicPages)} prerendered`));
   const read = (p) => fs.readFileSync(new URL('../public/' + p, import.meta.url), 'utf8');
   const titles = new Set();
   for (const [file, lang, url] of [['about.html', 'en', '/about'], ['fr/about.html', 'fr', '/fr/about'], ['index.html', 'en', '/'], ['fr/index.html', 'fr', '/fr'], ['fr/planner.html', 'fr', '/fr/planner'], ['crops.html', 'en', '/crops'], ['crops/tomato.html', 'en', '/crops/tomato'], ['fr/crops/avocado.html', 'fr', '/fr/crops/avocado'], ['founder.html', 'en', '/founder'], ['fr/founder.html', 'fr', '/fr/founder']]) {
@@ -92,7 +97,18 @@ test('search engines get every page in English and French, with its text, its la
   for (const html of [offers, offersFr]) { const cards = html.match(/<div class="offer-grid[\s\S]*?<\/section>/)[0]; assert.doesNotMatch(cards, /\d\s?(USD|FCFA|\$)/, 'no price on the offer cards'); }
   assert.match(read('planner.html'), /href="\/offers"/);
   const map = read('sitemap.xml');
-  assert.equal((map.match(/<url>/g) || []).length, 2 * (30 + published));
+  assert.equal((map.match(/<url>/g) || []).length, 2 * (30 + published + topicPages));
+  // Topics: an article names its topics for search engines and links to their pages; each topic page lists its articles.
+  const dry = read('insights/the-dry-season-has-begun-in-west-cameroon.html');
+  assert.match(dry, /<meta property="article:tag" content="Climate">/);
+  assert.match(dry, /href="\/topics\/water"/);
+  const tld = JSON.parse(dry.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((n) => n['@type'] === 'Article');
+  assert.ok(tld.keywords.includes('Water and irrigation') && tld.citation.length === 2);
+  const topic = read('fr/topics/tomato.html');
+  assert.match(topic, /<link rel="canonical" href="https:\/\/agro\.djalumo\.com\/fr\/topics\/tomato">/);
+  assert.match(topic, /<h1[^>]*>Tomate<\/h1>/);
+  assert.match(topic, /href="\/fr\/insights\/fertilizer-nearly-a-third-of-running-costs"/);
+  assert.match(map, /<loc>https:\/\/agro\.djalumo\.com\/topics\/tomato<\/loc>/);
   // The founder's page is a profile page, and every article is signed with a link to it.
   assert.match(read('founder.html'), /"@type":"ProfilePage"/);
   assert.match(read('fr/insights/youth-jobs-and-agricultural-investment.html'), /<p class="ins-by">Par <a href="\/fr\/founder" rel="author">Franck Junior Djandja Tomwa<\/a>/);
