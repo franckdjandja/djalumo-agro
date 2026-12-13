@@ -31,7 +31,10 @@ test('the android bundle builds offline: one page, hash routes, forms sent to th
 test('search engines get every page in English and French, with its text, its language links and the organization', async () => {
   const fs = await import('node:fs');
   const out = execFileSync(process.execPath, ['site/build.mjs', '--target=production'], { cwd: root, encoding: 'utf8', env: { ...process.env, SITE_URL: 'https://agro.djalumo.com' } });
-  assert.match(out, /88 prerendered/);
+  // 30 fixed pages, plus one per article already published (an article dated later waits for its day).
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Douala' }).format(new Date());
+  const published = [...fs.readFileSync(new URL('../site/data/insights.txt', import.meta.url), 'utf8').matchAll(/^@@ [^|]+\|(\d{4}-\d{2}-\d{2})\|/gm)].filter((m) => m[1] <= today).length;
+  assert.match(out, new RegExp(`\\b${2 * (30 + published)} prerendered`));
   const read = (p) => fs.readFileSync(new URL('../public/' + p, import.meta.url), 'utf8');
   const titles = new Set();
   for (const [file, lang, url] of [['about.html', 'en', '/about'], ['fr/about.html', 'fr', '/fr/about'], ['index.html', 'en', '/'], ['fr/index.html', 'fr', '/fr'], ['fr/planner.html', 'fr', '/fr/planner'], ['crops.html', 'en', '/crops'], ['crops/tomato.html', 'en', '/crops/tomato'], ['fr/crops/avocado.html', 'fr', '/fr/crops/avocado'], ['founder.html', 'en', '/founder'], ['fr/founder.html', 'fr', '/fr/founder']]) {
@@ -69,8 +72,9 @@ test('search engines get every page in English and French, with its text, its la
   assert.match(read('index.html'), /planner-teaser-en-m\.mp4[\s\S]*planner-teaser-en\.mp4/);
   assert.match(read('fr/index.html'), /planner-teaser-fr\.mp4/);
   // Six menu entries with clean addresses; the logo leads home.
-  assert.match(read('index.html'), /<nav class="nav" aria-label="Primary"><a href="\/planner" data-nav="planner">[^<]*<\/a><a href="\/field"/);
-  assert.equal((read('index.html').match(/<nav class="nav"[\s\S]*?<\/nav>/)[0].match(/data-nav=/g) || []).length, 6);
+  assert.match(read('index.html'), /<nav class="nav" aria-label="Primary"><a href="\/" data-nav="home"[^>]*>Home<\/a><a href="\/planner" data-nav="planner">[^<]*<\/a><a href="\/field"/);
+  assert.match(read('fr/index.html'), /<nav class="nav" aria-label="Primary"><a href="\/fr" data-nav="home"[^>]*>Accueil<\/a><a href="\/fr\/planner" data-nav="planner">/);
+  assert.equal((read('index.html').match(/<nav class="nav"[\s\S]*?<\/nav>/)[0].match(/data-nav=/g) || []).length, 7);
   // The maps and the knowledge base are separate files, preloaded only by the pages that draw them.
   assert.match(read('planner.html'), /<link rel="preload" href="\/assets\/kb\.[0-9a-f]{10}\.json" as="fetch"/);
   assert.doesNotMatch(read('insights/this-week-in-agriculture-2.html'), /rel="preload" href="\/assets\/(kb|geo|geow)\./);
@@ -88,7 +92,7 @@ test('search engines get every page in English and French, with its text, its la
   for (const html of [offers, offersFr]) { const cards = html.match(/<div class="offer-grid[\s\S]*?<\/section>/)[0]; assert.doesNotMatch(cards, /\d\s?(USD|FCFA|\$)/, 'no price on the offer cards'); }
   assert.match(read('planner.html'), /href="\/offers"/);
   const map = read('sitemap.xml');
-  assert.equal((map.match(/<url>/g) || []).length, 88);
+  assert.equal((map.match(/<url>/g) || []).length, 2 * (30 + published));
   // The founder's page is a profile page, and every article is signed with a link to it.
   assert.match(read('founder.html'), /"@type":"ProfilePage"/);
   assert.match(read('fr/insights/youth-jobs-and-agricultural-investment.html'), /<p class="ins-by">Par <a href="\/fr\/founder" rel="author">Franck Junior Djandja Tomwa<\/a>/);

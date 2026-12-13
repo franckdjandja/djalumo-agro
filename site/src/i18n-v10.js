@@ -4,6 +4,8 @@
   add('en', {
     insights: {
       homeH: 'Latest from Djalumo Agro',
+      today: 'Today on Djalumo Agro',
+      latestOne: 'Latest article',
       homeLead: 'One publication a day on our LinkedIn page, kept here as dated and sourced articles: Season Planner figures, the field record from Foumbot and the week in African agriculture.',
       follow: 'Follow on LinkedIn',
       feedTitle: 'Djalumo Agro · Insights',
@@ -14,6 +16,8 @@
   add('fr', {
     insights: {
       homeH: 'Les dernières publications',
+      today: 'L’actualité du jour',
+      latestOne: 'Dernière publication',
       homeLead: 'Une publication par jour sur notre page LinkedIn, gardée ici en article daté et sourcé : chiffres du Planificateur de saison, relevé terrain de Foumbot et l’essentiel de la semaine agricole en Afrique.',
       follow: 'Suivre sur LinkedIn',
       feedTitle: 'Djalumo Agro · Actualités et analyses',
