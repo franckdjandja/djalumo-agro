@@ -1066,11 +1066,11 @@ S: L’Ouest produit 11,6 % des vivres du Cameroun et 79 % de ses tomates. Ce qu
 EN:
 West Cameroon grows 11.6% of the country’s food crops and 79% of its tomatoes. Both figures are right.
 
-In November in Bafoussam, journalist Alain Foka said the West produces 40% of what Cameroonians eat. On 10 December, CRTV checked the claim against official ministry and statistics data.
+In November in Bafoussam, journalist Alain Foka said the West produces 40% of what Cameroonians eat. On 10 December, CRTV checked the claim against official data.
 
-By tonnage of the 20 food crops tracked in 2020, the West produced 11.6%, or 9.4% of the calories. It grows less than 5% of cassava, the country’s first source of calories.
+By weight, the West produced 11.6% of the 20 food crops tracked in 2020. In calories, the energy food provides, its share is 9.4%: tomatoes are mostly water, and the West grows under 5% of cassava, the main source of calories.
 
-Crop by crop, the picture changes: 79% of the tomatoes, 59% of the potatoes, 42% of the beans, three quarters of the eggs. A 40% figure does exist, at a smaller scale: the Ministry of Agriculture credits Foumbot alone with almost 40% of the national tomato supply.
+Crop by crop, the picture changes: 79% of the tomatoes, 59% of the potatoes, 42% of the beans, three quarters of the eggs. The 40% exists at a smaller scale: the Ministry of Agriculture credits Foumbot alone with almost 40% of the national tomato supply.
 
 For an investor, the useful unit is the crop, not the region. In tomato, the West sets the price in both directions: in March 2026, when the basins harvested together, a crate sold below its cost.
 
@@ -1080,11 +1080,11 @@ Investors, agronomists: when you choose where to farm, which figure do you read 
 FR:
 L’Ouest produit 11,6 % des vivres du Cameroun et 79 % de ses tomates. Les deux chiffres sont justes.
 
-En novembre à Bafoussam, le journaliste Alain Foka a affirmé que l’Ouest produit 40 % de ce que mangent les Camerounais. Le 10 décembre, la CRTV a vérifié cette affirmation avec les données officielles des ministères et de la statistique.
+En novembre à Bafoussam, le journaliste Alain Foka a affirmé que l’Ouest produit 40 % de ce que mangent les Camerounais. Le 10 décembre, la CRTV a vérifié cette affirmation avec les données officielles.
 
-En tonnage des 20 cultures vivrières suivies en 2020, l’Ouest pesait 11,6 %, soit 9,4 % des calories. Il produit moins de 5 % du manioc, première source de calories du pays.
+En poids, l’Ouest a produit 11,6 % des 20 cultures vivrières suivies en 2020. En calories, l’énergie apportée par les aliments, sa part est de 9,4 % : la tomate est surtout de l’eau, et l’Ouest produit moins de 5 % du manioc, principale source de calories.
 
-Culture par culture, le tableau change : 79 % des tomates, 59 % des pommes de terre, 42 % du haricot, les trois quarts des œufs. Un chiffre de 40 % existe bien, à une autre échelle : le ministère de l’Agriculture attribue à Foumbot seul près de 40 % de l’offre nationale de tomate.
+Culture par culture, le tableau change : 79 % des tomates, 59 % des pommes de terre, 42 % du haricot, les trois quarts des œufs. Les 40 % existent à une autre échelle : le ministère de l’Agriculture attribue à Foumbot seul près de 40 % de l’offre nationale de tomate.
 
 Pour un investisseur, la bonne unité est la culture, pas la région. Pour la tomate, l’Ouest fait le prix dans les deux sens : en mars 2026, quand les bassins récoltaient ensemble, le cageot se vendait sous son coût.
 
