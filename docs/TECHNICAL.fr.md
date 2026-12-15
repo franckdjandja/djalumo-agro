@@ -89,7 +89,10 @@ Avec l’outil Vercel, `npm run dev` remplace `scripts/serve.mjs`.
 | `CONTACT_EMAIL` | serveur | Adresse publique de Djalumo Agro, destinataire principal de chaque formulaire (par défaut `franck.djandja@djalumo.com`) ; elle reçoit aussi les réponses aux courriels envoyés aux visiteurs |
 | `CONTACT_NOTIFICATION_EMAIL` | serveur | Destinataires supplémentaires des formulaires, par exemple une boîte de secours : un message arrive même si l’une des boîtes est indisponible. Une boîte d’envoi Gmail (`GMAIL_USER`) reçoit aussi une copie |
 | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` | serveur | Envoi par la boîte Zoho de Djalumo Agro : `smtppro.zoho.com` (ou `smtppro.zoho.eu`), l’adresse `franck.djandja@djalumo.com` et un mot de passe d’application Zoho. Port 465 par défaut ; l’expéditeur affiché est « Djalumo Agro » |
-| `NEWSLETTER_NOTIFY`, `NEWSLETTER_SEND_CONFIRMATION` | serveur | Alerte interne et confirmation à l’abonné, en option |
+| `NEWSLETTER_NOTIFY` | serveur | `true` envoie à l’équipe une alerte pour chaque nouvel abonné |
+| `NEWSLETTER_SIGNING_SECRET` | serveur | Clé facultative des liens suivis de la newsletter ; dérivée du secret de messagerie si absente |
+| `NEWSLETTER_HOUR`, `NEWSLETTER_BATCH`, `NEWSLETTER_CHECK_LIVE` | serveur | Première heure d’envoi, heure du Cameroun (6), e-mails par passage (60), vérification que la page d’un article répond avant de l’annoncer (`true`) |
+| `CRON_SECRET` | serveur, GitHub | Si elle existe, `/api/cron` ne s’exécute qu’avec `Authorization: Bearer <secret>` (Vercel Cron l’envoie) ; mettre la même valeur en secret du dépôt pour le workflow Newsletter |
 | `NEWSLETTER_PROVIDER`, `NEWSLETTER_PROVIDER_KEY`, `NEWSLETTER_LIST_ID` | serveur | Synchronisation optionnelle avec Brevo ou Mailchimp |
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | construction / serveur | Vérification Cloudflare Turnstile |
 | `RATE_LIMIT_SALT` | serveur | Sel du hachage des clients (aucune adresse IP brute n’est stockée) |
@@ -101,7 +104,9 @@ Les secrets ne sont lus que sur le serveur. Le navigateur ne reçoit que `SITE_U
 
 ## Cycle d’une requête
 
-`méthode → origine → type de contenu → taille (16 Ko) → limitation de débit → validation du schéma → pot de miel et piège temporel → Turnstile → base de données → notification → réponse`
+`méthode → origine → type de contenu → taille (16 Ko) → limitation de débit → validation du schéma → pot de miel et piège temporel → Turnstile → contexte → base de données → notification → réponse`
+
+* Contexte : chaque formulaire enregistre aussi sa provenance dans `request_contexts` : pays, région et ville donnés par les en-têtes de géolocalisation de l’hébergeur (l’adresse réseau elle-même n’est jamais conservée, seulement une empreinte salée), appareil, système et navigateur, la page, la première page de la visite, le site d’origine et les balises de campagne (`utm_*`), que le site garde pour l’onglet dans `sessionStorage` et envoie sous `ctx`.
 
 * Les erreurs de validation renvoient `422` avec le nom des champs invalides ; le formulaire les signale.
 * Les robots qui remplissent le pot de miel ou envoient trop vite reçoivent un `200` normal et rien n’est stocké.
@@ -119,6 +124,24 @@ Le planificateur propose un rapport PDF premium du plan en cours. Rien n’est t
 4. Sur la page d’examen, l’administrateur valide (le PDF est régénéré et envoyé au demandeur) ou refuse (avec un message courtois facultatif).
 
 Les messages partent de la boîte Zoho de Djalumo Agro (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`) ; un compte Gmail avec `GMAIL_USER` et `GMAIL_APP_PASSWORD` fonctionne aussi. Après tout changement de ces variables dans Vercel, redéployer, puis ouvrir `/api/health?mail=verify` : la réponse doit contenir `"mail":"ok"` (connexion au serveur d’envoi, sans envoyer de message). Sans service d’envoi, les formulaires restent enregistrés dans la base mais aucun courriel ne part. Le rapport validé est envoyé en pièce jointe et par un lien de téléchargement valable 60 jours. Variables facultatives : `REPORT_ADMIN_EMAIL`, `REPORT_ADMIN_LANG` (`fr` par défaut), `REPORT_SIGNING_SECRET`, `REPORTS_ENABLED=false` pour couper le service. Les liens sont signés (HMAC) et expirent (7 jours pour confirmer, 30 jours pour examiner). Avec une base de données, chaque décision est à usage unique et enregistrée dans `report_requests` ; sans base, le circuit fonctionne avec les liens signés.
+
+Traçabilité : chaque PDF est enregistré dans `documents` (exemplaire `review` ou `delivery`, langue, pages, taille, SHA-256). L’exemplaire envoyé au demandeur est conservé à l’octet près : le lien de téléchargement sert exactement ce qui a été envoyé, et l’administration peut l’ouvrir. `document_events` enregistre chaque étape : généré, envoyé (à l’équipe ou au demandeur), téléchargé (avec le pays et l’appareil), ouvert pour examen, téléchargé depuis l’administration. `report_requests.downloads` compte les téléchargements. Chaque e-mail du circuit figure dans `email_messages`.
+
+## Newsletter
+
+L’inscription est confirmée par e-mail (double consentement), puis la newsletter est réellement envoyée.
+
+1. `POST /api/newsletter` enregistre l’adresse en `PENDING` avec sa langue, sa fréquence (`daily` ou `weekly`) et son contexte, et envoie aussitôt l’e-mail de confirmation. Une seconde demande dans les deux minutes n’envoie rien de plus.
+2. Le lien `/api/newsletter?a=confirm` ouvre une page avec un bouton (les scanners de messagerie ne confirment jamais). À la confirmation, l’adresse passe en `SUBSCRIBED` et un e-mail de bienvenue avec les trois derniers articles part aussitôt. Une adresse non confirmée reçoit un rappel après 48 heures et est effacée au bout de 30 jours.
+3. Chaque matin, `/api/cron` compose l’édition du jour avec les articles parus ce jour-là dans `site/data/insights.txt` (date du Cameroun, jamais avant `NEWSLETTER_HOUR`, jamais deux fois, et seulement une fois la page de l’article en ligne), met en file un e-mail par abonné du matin, et le vendredi une édition hebdomadaire pour les autres. Vercel Cron l’appelle une fois par jour (`vercel.json`), le workflow `Newsletter` quelques fois de plus le matin, et l’administration à la demande. Tout est idempotent : un passage peut être répété ou interrompu sans jamais rien envoyer deux fois.
+4. L’envoi passe par une file (`newsletter_deliveries`) : chaque e-mail est réservé dix minutes avant de partir, un e-mail refusé est retenté plus tard, trois fois au plus, et une adresse qui échoue trois fois de suite est mise de côté (`unsubscribe_reason = bounce`).
+5. Les liens des e-mails passent par `/api/newsletter?a=go`, signés HMAC : le clic est enregistré (pays, appareil ; scanners de messagerie et robots exclus) et le lecteur arrive sur la page avec `utm_source=newsletter`. Chaque e-mail porte `List-Unsubscribe` avec désinscription en un clic (RFC 8058) et un lien vers `/api/newsletter?a=prefs` pour changer de fréquence ou de langue.
+
+Les e-mails (`lib/newsletter/render.js`) sont faits de tableaux et de styles en ligne, en français ou en anglais, avec une version texte. Le moteur est `lib/newsletter/engine.js`.
+
+## Usage du Planificateur
+
+Quand un visiteur modifie un plan, que les réglages restent stables quatre secondes et diffèrent du plan affiché à l’arrivée, le site les envoie à `POST /api/event` : culture, produit, mode, surface ou budget, monnaie, eau, conduite, terrain, marché, mois de départ et résultat. Ni nom, ni e-mail, ni adresse réseau : seulement le pays et l’appareil vus par la requête, et l’empreinte d’un nombre aléatoire gardé pour l’onglet, pour distinguer les visites. Les robots sont ignorés et le point d’entrée est limité en débit. L’administration transforme `planner_runs` en statistiques.
 
 ## Offres sur devis
 
@@ -153,8 +176,14 @@ Chaque fichier `db/migrations/NNNN_nom.sql` est appliqué une seule fois, dans l
 | `admin_login_tokens`, `admin_sessions` | Liens de connexion à usage unique et sessions. Seules les empreintes SHA-256 des secrets sont stockées. |
 | `audit_log` | Journal des connexions et des modifications. Ajout seulement : un déclencheur refuse toute modification ou suppression. Les changements de statut y sont écrits par déclencheur, avec l’administrateur qui agit ou `console` pour un changement fait en SQL. |
 | `rate_limits`, `schema_migrations` | Compteurs anti-abus (adresses réseau hachées) et versions du schéma. |
+| `request_contexts` | Provenance de chaque demande : pays, région, ville, appareil, navigateur, système, page, première page, site d’origine, campagne. Reliée à chaque envoi (`context_id`) ; la fiche de la personne prend le dernier pays et la dernière ville. |
+| `newsletter_issues`, `newsletter_issue_articles` | Éditions (quotidienne, hebdomadaire ou manuelle), leurs articles tels qu’envoyés, compteurs de destinataires, d’envois, d’échecs et de clics. |
+| `newsletter_deliveries`, `newsletter_clicks` | Une ligne par e-mail à un abonné (confirmation, rappel, bienvenue, édition) avec son état et ses tentatives ; une ligne par clic. Compteurs tenus par déclencheur. |
+| `email_messages` | Journal de chaque e-mail envoyé par la plateforme : catégorie, destinataire, objet, enregistrement lié, réponse du serveur de messagerie. |
+| `documents`, `document_events` | Chaque PDF généré (l’exemplaire envoyé conservé à l’octet près) et sa vie : généré, envoyé, téléchargé, ouvert pour examen. |
+| `planner_runs` | Usage anonyme du Planificateur de saison. |
 
-Vues : `admin_inbox` (tous les envois sous une forme commune) et `admin_contacts` (fiches avec leur nombre de demandes). Fonctions : `erase_contact(id)` pour le droit à l’effacement (données personnelles remplacées partout, notes supprimées, fait conservé au journal) et `purge_expired()` pour le ménage des liens, sessions et compteurs expirés. Statuts des formulaires : `NEW`, `CONTACTED`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED`. Les listes déroulantes sont stockées sous forme de codes indépendants de la langue (par exemple `subject = PILOT`).
+Vues : `admin_inbox` (tous les envois sous une forme commune, avec le pays vu par le réseau), `admin_contacts` (fiches avec leur nombre de demandes et leur intérêt), `contact_timeline` (tout ce qui s’est passé avec une personne : formulaires, e-mails, newsletters, clics, documents, notes) et `contact_engagement` (score : devis 30, démonstration 25, rapport 20, message 15, abonnement confirmé 10, 3 par clic jusqu’à 30, 10 si actif ces 30 derniers jours ; chaud à partir de 50, tiède à partir de 25). Fonctions : `erase_contact(id)` pour le droit à l’effacement (données personnelles remplacées partout, notes supprimées, fait conservé au journal) et `purge_expired()` pour le ménage des liens, sessions et compteurs expirés. Statuts des formulaires : `NEW`, `CONTACTED`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED`. Les listes déroulantes sont stockées sous forme de codes indépendants de la langue (par exemple `subject = PILOT`).
 
 ## Administration
 
@@ -164,7 +193,7 @@ L’espace `/admin` (non indexé, hors du plan du site et du cache hors ligne) s
 * Session dans un cookie `__Host-` `HttpOnly`, `Secure`, `SameSite=Strict`, de 12 heures au plus, fermée après 2 heures sans activité, révocable depuis « Mon compte ». Retirer l’accès d’une personne ferme ses sessions.
 * Toute modification exige l’en-tête `X-DJ-Admin` et l’origine du site (protection CSRF), un corps JSON, un rôle suffisant et des données validées (Zod). Demandes de lien limitées par adresse réseau et par adresse e-mail.
 * Rôles : `viewer` lit ; `editor` change les statuts, écrit des notes et exporte ; `owner` gère aussi l’équipe, le journal, la page base de données et l’effacement.
-* Pages : tableau de bord, demandes (tous formulaires, filtres, recherche), fiche d’une demande (statut, notes, historique, autres demandes de la personne), contacts, newsletter, équipe, journal, base de données (tables, tailles, versions du schéma), mon compte (sessions).
+* Pages : tableau de bord (demandes, newsletter, documents, Planificateur, e-mails, pays, personnes à recontacter en priorité), demandes (tous formulaires, filtres, recherche, pays), fiche d’une demande (statut, notes, historique, provenance, autres demandes de la personne ; pour un rapport ses exemplaires PDF, leur traçabilité et ses e-mails ; pour un abonné les lettres reçues et les liens ouverts), contacts (score), fiche d’une personne (chronologie complète, score, lieux et appareils), newsletter (éditions, file, envoi immédiat, composition d’une édition, aperçu dans les deux langues), abonnés, documents PDF, statistiques du Planificateur, e-mails envoyés, équipe, journal, base de données (tables, tailles, versions du schéma), mon compte (sessions).
 * Exports CSV pour tableur : UTF-8 avec BOM, formules neutralisées, chaque export inscrit au journal.
 * Le premier propriétaire est l’adresse publique `franck.djandja@djalumo.com`. `ADMIN_OWNER_EMAIL` (liste séparée par des virgules) ajoute ou rétablit des propriétaires à chaque déploiement.
 * Les rapports PDF se décident toujours depuis le lien d’examen reçu par e-mail, qui génère et envoie le document : l’administration les affiche sans changer leur statut.

@@ -75,7 +75,7 @@ function openReportDialog(input, plan) {
     };
     if (extra.website || Date.now() - mountedAt < 2500) { done(); return; }
     btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.innerHTML = '<span class="spin" aria-hidden="true"></span>' + esc(R.sending);
-    const payload = { name: s.name, email: s.email.toLowerCase(), phone: s.phone || null, profile: s.profile, place: s.place || null, reportLang: s.reportLang, consent: true, plan: reportPlanOf(input), uiLanguage: LANG, website: '', elapsedMs: Date.now() - mountedAt };
+    const payload = { name: s.name, email: s.email.toLowerCase(), phone: s.phone || null, profile: s.profile, place: s.place || null, reportLang: s.reportLang, consent: true, plan: reportPlanOf(input), uiLanguage: LANG, website: '', elapsedMs: Date.now() - mountedAt, ctx: visitContext() };
     const tk = form.querySelector('[name="cf-turnstile-response"]'); if (tk && tk.value) payload.turnstileToken = tk.value;
     let res = null;
     try { res = await fetch(API_BASE + '/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload), credentials: APP ? 'omit' : 'same-origin' }); } catch (x) { res = null; }

@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import postgres from 'postgres';
 import { createRepository, createPostgresRateStore } from '../lib/db.js';
 import { migrate } from '../lib/migrations.js';
+import { createNewsletter } from '../lib/newsletter/engine.js';
+import { getConfig } from '../lib/config.js';
 
 const url = process.env.TEST_DATABASE_URL;
 const opts = { skip: !url && 'TEST_DATABASE_URL not set' };
@@ -47,16 +49,25 @@ test('demo request requires a phone when contact is not by email', opts, async (
   assert.ok(row.id);
 });
 
-test('newsletter: duplicate, unsubscribe and resubscribe', opts, async () => {
-  const first = await repo.subscribe({ email: 'reader@example.org', language: 'en' });
-  assert.equal(first.duplicate, false);
-  assert.equal((await repo.subscribe({ email: 'reader@example.org', language: 'en' })).duplicate, true);
-  assert.equal(await repo.unsubscribe(first.token), true);
-  assert.equal(await repo.unsubscribe(first.token), false);
-  const again = await repo.subscribe({ email: 'reader@example.org', language: 'fr' });
-  assert.equal(again.resubscribed, true);
-  const [s] = await sql`select status, language, unsubscribed_at from newsletter_subscribers where email_normalized = 'reader@example.org'`;
-  assert.equal(s.status, 'SUBSCRIBED'); assert.equal(s.language, 'fr'); assert.equal(s.unsubscribed_at, null);
+test('newsletter: pending until confirmed, duplicate, unsubscribe and a new consent to come back', opts, async () => {
+  const mails = [];
+  const nl = createNewsletter({ sql, cfg: getConfig({ SITE_URL: 'https://agro.example.test', EMAIL_PROVIDER: 'console' }), mailer: { send: async (m) => { mails.push(m); return { ok: true }; } }, log: { info() {}, error() {} } });
+  const first = await nl.subscribe({ email: 'reader@example.org', language: 'en' });
+  assert.equal(first.state, 'pending');
+  assert.equal(await nl.deliverNow(first.deliveryId), 'sent');
+  const token = mails.at(-1).text.match(/a=confirm&l=en&t=([A-Za-z0-9_-]{43})/)[1];
+  assert.equal((await nl.subscribe({ email: 'reader@example.org', language: 'en' })).state, 'throttled');
+  assert.equal((await nl.confirm(token)).state, 'confirmed');
+  assert.equal((await nl.confirm(token)).state, 'already');
+  assert.equal((await nl.subscribe({ email: 'reader@example.org', language: 'en' })).state, 'duplicate');
+  const [{ unsubscribe_token: u }] = await sql`select unsubscribe_token from newsletter_subscribers where email_normalized = 'reader@example.org'`;
+  assert.deepEqual(await repo.unsubscribe(u), { language: 'en' });
+  assert.equal(await repo.unsubscribe(u), null);
+  assert.equal((await nl.confirm(token)).state, 'invalid'); // an old confirmation link cannot bring an address back
+  const again = await nl.subscribe({ email: 'reader@example.org', language: 'fr' });
+  assert.equal(again.state, 'pending');
+  const [s] = await sql`select status, language, unsubscribed_at, confirmed_at from newsletter_subscribers where email_normalized = 'reader@example.org'`;
+  assert.equal(s.status, 'PENDING'); assert.equal(s.language, 'fr'); assert.equal(s.unsubscribed_at, null); assert.equal(s.confirmed_at, null);
 });
 
 test('shared rate limit counter increments per bucket', opts, async () => {

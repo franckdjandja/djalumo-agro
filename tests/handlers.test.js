@@ -15,7 +15,11 @@ function fakeDeps(env = {}) {
       async insertInquiry(d) { store.inquiries.push(d); return { id: 'x' }; },
       async insertDemoRequest(d) { store.demos.push(d); return { id: 'y' }; },
       async insertQuoteRequest(d) { store.quotes.push(d); return { id: 'q' }; },
-      async subscribe(d) { if (store.subs.has(d.email)) return { duplicate: true }; store.subs.set(d.email, d); return { duplicate: false, token: 't'.repeat(32) }; }
+      async insertContext(c) { store.contexts = [...(store.contexts || []), c]; return 'ctx-1'; }
+    }),
+    engine: () => ({
+      async subscribe(d, o) { if (store.subs.has(d.email)) return { state: 'duplicate' }; store.subs.set(d.email, { ...d, ...o }); return { state: 'pending', id: 's1', deliveryId: 'd1' }; },
+      async deliverNow(id) { mails.push(['confirm', id]); return 'sent'; }
     }),
     rateStore: () => rate,
     mailer: () => ({ notifyInquiry: async (d) => { mails.push(['inquiry', d.email]); return { ok: true }; }, notifyDemo: async (d) => { mails.push(['demo', d.email]); return { ok: true }; }, notifyQuote: async (d) => { mails.push(['quote', d.offer, d.email]); return { ok: true }; }, notifySubscriber: async () => ({ ok: true }), confirmSubscription: async () => ({ ok: true }) }),
@@ -108,10 +112,18 @@ test('quote: stored with its offer and notified; an unknown offer is refused', a
   assert.equal(noProfile.status, 422); assert.equal(noProfile.json.fields.profile, 'required');
 });
 
-test('newsletter: duplicate detection', async () => {
-  const { deps } = fakeDeps();
+test('newsletter: confirmation sent at once, duplicate detection, context kept', async () => {
+  const { deps, store, mails } = fakeDeps();
   const h = createFormHandler('newsletter', deps);
-  assert.deepEqual((await call(h, { body: { email: 'Reader@Example.org', consent: true, elapsedMs: 4000 }, ip: '2.2.2.2' })).json, { status: 'ok' });
+  const headers = { 'x-vercel-ip-country': 'KE', 'x-vercel-ip-city': 'Mombasa', 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148 Safari/604.1' };
+  const body = { email: 'Reader@Example.org', consent: true, elapsedMs: 4000, frequency: 'weekly', ctx: { page: '/fr/newsletter', landing: '/fr/insights/x?utm_source=linkedin', ref: 'https://www.linkedin.com/feed/', utm_source: 'linkedin' } };
+  assert.deepEqual((await call(h, { body, ip: '2.2.2.2', headers })).json, { status: 'pending' });
+  assert.deepEqual(mails.at(-1), ['confirm', 'd1']);
+  const sub = store.subs.get('reader@example.org');
+  assert.equal(sub.frequency, 'weekly'); assert.equal(sub.contextId, 'ctx-1'); assert.equal(sub.sourcePage, '/fr/newsletter');
+  const c = store.contexts.at(-1);
+  assert.equal(c.geo_country, 'KE'); assert.equal(c.geo_city, 'Mombasa'); assert.equal(c.device, 'mobile'); assert.equal(c.os, 'iOS');
+  assert.equal(c.referrer_host, 'linkedin.com'); assert.equal(c.utm_source, 'linkedin'); assert.equal(c.ip_hash.length, 32); assert.ok(!JSON.stringify(c).includes('2.2.2.2'));
   assert.deepEqual((await call(h, { body: { email: 'reader@example.org', consent: true, elapsedMs: 4000 }, ip: '2.2.2.3' })).json, { status: 'duplicate' });
 });
 

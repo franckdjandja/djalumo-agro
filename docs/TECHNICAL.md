@@ -87,7 +87,10 @@ With the Vercel CLI you can use `npm run dev` instead of `scripts/serve.mjs`.
 | `ALLOWED_ORIGINS` | server | Origins allowed to post to `/api` |
 | `EMAIL_PROVIDER`, `EMAIL_API_KEY`, `EMAIL_FROM` | server | Email notifications (`resend`, `brevo`, `console`, `none`) |
 | `CONTACT_NOTIFICATION_EMAIL` | server | Recipients of "New Djalumo Agro website inquiry" and "New Demo Request" |
-| `NEWSLETTER_NOTIFY`, `NEWSLETTER_SEND_CONFIRMATION` | server | Optional internal alert and subscriber confirmation |
+| `NEWSLETTER_NOTIFY` | server | `true` sends the team an alert for each new subscriber |
+| `NEWSLETTER_SIGNING_SECRET` | server | Optional key for the tracked links of the newsletter; derived from the email secret when absent |
+| `NEWSLETTER_HOUR`, `NEWSLETTER_BATCH`, `NEWSLETTER_CHECK_LIVE` | server | First sending hour in Cameroon time (6), emails per run (60), check that an article page answers before announcing it (`true`) |
+| `CRON_SECRET` | server, GitHub | When set, `/api/cron` only runs with `Authorization: Bearer <secret>` (Vercel Cron sends it); set the same value as a repository secret for the Newsletter workflow |
 | `NEWSLETTER_PROVIDER`, `NEWSLETTER_PROVIDER_KEY`, `NEWSLETTER_LIST_ID` | server | Optional sync to Brevo or Mailchimp |
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | build / server | Cloudflare Turnstile challenge |
 | `RATE_LIMIT_SALT` | server | Salt for hashed client keys (no raw IP is stored) |
@@ -104,7 +107,9 @@ Secrets are read on the server only. The browser bundle receives `SITE_URL`, the
 
 ## Request lifecycle
 
-`method → origin → content type → body size (16 KB) → rate limit → schema validation → honeypot and timing trap → Turnstile → database → email notification → response`
+`method → origin → content type → body size (16 KB) → rate limit → schema validation → honeypot and timing trap → Turnstile → context → database → email notification → response`
+
+* Context: each form also records where it came from in `request_contexts`: country, region and city from the hosting platform's geolocation headers (the network address itself is never stored, only a salted hash), device, system and browser from the user agent, the page, the first page of the visit, the referring site and the campaign tags (`utm_*`), which the site keeps for the tab in `sessionStorage` and sends as `ctx`.
 
 * Validation errors return `422` with the names of the invalid fields; the form highlights them.
 * Bots that fill the honeypot or submit too fast receive a normal `200` and nothing is stored.
@@ -124,6 +129,24 @@ The planner offers a premium PDF report of the current plan. Nothing is download
 Mail leaves from the Djalumo Agro Zoho mailbox (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`); a Gmail account with `GMAIL_USER` and `GMAIL_APP_PASSWORD` works too. After changing these variables in Vercel, redeploy and open `/api/health?mail=verify`: it must answer `"mail":"ok"` (it logs in to the mail server without sending anything). Without a mail service, forms are still stored in the database but no email leaves.
 
 The PDF is built on the server with the same engine and data as the planner (`lib/report/pdf.js`, PDFKit, Manrope under the SIL Open Font License). Links are HMAC signed and expire (7 days to confirm, 30 days to review). With a database, decisions are single use and stored in `report_requests`; without one the workflow still runs from the signed links.
+
+Traceability: every PDF is recorded in `documents` (purpose `review` or `delivery`, language, pages, size, SHA-256). The copy delivered to the requester is kept byte for byte, so the download link serves exactly what was emailed, and the admin area can open it. `document_events` records each step: generated, emailed (to the team or to the requester), downloaded (with the country and device of the download), previewed, downloaded from the admin area. `report_requests.downloads` counts the downloads. Every email of the workflow is in `email_messages`.
+
+## Newsletter
+
+Subscription is confirmed by email (double opt-in), then the newsletter is really sent.
+
+1. `POST /api/newsletter` stores the address as `PENDING` with its language, its frequency (`daily` or `weekly`) and its context, and sends the confirmation email at once. A second request within two minutes sends nothing more.
+2. The link `/api/newsletter?a=confirm` opens a page with a button (mail scanners never confirm). On confirmation the address becomes `SUBSCRIBED` and a welcome email with the three latest articles leaves at once. An address not confirmed receives one reminder after 48 hours and is deleted after 30 days.
+3. Each morning `/api/cron` makes the edition of the day from the articles published that day in `site/data/insights.txt` (Cameroon date, never before `NEWSLETTER_HOUR`, never twice, and only once the article page answers), queues one email per subscriber of the morning, and on Friday a weekly edition for the others. Vercel Cron calls it once a day (`vercel.json`), the `Newsletter` workflow a few more times in the morning, and the admin area on demand. Everything is idempotent: a run can be repeated or interrupted without sending anything twice.
+4. Sending works through a queue (`newsletter_deliveries`): each email is claimed for ten minutes before it leaves, a refused email is tried again later, three times at most, and an address that fails three times in a row is set aside (`unsubscribe_reason = bounce`).
+5. Links in the emails go through `/api/newsletter?a=go`, signed with HMAC: the click is recorded (country, device; mail scanners and robots are left out) and the reader lands on the page with `utm_source=newsletter`. Each email carries `List-Unsubscribe` with one click unsubscribe (RFC 8058) and a link to `/api/newsletter?a=prefs` to change frequency or language.
+
+The emails (`lib/newsletter/render.js`) are tables with inline styles, in English or French, with a plain text version. The engine is `lib/newsletter/engine.js`.
+
+## Season Planner usage
+
+When a visitor changes a plan, the settings stay still for four seconds and differ from the plan shown on arrival, the site posts them to `POST /api/event`: crop, product, mode, area or budget, currency, water, system, land, market, start month and the result state. No name, no email, no network address: only the country and device seen by the request, and a hash of a random number kept for the tab, to tell visits apart. Robots are ignored and the endpoint is rate limited. The admin area turns `planner_runs` into statistics.
 
 ## Offers on quote
 
@@ -158,8 +181,14 @@ Each `db/migrations/NNNN_name.sql` file is applied once, in order, inside a tran
 | `admin_login_tokens`, `admin_sessions` | Single use login links and sessions. Only SHA-256 hashes of the secrets are stored. |
 | `audit_log` | Journal of logins and changes. Append only: a trigger refuses updates and deletes. Status changes are written by trigger, with the acting administrator, or `console` for a change made in SQL. |
 | `rate_limits`, `schema_migrations` | Abuse counters (hashed network addresses) and schema versions. |
+| `request_contexts` | Where each request came from: country, region, city, device, browser, system, page, first page, referring site, campaign. Linked from each submission (`context_id`); the person takes the latest country and city. |
+| `newsletter_issues`, `newsletter_issue_articles` | Editions (daily, weekly or manual), their articles as sent, counters of recipients, sent, failed and clicks. |
+| `newsletter_deliveries`, `newsletter_clicks` | One row per email to a subscriber (confirmation, reminder, welcome, edition) with its status and attempts; one row per click. Counters are kept by trigger. |
+| `email_messages` | Journal of every email sent by the platform: category, recipient, subject, related record, answer of the mail server. |
+| `documents`, `document_events` | Each PDF generated (the delivered copy kept byte for byte) and its life: generated, emailed, downloaded, previewed. |
+| `planner_runs` | Anonymous use of the Season Planner. |
 
-Views: `admin_inbox` (every submission in one shape) and `admin_contacts` (people with their number of submissions). Functions: `erase_contact(id)` for erasure requests (personal data replaced everywhere, notes deleted, the fact kept in the journal) and `purge_expired()` for expired links, sessions and counters. Form statuses: `NEW`, `CONTACTED`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED`. Select fields are stored as language independent codes (for example `subject = PILOT`).
+Views: `admin_inbox` (every submission in one shape, with the country seen by the network), `admin_contacts` (people with their number of submissions and their engagement), `contact_timeline` (everything that happened with one person: forms, emails, newsletters, clicks, documents, notes) and `contact_engagement` (score: quote 30, demo 25, report 20, message 15, confirmed subscription 10, 3 per click up to 30, 10 when active in the last 30 days; hot from 50, warm from 25). Functions: `erase_contact(id)` for erasure requests (personal data replaced everywhere, notes deleted, the fact kept in the journal) and `purge_expired()` for expired links, sessions and counters. Form statuses: `NEW`, `CONTACTED`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED`. Select fields are stored as language independent codes (for example `subject = PILOT`).
 
 ## Administration
 
@@ -169,7 +198,7 @@ The `/admin` area (not indexed, outside the sitemap and the offline cache) uses 
 * Session in a `__Host-` cookie, `HttpOnly`, `Secure`, `SameSite=Strict`, 12 hours at most, closed after 2 idle hours, revocable from "Mon compte". Removing someone's access closes their sessions.
 * Every change requires the `X-DJ-Admin` header and the site origin (CSRF protection), a JSON body, a sufficient role and validated input (Zod). Link requests are rate limited per network address and per email.
 * Roles: `viewer` reads; `editor` changes statuses, writes notes and exports; `owner` also manages the team, the journal, the database page and erasure.
-* Pages: dashboard, submissions (all forms, filters, search), submission detail (status, notes, history, the person's other submissions), contacts, newsletter, team, journal, database (tables, sizes, schema versions), account (sessions).
+* Pages: dashboard (requests, newsletter, documents, Planner, emails, countries, people to call back first), submissions (all forms, filters, search, country), submission detail (status, notes, history, origin, the person's other submissions; for a report its PDF copies, their traceability and emails; for a subscriber the newsletters received and the links opened), contacts (score), person (complete timeline, score, places and devices), newsletter (editions, queue, send now, compose an edition, preview in both languages), subscribers, PDF documents, Season Planner statistics, emails sent, team, journal, database (tables, sizes, schema versions), account (sessions).
 * CSV exports for spreadsheets: UTF-8 with BOM, formulas neutralised, every export journaled.
 * The first owner is the public address `franck.djandja@djalumo.com`. `ADMIN_OWNER_EMAIL` (comma separated) adds or restores owners on every deployment.
 * PDF reports are still decided from the review link in the email, which generates and sends the document: the admin area shows them without changing their status.

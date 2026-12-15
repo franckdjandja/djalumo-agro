@@ -80,7 +80,8 @@ test('migrations: recorded with checksums, a second run applies nothing, an edit
 test('contacts: one record per address, linked by the database to every form', opts, async () => {
   await repo.insertInquiry({ name: 'Ada Ngono', email: 'Ada@Example.org', organization: 'Coop Noun', country: 'CM', phone: null, organizationType: 'COOPERATIVE', subject: 'PILOT', message: 'We would like to join the Foumbot pilot season in 2027.', uiLanguage: 'fr' });
   await repo.insertQuoteRequest({ offer: 'ESSENTIAL', name: 'Ada Ngono', email: 'ada@example.org ', organization: null, country: 'CM', phone: '+237 699 00 00 00', profile: 'FARMER', crop: 'Tomato', budget: null, timing: null, message: 'A quote for one hectare of tomato under drip irrigation please.', uiLanguage: 'fr' });
-  await repo.subscribe({ email: 'ada@example.org', language: 'fr' });
+  await sql`insert into newsletter_subscribers (email, email_normalized, status, language, consent, consent_text, consent_at, confirmed_at, unsubscribe_token)
+            values ('ada@example.org', 'ada@example.org', 'SUBSCRIBED', 'fr', true, 'ok', now(), now(), 'tok-ada-0123456789abcdef')`;
   const contacts = await sql`select * from contacts`;
   assert.equal(contacts.length, 1);
   assert.equal(contacts[0].email_normalized, 'ada@example.org');

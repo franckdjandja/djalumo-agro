@@ -32,6 +32,13 @@ jobs:
           # A login request for an address without access: no email is sent, but the answer needs the admin tables (migration 0002)
           resp=$(curl -s -w ' %{http_code}' -X POST -H 'Content-Type: application/json' -H 'X-DJ-Admin: 1' -H "Origin: $SITE" --data '{"action":"login_request","email":"site-check@example.com"}' "$SITE/api/admin")
           case "$resp" in *'"status":"ok"'*' 200') echo "::notice title=admin schema::the admin tables answer";; *) echo "::error title=admin schema::$resp"; fail=1;; esac
+          # The newsletter endpoints answer: a bad confirmation link shows a page, a bent tracked link goes home
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/api/newsletter?a=confirm&t=bad")
+          if [ "$code" = "400" ]; then echo "::notice title=newsletter::confirmation page answers"; else echo "::error title=newsletter::confirmation HTTP $code"; fail=1; fi
+          loc=$(curl -s -o /dev/null -w '%{redirect_url}' "$SITE/api/newsletter?a=go&d=00000000-0000-0000-0000-000000000000&p=%2F&s=x")
+          [ "$loc" = "$SITE/" ] && echo "::notice title=newsletter links::unsigned link goes home" || { echo "::error title=newsletter links::$loc"; fail=1; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data '{"type":"planner","plan":{"crop":"BAD"}}' "$SITE/api/event")
+          [ "$code" = "422" ] && echo "::notice title=planner events::invalid event refused" || { echo "::error title=planner events::HTTP $code"; fail=1; }
           health=$(curl -s "$SITE/api/health?mail=verify")
           echo "::notice title=health::$health"
           echo "$health" | grep -q '"database":"ok"' || { echo "::error title=database::not ok"; fail=1; }
