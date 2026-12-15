@@ -88,6 +88,7 @@ With the Vercel CLI you can use `npm run dev` instead of `scripts/serve.mjs`.
 | `EMAIL_PROVIDER`, `EMAIL_API_KEY`, `EMAIL_FROM` | server | Email notifications (`resend`, `brevo`, `console`, `none`) |
 | `CONTACT_NOTIFICATION_EMAIL` | server | Recipients of "New Djalumo Agro website inquiry" and "New Demo Request" |
 | `NEWSLETTER_NOTIFY` | server | `true` sends the team an alert for each new subscriber |
+| `NEWSLETTER_FROM` | server | Sender of the letter, for example `Djalumo Agro <lettre@djalumo.com>`, an alias of the sending mailbox; the other emails keep `EMAIL_FROM` |
 | `NEWSLETTER_SIGNING_SECRET` | server | Optional key for the tracked links of the newsletter; derived from the email secret when absent |
 | `NEWSLETTER_HOUR`, `NEWSLETTER_BATCH`, `NEWSLETTER_CHECK_LIVE` | server | First sending hour in Cameroon time (6), emails per run (60), check that an article page answers before announcing it (`true`) |
 | `CRON_SECRET` | server, GitHub | When set, `/api/cron` only runs with `Authorization: Bearer <secret>` (Vercel Cron sends it); set the same value as a repository secret for the Newsletter workflow |
@@ -142,7 +143,7 @@ Subscription is confirmed by email (double opt-in), then the newsletter is reall
 4. Sending works through a queue (`newsletter_deliveries`): each email is claimed for ten minutes before it leaves, a refused email is tried again later, three times at most, and an address that fails three times in a row is set aside (`unsubscribe_reason = bounce`).
 5. Links in the emails go through `/api/newsletter?a=go`, signed with HMAC: the click is recorded (country, device; mail scanners and robots are left out) and the reader lands on the page with `utm_source=newsletter`. Each email carries `List-Unsubscribe` with one click unsubscribe (RFC 8058) and a link to `/api/newsletter?a=prefs` to change frequency or language.
 
-The emails (`lib/newsletter/render.js`) are tables with inline styles, in English or French, with a plain text version. The engine is `lib/newsletter/engine.js`.
+The emails (`lib/newsletter/render.js`) are built like a newspaper letter: the Djalumo Agro masthead (`site/img/email/`), a dated edition line, serif headlines (Iowan Old Style on Apple devices, Georgia elsewhere), an excerpt of the article, the founder's signature and a link to read the letter in the browser (`?a=view`, signed). Tables and inline styles only, in English or French, with a plain text version. `site/img/email/djalumo-agro-avatar.png` is the square logo for the sender's profile picture. The engine is `lib/newsletter/engine.js`.
 
 ## Season Planner usage
 

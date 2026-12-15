@@ -115,11 +115,11 @@ test('newsletter: subscription, confirmation link, welcome with the latest artic
   [s] = await sql`select status from newsletter_subscribers where email_normalized = 'franck@djalumo.example'`;
   assert.equal(s.status, 'PENDING');
   const done = await call(h, { path: '/api/newsletter?a=confirm&l=fr', form: { t: link[1] } });
-  assert.equal(done.status, 200); assert.match(done.text, /Inscription confirmée/);
+  assert.equal(done.status, 200); assert.match(done.text, /Votre inscription est confirmée/);
   [s] = await sql`select status, confirmed_at, welcome_sent_at, sends from newsletter_subscribers where email_normalized = 'franck@djalumo.example'`;
   assert.equal(s.status, 'SUBSCRIBED'); assert.ok(s.confirmed_at); assert.ok(s.welcome_sent_at); assert.equal(s.sends, 1);
   const welcome = lastTo('franck@djalumo.example');
-  assert.equal(welcome.subject, 'Bienvenue chez Djalumo Agro');
+  assert.equal(welcome.subject, 'Bienvenue dans la lettre de Djalumo Agro');
   assert.match(welcome.html, /Titre article-of-today/); assert.doesNotMatch(welcome.html, /article-of-next-week/);
   assert.match(welcome.headers['List-Unsubscribe'], /api\/unsubscribe\?token=/);
   const journal = await sql`select category, status from email_messages where to_email = 'franck@djalumo.example' order by created_at`;
@@ -150,7 +150,8 @@ test('newsletter: the daily edition goes once, to confirmed readers only, and ne
   assert.equal(out.sent.sent, 1);
   const ed = lastTo('old@reader.example');
   assert.equal(ed.subject, 'Title article-of-today');
-  assert.match(ed.html, /Today on Djalumo Agro · Tuesday,? 15 December 2026/);
+  assert.match(ed.html, /Tuesday\u00a015\u00a0December\u00a02026 · Morning\u00a0edition · No\.\u00a0\d+/);
+  assert.match(ed.html, /a=view&amp;d=[0-9a-f-]{36}&amp;s=/); // view in the browser
   // A second run the same day sends nothing more.
   out = await nl.run();
   assert.equal(out.planned.daily, null); assert.equal(out.sent.sent, 0);
@@ -184,7 +185,7 @@ test('newsletter: preferences, weekly edition on Friday, unsubscribe', opts, asy
   const h = createNewsletterHandler(formDeps());
   const [{ unsubscribe_token: t }] = await sql`select unsubscribe_token from newsletter_subscribers where email_normalized = 'franck@djalumo.example'`;
   const page = await call(h, { method: 'GET', path: `/api/newsletter?a=prefs&t=${t}` });
-  assert.match(page.text, /Votre lettre d’information/);
+  assert.match(page.text, /Votre lettre/);
   const saved = await call(h, { path: '/api/newsletter?a=prefs', form: { t, do: 'save', frequency: 'weekly', language: 'fr' } });
   assert.match(saved.text, /C’est enregistré/);
   await sql`update newsletter_deliveries set sent_at = now() - interval '3 days' where kind = 'welcome'`;
@@ -285,7 +286,7 @@ test('admin: newsletter, documents, emails, planner, timeline and score of a per
   const issue = await get('r=issue&id=' + daily.id);
   assert.equal(issue.json.deliveries.length, 1); assert.equal(issue.json.paths[0].clicks, 1);
   const prev = await get(`r=issue_preview&id=${daily.id}&lang=fr`);
-  assert.match(prev.json.html, /Aujourd’hui sur Djalumo Agro/);
+  assert.match(prev.json.html, /Édition\u00a0du\u00a0matin/);
   const arts = await get('r=articles');
   assert.equal(arts.json.articles.find((a) => a.slug === 'article-of-today').lastSent, '2026-12-18'); // last in the weekly edition
 

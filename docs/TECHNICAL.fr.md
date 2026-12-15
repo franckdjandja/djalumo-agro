@@ -90,6 +90,7 @@ Avec l’outil Vercel, `npm run dev` remplace `scripts/serve.mjs`.
 | `CONTACT_NOTIFICATION_EMAIL` | serveur | Destinataires supplémentaires des formulaires, par exemple une boîte de secours : un message arrive même si l’une des boîtes est indisponible. Une boîte d’envoi Gmail (`GMAIL_USER`) reçoit aussi une copie |
 | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` | serveur | Envoi par la boîte Zoho de Djalumo Agro : `smtppro.zoho.com` (ou `smtppro.zoho.eu`), l’adresse `franck.djandja@djalumo.com` et un mot de passe d’application Zoho. Port 465 par défaut ; l’expéditeur affiché est « Djalumo Agro » |
 | `NEWSLETTER_NOTIFY` | serveur | `true` envoie à l’équipe une alerte pour chaque nouvel abonné |
+| `NEWSLETTER_FROM` | serveur | Expéditeur de la lettre, par exemple `Djalumo Agro <lettre@djalumo.com>`, alias de la boîte d’envoi ; les autres e-mails gardent `EMAIL_FROM` |
 | `NEWSLETTER_SIGNING_SECRET` | serveur | Clé facultative des liens suivis de la newsletter ; dérivée du secret de messagerie si absente |
 | `NEWSLETTER_HOUR`, `NEWSLETTER_BATCH`, `NEWSLETTER_CHECK_LIVE` | serveur | Première heure d’envoi, heure du Cameroun (6), e-mails par passage (60), vérification que la page d’un article répond avant de l’annoncer (`true`) |
 | `CRON_SECRET` | serveur, GitHub | Si elle existe, `/api/cron` ne s’exécute qu’avec `Authorization: Bearer <secret>` (Vercel Cron l’envoie) ; mettre la même valeur en secret du dépôt pour le workflow Newsletter |
@@ -137,7 +138,7 @@ L’inscription est confirmée par e-mail (double consentement), puis la newslet
 4. L’envoi passe par une file (`newsletter_deliveries`) : chaque e-mail est réservé dix minutes avant de partir, un e-mail refusé est retenté plus tard, trois fois au plus, et une adresse qui échoue trois fois de suite est mise de côté (`unsubscribe_reason = bounce`).
 5. Les liens des e-mails passent par `/api/newsletter?a=go`, signés HMAC : le clic est enregistré (pays, appareil ; scanners de messagerie et robots exclus) et le lecteur arrive sur la page avec `utm_source=newsletter`. Chaque e-mail porte `List-Unsubscribe` avec désinscription en un clic (RFC 8058) et un lien vers `/api/newsletter?a=prefs` pour changer de fréquence ou de langue.
 
-Les e-mails (`lib/newsletter/render.js`) sont faits de tableaux et de styles en ligne, en français ou en anglais, avec une version texte. Le moteur est `lib/newsletter/engine.js`.
+Les e-mails (`lib/newsletter/render.js`) sont construits comme une lettre de presse : l’en-tête Djalumo Agro (`site/img/email/`), une ligne d’édition datée, des titres en serif (Iowan Old Style sur les appareils Apple, Georgia ailleurs), un extrait de l’article, la signature du fondateur et un lien pour lire la lettre dans le navigateur (`?a=view`, signé). Tableaux et styles en ligne uniquement, en français ou en anglais, avec une version texte. `site/img/email/djalumo-agro-avatar.png` est le logo carré pour la photo de profil de l’expéditeur. Le moteur est `lib/newsletter/engine.js`.
 
 ## Usage du Planificateur
 
