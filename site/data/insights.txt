@@ -252,7 +252,7 @@ Notre analyse : la question de l’emploi en Afrique est, pour une large part, u
 L’argent commence à bouger. Le Groupe de la Banque mondiale prévoit de plus que doubler son soutien à l’agro-industrie, à 9 milliards USD par an, et écrit que l’agro-industrie peut ancrer la création d’emplois. Là où ce capital ira dépendra de la qualité des projets qu’on lui présentera : chiffrés, localisés, avec leurs risques exposés.
 
 C’est le travail que Djalumo Agro a choisi, à partir du Cameroun et pour tout le continent.
-SRC: World Bank, The Global Jobs Challenge, March 2026|Banque mondiale, The Global Jobs Challenge, mars 2026|
+SRC: World Bank, The Global Jobs Challenge, March 2026|Banque mondiale, The Global Jobs Challenge, mars 2026|https://www.worldbank.org/en/research/publication/global-jobs-challenge
 @@ the-break-even-price-in-one-minute|2026-11-23|Understand|Comprendre|prix-equilibre|planner
 K: season-planner, tomato, markets
 T: The break-even price, in one minute
@@ -802,7 +802,7 @@ Le FIDA demande des transferts moins chers et davantage de moyens pour que les f
 C’est l’exigence que nous nous imposons à Foumbot, et celle que devrait remplir tout projet qui sollicite l’argent de la diaspora.
 
 Aux Africains de l’étranger qui envoient déjà de l’argent au pays : investiriez-vous dans un projet agricole si vous pouviez d’abord en lire le plan ?
-SRC: IFAD, Sending Money Home 2026, 14 September 2026|FIDA, Sending Money Home 2026, 14 septembre 2026|
+SRC: IFAD, Sending Money Home 2026, 14 September 2026|FIDA, Sending Money Home 2026, 14 septembre 2026|https://www.ifad.org/en/w/news/remittances-nearly-doubled-in-a-decade-to-reach-us-729-billion-in-2025-new-ifad-report-finds
 @@ fertilizer-nearly-a-third-of-running-costs|2026-12-07|Understand|Comprendre|engrais|planner
 K: fertiliser, tomato, cameroon
 T: Fertilizer, nearly a third of the running costs
@@ -1096,3 +1096,42 @@ SRC: Médiatude, 10 December 2026|Médiatude, 10 décembre 2026|https://mediatud
 SRC: Ministry of Agriculture, quoted by EcoMatin, 23 September 2026|Ministère de l’Agriculture, cité par EcoMatin, 23 septembre 2026|https://ecomatin.net/tomate-en-fruit-labondance-de-loffre-fait-chuter-les-prix-a-yaounde
 SRC: KOACI, 9 March 2026|KOACI, 9 mars 2026|https://www.koaci.com/article/2026/03/09/cameroun/societe/cameroun-tomates-entre-2500-et-1-000-fcfa-le-cageot-quand-labondance-ruine-le-paysan_194954.html
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot area, motor pump, nursery on 4 January 2027, rented land, hired labour|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, zone de Foumbot, motopompe, pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée|https://agro.djalumo.com/planner
+@@ what-dangotes-fertiliser-plan-means-for-one-hectare|2026-12-15|The numbers|Les chiffres|engrais-hectare|planner
+K: fertiliser, agro-industry, west-africa, cameroon
+T: What Dangote’s fertiliser plan means for one hectare
+T: Ce que le plan engrais de Dangote change pour un hectare
+S: Dangote’s plan puts about $7.5 billion into fertiliser. In Foumbot, fertiliser is 29% of a tomato hectare’s operating cost, and timing matters as much as price.
+S: Le plan Dangote réserve 7,5 milliards de dollars aux engrais. À Foumbot, l’engrais pèse 29 % du coût d’un hectare de tomate, et son calendrier compte autant.
+EN:
+Dangote Industries Limited plans to invest at least $68 billion across Africa by 2030, and 11% of it, about $7.5 billion, goes to fertiliser.
+
+In November, Aliko Dangote announced 20 fertiliser blending plants across Africa. His stated aim: fertiliser available 365 days a year, instead of supplies that arrive after the planting season.
+
+What does that mean for a farm? In our Season Planner, mineral fertiliser is 29% of the operating cost of an irrigated hectare of tomato in Foumbot: 1.02 million of 3.53 million FCFA, equipment excluded (open field, rented land, hired labour, nursery on 4 January 2027). Labour comes second, at 22%.
+
+Timing matters as much as price. On that calendar, the first NPK dose has to be in the soil before transplanting on 3 February, and the rest is applied between mid-February and late April.
+
+Price matters too. If fertiliser costs 20% more, the hectare costs 203,000 FCFA more, break-even rises from 13.1 to 13.9 tonnes, and the margin of the average outcome (17.5 tonnes) falls from 1.10 to 0.89 million FCFA.
+
+Capital is moving toward inputs. On 14 December, British International Investment announced a $100 million loan to ETG to bring fertiliser to farmers in Zambia, Uganda, Tanzania and Malawi.
+
+Agronomists, farmers: in your area, what costs you more, the price of fertiliser or its late arrival?
+FR:
+Dangote Industries prévoit d’investir au moins 68 milliards de dollars en Afrique d’ici 2030, dont 11 %, environ 7,5 milliards, pour les engrais.
+
+En novembre, Aliko Dangote a annoncé 20 usines de mélange d’engrais en Afrique. Son objectif affiché : de l’engrais disponible 365 jours par an, au lieu de livraisons qui arrivent après la saison des semis.
+
+Qu’est-ce que cela change pour une exploitation ? Dans notre Planificateur de saison, les engrais minéraux pèsent 29 % du coût d’exploitation d’un hectare de tomate irrigué à Foumbot : 1,02 million sur 3,53 millions de FCFA, hors équipement (plein champ, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027). La main-d’œuvre vient ensuite, avec 22 %.
+
+Le calendrier compte autant que le prix. Dans ce scénario, la première dose de NPK doit être en terre avant le repiquage du 3 février, le reste est apporté de la mi-février à la fin avril.
+
+Le prix compte aussi. Si l’engrais coûte 20 % de plus, l’hectare coûte 203 000 FCFA de plus, le point mort passe de 13,1 à 13,9 tonnes et la marge de l’issue moyenne (17,5 tonnes) tombe de 1,10 à 0,89 million de FCFA.
+
+Les capitaux vont vers les intrants. Le 14 décembre, British International Investment a annoncé un prêt de 100 millions de dollars à ETG pour livrer de l’engrais aux producteurs de Zambie, d’Ouganda, de Tanzanie et du Malawi.
+
+Agronomes, producteurs : chez vous, qu’est-ce qui coûte le plus cher, le prix de l’engrais ou son retard ?
+SRC: Aliko Dangote, interview with Daily Trust, 10 November 2026|Aliko Dangote, entretien au Daily Trust, 10 novembre 2026|https://allafrica.com/stories/202611100019.html
+SRC: Dangote Industries investment plan, Reuters via Nairametrics, 9 December 2026|Plan d’investissement de Dangote Industries, Reuters via Nairametrics, 9 décembre 2026|https://nairametrics.com/2026/12/09/dangote-group-plans-68-billion-investment-across-africa-by-2030/
+SRC: AFP via Enerdata, 9 December 2026|AFP via Enerdata, 9 décembre 2026|https://www.enerdata.net/publications/daily-energy-news/dangote-announces-usd68bn-expansion-plan-across-africa-2030.html
+SRC: British International Investment, 14 December 2026|British International Investment, 14 décembre 2026|https://www.bii.co.uk/en/news-insight/news/bii-announces-1-7-billion-commitment-to-india-at-14th-uk-india-economic-and-financial-dialogue-2/
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot area, motor pump, rented land, hired labour, nursery on 4 January 2027; operating cost excludes equipment; the 20% case raises the price of NPK, potassium sulphate and calcium nitrate|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, zone de Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 ; coût d’exploitation hors équipement ; le cas à +20 % relève le prix du NPK, du sulfate de potassium et du nitrate de calcium|https://agro.djalumo.com/planner
