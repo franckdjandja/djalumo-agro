@@ -11,7 +11,7 @@ I18N.en.seo = {
   about: ['About Djalumo Agro and its founder', 'Djalumo Agro grew from more than twenty years of farming work by Franck Junior Djandja Tomwa, from his father’s plantations in Foumbot to data analysis.'],
   contact: ['Contact · Djalumo Agro', 'Contact Djalumo Agro about partnerships, the 2027 Foumbot pilot, investment or data collaboration, in English or French.'],
   demo: ['Request a demo · Djalumo Agro', 'Request a guided demo of the Season Planner with your own capital, crop and region.'],
-  newsletter: ['Newsletter · Djalumo Agro', 'Field notes from Foumbot and progress on the models and data sources, sent occasionally in English or French.'],
+  newsletter: ['Newsletter · Djalumo Agro', 'The article of the day each morning, or the articles of the week every Friday, in English or French, from Djalumo Agro.'],
   privacy: ['Privacy policy · Djalumo Agro', 'How Djalumo Agro collects, uses, stores and protects the personal data of its forms and reports, the providers it relies on, and your rights.'],
   terms: ['Terms of use · Djalumo Agro', 'Terms of use of the Djalumo Agro website and Season Planner: estimates rather than advice, services on written quote, publisher, hosting and rights.']
 };
@@ -27,7 +27,7 @@ I18N.fr.seo = {
   about: ['À propos de Djalumo Agro et de son fondateur', 'Djalumo Agro est né de plus de vingt ans de travail agricole de Franck Junior Djandja Tomwa, des plantations de son père à Foumbot à l’analyse de données.'],
   contact: ['Contact · Djalumo Agro', 'Contactez Djalumo Agro pour un partenariat, le pilote de Foumbot en 2027, un investissement ou une collaboration sur les données.'],
   demo: ['Demander une démo · Djalumo Agro', 'Demandez une démonstration guidée du Planificateur de saison avec votre capital, votre culture et votre région.'],
-  newsletter: ['Lettre d’information · Djalumo Agro', 'Notes de terrain de Foumbot, avancées des modèles et des sources de données, envoyées ponctuellement en français ou en anglais.'],
+  newsletter: ['Lettre d’information · Djalumo Agro', 'L’article du jour chaque matin, ou les articles de la semaine chaque vendredi, en français ou en anglais, par Djalumo Agro.'],
   privacy: ['Politique de confidentialité · Djalumo Agro', 'Comment Djalumo Agro collecte, utilise, conserve et protège les données de ses formulaires et rapports, ses prestataires et vos droits.'],
   terms: ['Conditions d’utilisation · Djalumo Agro', 'Conditions d’utilisation du site et du Planificateur Djalumo Agro : des estimations, pas des conseils, services sur devis écrit, éditeur et hébergement.']
 };

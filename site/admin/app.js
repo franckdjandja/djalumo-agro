@@ -7,10 +7,33 @@
 
   // Labels ----------------------------------------------------------------------------------------
   const KIND = { message: 'Message', demo: 'Démo', quote: 'Devis', report: 'Rapport PDF', newsletter: 'Newsletter', person: 'Personne' };
+  const DELIVERY = { confirm: 'Confirmation', reminder: 'Rappel de confirmation', welcome: 'Bienvenue', issue: 'Édition' };
+  const ISSUE_KIND = { daily: 'Quotidienne', weekly: 'Hebdomadaire', manual: 'Manuelle' };
+  const FREQ = { daily: 'Chaque matin', weekly: 'Chaque vendredi' };
+  const REASON = { user: 'par la personne', bounce: 'adresse en échec', admin: 'par l’équipe', complaint: 'signalement', erasure: 'effacement' };
+  const DOC_PURPOSE = { review: 'Exemplaire d’examen', delivery: 'Exemplaire envoyé', preview: 'Aperçu' };
+  const DOC_EVENT = { generated: 'PDF généré', emailed: 'Envoyé par e-mail', downloaded: 'Téléchargé par la personne', previewed: 'Ouvert pour examen', admin_download: 'Téléchargé depuis l’administration' };
+  const CATEGORY = {
+    form_notification: 'Alerte formulaire (équipe)', newsletter_confirm: 'Newsletter · confirmation', newsletter_reminder: 'Newsletter · rappel', newsletter_welcome: 'Newsletter · bienvenue',
+    newsletter_issue: 'Newsletter · édition', report_confirm: 'Rapport · confirmation', report_review: 'Rapport · examen (équipe)', report_delivery: 'Rapport · envoi du PDF',
+    report_refusal: 'Rapport · refus', admin_login: 'Lien de connexion', other: 'Autre'
+  };
+  const DEVICE = { mobile: 'Téléphone', tablet: 'Tablette', desktop: 'Ordinateur', bot: 'Robot', unknown: 'Inconnu' };
+  const LEVEL = { hot: 'Chaud', warm: 'Tiède', cold: 'Froid' };
+  const CROP = { tomato: 'Tomate', greenbean: 'Haricot vert', pepper: 'Poivron', chili: 'Piment', cucumber: 'Concombre', zucchini: 'Courgette', cassava: 'Manioc',
+    plantain: 'Banane plantain', pineapple: 'Ananas', avocado: 'Avocat', cocoa: 'Cacao', oil_palm: 'Palmier à huile' };
+  const crop = (k) => CROP[k] || code(k);
+  const PLAN_STATE = { ok: 'Faisable', below_min: 'Sous le minimum', below_module: 'Sous un module', cover_limit: 'Limite de la couverture', manual_limit: 'Limite du travail manuel',
+    needs_price: 'Prix de vente à saisir', upfront_exceeds: 'Investissement trop élevé' };
+  const plural = (n, one, many) => `${nf.format(n)} ${n > 1 ? many : one}`;
+  const regionName = (() => { try { const dn = new Intl.DisplayNames(['fr'], { type: 'region' }); return (c) => (c ? dn.of(c) || c : ''); } catch { return (c) => c || ''; } })();
+  const flag = (c) => (c && /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map((x) => 127397 + x.charCodeAt(0))) : '');
+  const place = (country, city) => (country ? `${flag(country)} ${regionName(country)}${city ? ', ' + city : ''}` : '');
   const STATUS = {
     NEW: 'Nouveau', CONTACTED: 'Contacté', IN_PROGRESS: 'En cours', COMPLETED: 'Terminé', ARCHIVED: 'Archivé',
     PENDING_EMAIL: 'Adresse à confirmer', PENDING_REVIEW: 'À examiner', SENT: 'Envoyé', REFUSED: 'Refusé',
-    SUBSCRIBED: 'Abonné', UNSUBSCRIBED: 'Désabonné', PENDING: 'En attente'
+    SUBSCRIBED: 'Abonné', UNSUBSCRIBED: 'Désabonné', PENDING: 'À confirmer',
+    QUEUED: 'En file', SENDING: 'En cours d’envoi', FAILED: 'Échec', SKIPPED: 'Ignoré', CANCELLED: 'Annulée'
   };
   const KIND_STATUSES = {
     message: ['NEW', 'CONTACTED', 'IN_PROGRESS', 'COMPLETED', 'ARCHIVED'], demo: ['NEW', 'CONTACTED', 'IN_PROGRESS', 'COMPLETED', 'ARCHIVED'],
@@ -23,7 +46,9 @@
     'auth.login': 'Connexion', 'auth.logout': 'Déconnexion', 'auth.link_sent': 'Lien de connexion envoyé', 'auth.link_failed': 'Lien de connexion non envoyé',
     'auth.link_invalid': 'Lien de connexion refusé', 'auth.revoke': 'Session fermée', 'auth.revoke_others': 'Autres sessions fermées',
     'status.change': 'Statut modifié', 'note.add': 'Note ajoutée', 'person.erase': 'Données personnelles effacées', 'data.export': 'Export',
-    'admin.add': 'Administrateur ajouté', 'admin.update': 'Administrateur modifié'
+    'admin.add': 'Administrateur ajouté', 'admin.update': 'Administrateur modifié',
+    'newsletter.run': 'Envoi de la newsletter lancé', 'newsletter.issue': 'Édition composée et envoyée', 'newsletter.cancel': 'Édition annulée',
+    'document.download': 'PDF téléchargé depuis l’administration'
   };
   const FIELD = {
     created_at: 'Reçu le', name: 'Nom', full_name: 'Nom', email: 'E-mail', phone: 'Téléphone', organization: 'Organisation', organization_type: 'Type d’organisation',
@@ -32,7 +57,11 @@
     report_lang: 'Langue du rapport', ui_lang: 'Langue du site', language: 'Langue', plan_input: 'Paramètres du plan', status: 'Statut',
     source: 'Source', consent: 'Consentement', consent_text: 'Texte accepté', consent_at: 'Consentement donné le', confirmed_at: 'Adresse confirmée le',
     decided_at: 'Décidé le', unsubscribed_at: 'Désabonné le', updated_at: 'Mis à jour le', first_seen_at: 'Premier contact', last_seen_at: 'Dernier contact',
-    submissions: 'Demandes', subscribed: 'Abonné à la newsletter', last_submission_at: 'Dernière demande', erased_at: 'Effacé le'
+    submissions: 'Demandes', subscribed: 'Abonné à la newsletter', last_submission_at: 'Dernière demande', erased_at: 'Effacé le',
+    frequency: 'Fréquence', confirm_sent_at: 'Lien de confirmation envoyé le', confirm_reminders: 'Rappels de confirmation', welcome_sent_at: 'Bienvenue envoyée le',
+    last_sent_at: 'Dernier envoi', sends: 'Lettres reçues', clicks: 'Clics', failures: 'Échecs d’envoi consécutifs', unsubscribe_reason: 'Raison du désabonnement',
+    source_page: 'Inscrit depuis la page', downloads: 'Téléchargements', last_download_at: 'Dernier téléchargement', geo_country: 'Pays (réseau)', geo_city: 'Ville (réseau)',
+    score: 'Score d’intérêt', level: 'Niveau'
   };
   const CODES = {
     PARTNERSHIP: 'Partenariat', PILOT: 'Saison pilote', INVESTMENT: 'Investissement', DATA: 'Données', MEDIA: 'Presse et médias', OTHER: 'Autre',
@@ -51,14 +80,20 @@
     newsletter_subscribers: 'Abonnés à la newsletter et leur consentement.', notes: 'Notes internes de suivi.',
     audit_log: 'Journal des connexions et des modifications, non modifiable.', admin_users: 'Comptes de l’administration et leurs rôles.',
     admin_sessions: 'Sessions ouvertes (seule une empreinte du secret est gardée).', admin_login_tokens: 'Liens de connexion à usage unique (empreintes).',
-    rate_limits: 'Compteurs anti-abus des formulaires (adresses réseau hachées).', schema_migrations: 'Versions du schéma déjà appliquées.'
+    rate_limits: 'Compteurs anti-abus des formulaires (adresses réseau hachées).', schema_migrations: 'Versions du schéma déjà appliquées.',
+    request_contexts: 'Provenance de chaque demande : pays, région et ville du réseau, appareil, page, site d’origine, campagne.',
+    newsletter_issues: 'Éditions de la newsletter : quotidiennes, hebdomadaires ou composées à la main.', newsletter_issue_articles: 'Articles de chaque édition.',
+    newsletter_deliveries: 'Chaque e-mail de newsletter : confirmation, rappel, bienvenue, édition, avec son état.', newsletter_clicks: 'Chaque clic dans une newsletter.',
+    email_messages: 'Journal de tous les e-mails envoyés par la plateforme.', documents: 'Chaque PDF généré ; l’exemplaire envoyé est conservé à l’identique.',
+    document_events: 'Vie de chaque document : généré, envoyé, téléchargé.', planner_runs: 'Usage anonyme du Planificateur de saison.'
   };
-  const SKIP = new Set(['id', 'contact_id', 'plan_summary', 'status']);
+  const SKIP = new Set(['id', 'contact_id', 'plan_summary', 'status', 'downloads', 'last_download_at', 'score', 'level']);
   const ERRORS = {
     forbidden_role: 'Votre rôle ne permet pas cette action.', invalid: 'Données incomplètes ou invalides.', not_found: 'Élément introuvable.',
     rate_limited: 'Trop de tentatives. Réessayez dans quelques minutes.', last_owner: 'Impossible : il doit toujours rester un propriétaire actif.',
     already_exists: 'Cette adresse a déjà un accès.', confirmation_mismatch: 'L’adresse de confirmation ne correspond pas.',
     already_erased: 'Ces données sont déjà effacées.', db_not_configured: 'La base de données n’est pas configurée sur le serveur.',
+    not_cancellable: 'Cette édition est déjà envoyée ou annulée.',
     server_error: 'Erreur du serveur. Réessayez ; si elle persiste, consultez les journaux Vercel.', network: 'Connexion impossible. Vérifiez le réseau.'
   };
 
@@ -138,12 +173,13 @@
 
   // Shell -------------------------------------------------------------------------------------------
   const NAV = [
-    ['dashboard', 'Tableau de bord'], ['inbox', 'Demandes'], ['contacts', 'Contacts'], ['newsletter', 'Newsletter'],
+    ['dashboard', 'Tableau de bord'], ['inbox', 'Demandes'], ['contacts', 'Contacts'], ['newsletter', 'Newsletter'], ['subscribers', 'Abonnés'],
+    ['documents', 'Documents PDF'], ['planner', 'Planificateur'], ['emails', 'E-mails envoyés'],
     ['sep', 'Pilotage'], ['team', 'Équipe', 'owner'], ['audit', 'Journal', 'owner'], ['database', 'Base de données', 'owner'], ['account', 'Mon compte']
   ];
   function page(title, subtitle, actions, ...content) {
     const cur = (location.hash.slice(2).split(/[/?]/)[0]) || 'dashboard';
-    const active = cur === 'item' ? 'inbox' : cur === 'contact' ? 'contacts' : cur;
+    const active = cur === 'item' ? 'inbox' : cur === 'contact' ? 'contacts' : cur === 'issue' || cur === 'compose' ? 'newsletter' : cur;
     document.title = title + ' · Administration · Djalumo Agro';
     const nav = h('nav', { class: 'nav', 'aria-label': 'Navigation' }, NAV.filter(([, , role]) => !role || state.me.role === role).map(([k, label]) => k === 'sep'
       ? h('div', { class: 'sep' }, label)
@@ -178,19 +214,15 @@
         cols.map(([, cell]) => h('td', null, cell(r))))))));
   }
   const person = (r) => [r.name || r.full_name || h('span', { class: 'muted' }, '—'), h('div', { class: 'sub' }, r.email)];
-
-  // Pages -------------------------------------------------------------------------------------------
-  async function dashboard() {
-    const d = await api('overview');
-    const c = d.counts;
-    state.todo = c.message_new + c.demo_new + c.quote_new + c.report_new || null;
-    const kpi = (label, value, note, href, warn) => h('a', { class: 'card kpi', href }, h('span', null, label), h('b', null, nf.format(value)), note ? h('em', { class: warn ? 'warn' : '' }, note) : null);
-    const max = Math.max(1, ...d.weeks.map((w) => w.count));
-    const W = 600, H = 150, bw = W / d.weeks.length;
+  const levelBadge = (lvl, score) => h('span', { class: 'lvl ' + lvl, title: 'Score d’intérêt : ' + score }, LEVEL[lvl] + ' · ' + score);
+  const pct = (a, b) => (b ? Math.round((100 * a) / b) + ' %' : '—');
+  /** Weekly bars over twelve weeks. */
+  function weekChart(weeks, label) {
+    const max = Math.max(1, ...weeks.map((w) => w.count));
+    const W = 600, H = 150, bw = W / weeks.length;
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', `0 0 ${W} ${H + 22}`); svg.setAttribute('class', 'chart'); svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Demandes reçues par semaine sur 12 semaines');
-    d.weeks.forEach((w, i) => {
+    svg.setAttribute('viewBox', `0 0 ${W} ${H + 22}`); svg.setAttribute('class', 'chart'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', label);
+    weeks.forEach((w, i) => {
       const bh = Math.round((w.count / max) * (H - 18));
       const r = document.createElementNS(svg.namespaceURI, 'rect');
       Object.entries({ x: i * bw + 6, y: H - bh, width: bw - 12, height: Math.max(bh, w.count ? 2 : 0), rx: 4, class: 'bar' }).forEach(([k, v]) => r.setAttribute(k, v));
@@ -199,19 +231,64 @@
       if (w.count) { const v = document.createElementNS(svg.namespaceURI, 'text'); v.setAttribute('x', i * bw + bw / 2); v.setAttribute('y', H - bh - 5); v.setAttribute('text-anchor', 'middle'); v.textContent = w.count; svg.append(v); }
       if (i % 2 === 0) { const l = document.createElementNS(svg.namespaceURI, 'text'); l.setAttribute('x', i * bw + bw / 2); l.setAttribute('y', H + 16); l.setAttribute('text-anchor', 'middle'); l.textContent = dd.format(new Date(w.week)); svg.append(l); }
     });
+    return svg;
+  }
+  /** Horizontal bars: a share of the total per key, value written beside each bar. */
+  function bars(rows, name = (k) => k) {
+    if (!rows || !rows.length) return h('p', { class: 'muted small' }, 'Pas encore de données.');
+    const max = Math.max(...rows.map((r) => r.n)), total = rows.reduce((a, r) => a + r.n, 0);
+    return h('ul', { class: 'bars' }, rows.map((r) => h('li', null, h('span', { class: 'k' }, name(r.key)), h('span', { class: 'track' }, h('i', { style: `width:${Math.max(2, Math.round((100 * r.n) / max))}%` })),
+      h('span', { class: 'v' }, nf.format(r.n), h('small', null, ' ' + pct(r.n, total))))));
+  }
+  const kv = (pairs) => h('dl', { class: 'kv' }, pairs.filter(([, v]) => v !== null && v !== undefined && v !== '').flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v)]));
+  function contextCard(c) {
+    if (!c) return null;
+    return h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Provenance'),
+      kv([['Lieu (réseau)', place(c.geo_country, c.geo_city) + (c.geo_region && !c.geo_city ? ' · ' + c.geo_region : '')], ['Appareil', [DEVICE[c.device] || c.device, c.os, c.browser].filter(Boolean).join(' · ')],
+        ['Canal', c.channel === 'app' ? 'Application Android' : c.channel === 'web' ? 'Site web' : c.channel], ['Page', c.page_path], ['Arrivé par la page', c.landing_path],
+        ['Site d’origine', c.referrer_host], ['Campagne', [c.utm_source, c.utm_medium, c.utm_campaign].filter(Boolean).join(' · ')]]),
+      h('p', { class: 'small muted', style: 'margin:10px 0 0' }, 'Pays et ville sont déduits du réseau ; l’adresse réseau elle-même n’est jamais conservée.'));
+  }
+
+  // Pages -------------------------------------------------------------------------------------------
+  async function dashboard() {
+    const d = await api('overview');
+    const c = d.counts;
+    state.todo = c.message_new + c.demo_new + c.quote_new + c.report_new || null;
+    const kpi = (label, value, note, href, warn) => h('a', { class: 'card kpi', href }, h('span', null, label), h('b', null, nf.format(value)), note ? h('em', { class: warn ? 'warn' : '' }, note) : null);
     const kinds = ['message', 'demo', 'quote', 'report'].map((k) => h('tr', { class: 'click', onclick: () => go(`#/inbox?kind=${k}`) },
       h('td', null, KIND[k]), h('td', null, nf.format(c[k + '_total'])), h('td', null, c[k + '_new'] ? pill(k === 'report' ? 'PENDING_REVIEW' : 'NEW') : '', c[k + '_new'] ? ' ' + c[k + '_new'] : '')));
-    page('Tableau de bord', 'Vue d’ensemble des demandes reçues par le site.', null,
+    const li = d.lastIssue;
+    page('Tableau de bord', 'Vue d’ensemble des demandes, de la newsletter, des documents et du Planificateur.', null,
       h('div', { class: 'grid g4' },
         kpi('À traiter', state.todo || 0, state.todo ? 'messages, démos, devis et rapports' : 'tout est traité', '#/inbox?status=NEW', !!state.todo),
         kpi('Demandes sur 30 jours', c.last30, 'tous formulaires confondus', '#/inbox'),
-        kpi('Abonnés à la newsletter', c.newsletter_total, c.newsletter_new ? `+${c.newsletter_new} ces 30 derniers jours` : null, '#/newsletter'),
+        kpi('Abonnés confirmés', c.newsletter_total, c.newsletter_pending ? `${c.newsletter_pending} en attente de confirmation` : (c.newsletter_new ? `+${c.newsletter_new} ces 30 derniers jours` : null), '#/newsletter'),
         kpi('Contacts', c.contacts_total, 'une fiche par personne', '#/contacts')),
+      h('div', { class: 'grid g4', style: 'margin-top:16px' },
+        kpi('Lettres envoyées, 30 j', c.newsletter_sent30, c.newsletter_clicks30 ? plural(c.newsletter_clicks30, 'clic', 'clics') : (c.newsletter_queue ? `${c.newsletter_queue} en file` : null), '#/newsletter'),
+        kpi('Documents PDF', c.documents_total, c.downloads30 ? plural(c.downloads30, 'téléchargement', 'téléchargements') + ' en 30 j' : null, '#/documents'),
+        kpi('Plans simulés, 30 j', c.planner30, 'usage anonyme du Planificateur', '#/planner'),
+        kpi('E-mails envoyés, 30 j', c.emails30, c.emails_failed30 ? plural(c.emails_failed30, 'en échec', 'en échec') : 'aucun échec', '#/emails', !!c.emails_failed30)),
       h('div', { class: 'grid g2', style: 'margin-top:16px' },
-        h('section', { class: 'card' }, h('h2', null, 'Demandes par semaine'), svg),
+        h('section', { class: 'card' }, h('h2', null, 'Demandes par semaine'), weekChart(d.weeks, 'Demandes reçues par semaine sur 12 semaines')),
         h('section', { class: 'card' }, h('h2', null, 'Par formulaire'), h('table', null, h('thead', null, h('tr', null, h('th', null, 'Type'), h('th', null, 'Total'), h('th', null, 'À traiter'))), h('tbody', null, kinds)))),
+      h('div', { class: 'grid g2', style: 'margin-top:16px' },
+        h('section', { class: 'card' }, h('h2', null, 'D’où viennent les demandes (90 jours)'),
+          d.countries.length ? h('table', null, h('thead', null, h('tr', null, h('th', null, 'Pays'), h('th', null, 'Formulaires'), h('th', null, 'Plans simulés'))),
+            h('tbody', null, d.countries.map((r) => h('tr', null, h('td', null, place(r.country)), h('td', null, nf.format(r.forms)), h('td', null, nf.format(r.plans))))))
+            : h('p', { class: 'muted small' }, 'Le pays s’affiche pour les demandes reçues depuis la mise à jour du 15 décembre 2026.')),
+        h('div', null,
+          h('section', { class: 'card' }, h('h2', null, 'Personnes à recontacter en priorité'),
+            d.hot.length ? h('ul', { class: 'timeline' }, d.hot.map((p) => h('li', null, h('a', { href: `#/contact/${p.id}` }, p.full_name || p.email), ' ', levelBadge('hot', p.score),
+              h('div', { class: 'sub muted small' }, [p.organization, 'dernier contact le ' + when(p.last_seen_at)].filter(Boolean).join(' · ')))))
+              : h('p', { class: 'muted small' }, 'Aucune personne au niveau « chaud » pour le moment.')),
+          h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Dernière édition de la newsletter'),
+            li ? h('p', { style: 'margin:0' }, h('a', { href: `#/issue/${li.id}` }, `N° ${li.number} · ${ISSUE_KIND[li.kind]} du ${dd.format(new Date(li.edition_date))}`), ' ', pill(li.status),
+              h('div', { class: 'sub muted small' }, `${li.sent} envoyée${li.sent > 1 ? 's' : ''} sur ${li.recipients} · ${li.clicks} clic${li.clicks > 1 ? 's' : ''}`))
+              : h('p', { class: 'muted small' }, 'Aucune édition pour le moment.')))),
       h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Dernières demandes'),
-        table([['Reçu le', (r) => when(r.created_at)], ['Type', (r) => h('span', { class: 'kind' }, KIND[r.kind])], ['Personne', person], ['Sujet', (r) => code(r.topic)], ['Statut', (r) => pill(r.status)]],
+        table([['Reçu le', (r) => when(r.created_at)], ['Type', (r) => h('span', { class: 'kind' }, KIND[r.kind])], ['Personne', person], ['Sujet', (r) => code(r.topic)], ['Pays', (r) => place(r.geo_country)], ['Statut', (r) => pill(r.status)]],
           d.recent, (r) => go(`#/item/${r.kind}/${r.id}`))));
   }
 
@@ -230,7 +307,7 @@
       h('section', { class: 'card' },
         h('form', { class: 'row', style: 'margin-bottom:12px', onsubmit: (e) => { e.preventDefault(); apply(); } }, kindSel, statusSel, search, h('button', { class: 'btn primary' }, 'Filtrer')),
         table([['Reçu le', (r) => when(r.created_at)], ['Type', (r) => h('span', { class: 'kind' }, KIND[r.kind])], ['Personne', (r) => [...person(r), r.organization ? h('div', { class: 'sub' }, r.organization) : null]],
-          ['Sujet', (r) => [code(r.topic), r.preview ? h('div', { class: 'sub' }, r.preview.length > 90 ? r.preview.slice(0, 90) + '…' : r.preview) : null]], ['Statut', (r) => pill(r.status)]],
+          ['Sujet', (r) => [code(r.topic), r.preview ? h('div', { class: 'sub' }, r.preview.length > 90 ? r.preview.slice(0, 90) + '…' : r.preview) : null]], ['Pays', (r) => place(r.geo_country, r.geo_city)], ['Statut', (r) => pill(r.status)]],
           d.rows, (r) => go(`#/item/${r.kind}/${r.id}`)),
         pager(d, apply)));
   }
@@ -277,16 +354,43 @@
       statusBox = h('p', { class: 'small muted' }, 'La décision se prend depuis le lien d’examen reçu par e-mail : il génère et envoie le PDF.');
     }
     const c = it.contact;
+    const extra = [];
+    if (kind === 'report') {
+      extra.push(h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Documents PDF'),
+        it.documents.length ? table([['Créé le', (d) => when(d.created_at)], ['Exemplaire', (d) => DOC_PURPOSE[d.purpose] || d.purpose], ['Pages', (d) => String(d.pages || '')], ['Taille', (d) => bytes(d.bytes)],
+          ['Empreinte', (d) => h('code', { class: 'small', title: d.sha256 }, d.sha256.slice(0, 12) + '…')],
+          ['', (d) => (d.kept ? h('a', { class: 'btn', href: `${API}?r=document_file&id=${d.id}&inline=1`, target: '_blank', rel: 'noopener' }, 'Ouvrir') : h('span', { class: 'muted small' }, 'empreinte seule'))]], it.documents)
+          : h('p', { class: 'muted small' }, 'Aucun PDF généré pour l’instant : il l’est quand la personne confirme son adresse.')),
+        h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Traçabilité du document'),
+          it.events.length ? h('ul', { class: 'timeline' }, it.events.map((e) => h('li', null, h('b', null, DOC_EVENT[e.event] || e.event),
+            e.detail && e.detail.to ? ` · ${e.detail.to === 'team' ? 'à l’équipe' : 'à la personne'}` : '',
+            h('div', { class: 'sub muted small' }, [when(e.at), e.actor, place(e.geo_country, e.geo_city), DEVICE[e.device]].filter(Boolean).join(' · ')))))
+            : h('p', { class: 'muted small' }, 'Aucun événement.')),
+        h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'E-mails liés'),
+          it.emails.length ? h('ul', { class: 'timeline' }, it.emails.map((m) => h('li', null, h('b', null, CATEGORY[m.category] || m.category), ' ', pill(m.status),
+            h('div', { class: 'sub muted small' }, `${when(m.created_at)} · ${m.to_email}${m.error ? ' · ' + m.error : ''}`)))) : h('p', { class: 'muted small' }, 'Aucun e-mail journalisé.')));
+    }
+    if (kind === 'newsletter') {
+      extra.push(h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Lettres envoyées'),
+        it.deliveries.length ? table([['Date', (x) => when(x.sent_at || x.queued_at)], ['E-mail', (x) => (x.kind === 'issue' ? h('a', { href: `#/issue/${x.issue_id || ''}` }, `${DELIVERY.issue} n° ${x.number}`) : DELIVERY[x.kind])],
+          ['Objet', (x) => x.subject || ''], ['État', (x) => [pill(x.status), x.last_error ? h('div', { class: 'sub' }, x.last_error) : null]], ['Clics', (x) => String(x.clicks || 0)]], it.deliveries)
+          : h('p', { class: 'muted small' }, 'Rien d’envoyé pour l’instant.')),
+        h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Liens ouverts'),
+          it.clicks.length ? h('ul', { class: 'timeline' }, it.clicks.map((k) => h('li', null, h('code', null, k.path), h('div', { class: 'sub muted small' }, [when(k.clicked_at), place(k.geo_country), DEVICE[k.device]].filter(Boolean).join(' · ')))))
+            : h('p', { class: 'muted small' }, 'Aucun clic pour l’instant.')));
+    }
     page(`${KIND[kind]} · ${r.name || r.email}`, `Reçu le ${when(r.created_at)}`, null,
       h('a', { class: 'back', href: '#/inbox' }, '← Toutes les demandes'),
       h('div', { class: 'detail' },
-        h('div', null, h('section', { class: 'card' }, h('h2', null, 'Contenu'), fields(r)), notesCard(kind, id, it.notes, canEdit, reload)),
+        h('div', null, h('section', { class: 'card' }, h('h2', null, 'Contenu'), fields(r)), extra, notesCard(kind, id, it.notes, canEdit, reload)),
         h('div', null,
           h('section', { class: 'card' }, h('h2', null, 'Statut'), pill(r.status), statusBox),
           c ? h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Personne'),
             h('p', { style: 'margin:0 0 6px' }, h('a', { href: `#/contact/${c.id}` }, c.full_name || c.email)),
             h('p', { class: 'small muted', style: 'margin:0 0 10px' }, `${c.submissions} demande${c.submissions > 1 ? 's' : ''} au total${c.subscribed ? ' · abonnée à la newsletter' : ''}`),
+            h('p', { style: 'margin:0 0 10px' }, levelBadge(c.level, c.score)),
             it.others.length ? h('ul', { class: 'timeline' }, it.others.map((o) => h('li', null, h('a', { href: `#/item/${o.kind}/${o.id}` }, o.kind === 'newsletter' ? KIND.newsletter : `${KIND[o.kind]} · ${code(o.topic)}`), ' ', pill(o.status), h('div', { class: 'sub muted small' }, when(o.created_at))))) : null) : null,
+          contextCard(it.context),
           historyCard(it.history))));
   }
 
@@ -299,8 +403,9 @@
     page('Contacts', 'Une fiche par personne, reliée à toutes ses demandes.', exportBtn('contacts'),
       h('section', { class: 'card' },
         h('form', { class: 'row', style: 'margin-bottom:12px', onsubmit: (e) => { e.preventDefault(); apply(); } }, search, h('button', { class: 'btn primary' }, 'Rechercher')),
-        table([['Personne', (r) => [r.full_name || h('span', { class: 'muted' }, '—'), h('div', { class: 'sub' }, r.email)]], ['Organisation', (r) => r.organization || ''], ['Pays', (r) => r.country || ''],
-          ['Demandes', (r) => String(r.submissions)], ['Newsletter', (r) => (r.subscribed ? pill('SUBSCRIBED') : '')], ['Dernière demande', (r) => when(r.last_submission_at)]],
+        table([['Personne', (r) => [r.full_name || h('span', { class: 'muted' }, '—'), h('div', { class: 'sub' }, r.email)]], ['Organisation', (r) => r.organization || ''],
+          ['Pays', (r) => [r.country ? regionName(r.country) : '', r.geo_country && r.geo_country !== r.country ? h('div', { class: 'sub' }, 'réseau : ' + regionName(r.geo_country)) : null]],
+          ['Intérêt', (r) => levelBadge(r.level, r.score)], ['Demandes', (r) => String(r.submissions)], ['Newsletter', (r) => (r.subscribed ? pill('SUBSCRIBED') : '')], ['Dernière demande', (r) => when(r.last_submission_at)]],
           d.rows, (r) => go(`#/contact/${r.id}`)),
         pager(d, apply)));
   }
@@ -318,31 +423,224 @@
           try { await post('erase_contact', { id, confirm: confirmInput.value.trim().toLowerCase() }); toast('Données effacées.'); go('#/contacts'); } catch (err) { showError(err); }
         } }, confirmInput, h('button', { class: 'btn danger' }, 'Effacer définitivement')));
     }
-    page(c.full_name || c.email, c.erased_at ? `Données effacées le ${when(c.erased_at)}` : `Premier contact le ${when(c.first_seen_at)}`, null,
+    const TL = { submission: 'Demande', email: 'E-mail', newsletter: 'Newsletter', click: 'Clic', document: 'Document', note: 'Note' };
+    const tlLabel = (t) => t.type === 'submission' ? `${KIND[t.subtype]}${t.title && t.subtype !== 'newsletter' ? ' · ' + (t.subtype === 'report' ? crop(t.title) : code(t.title)) : ''}`
+      : t.type === 'email' ? CATEGORY[t.subtype] || t.subtype : t.type === 'newsletter' ? `${DELIVERY[t.subtype] || t.subtype}${t.subtype === 'issue' ? ' · ' + t.title : ''}`
+      : t.type === 'click' ? `Clic sur ${t.title}` : t.type === 'document' ? `${DOC_EVENT[t.subtype] || t.subtype} · ${t.title}` : `Note : ${t.title}`;
+    const tlLink = (t) => (t.ref_type === 'person' || t.ref_type === 'email' ? null : t.ref_type === 'report' ? `#/item/report/${t.ref_id}` : t.type === 'submission' ? `#/item/${t.subtype}/${t.ref_id}` : null);
+    const e = d.engagement;
+    page(c.full_name || c.email, c.erased_at ? `Données effacées le ${when(c.erased_at)}` : `Premier contact le ${when(c.first_seen_at)}`, c.erased_at ? null : levelBadge(c.level, c.score),
       h('a', { class: 'back', href: '#/contacts' }, '← Tous les contacts'),
       h('div', { class: 'detail' },
         h('div', null,
           h('section', { class: 'card' }, h('h2', null, 'Demandes'), table([['Reçu le', (r) => when(r.created_at)], ['Type', (r) => h('span', { class: 'kind' }, KIND[r.kind])], ['Sujet', (r) => code(r.topic)], ['Statut', (r) => pill(r.status)]],
             d.submissions, (r) => go(`#/item/${r.kind}/${r.id}`))),
+          h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Chronologie complète'),
+            d.timeline.length ? h('ul', { class: 'timeline' }, d.timeline.map((t) => { const href = tlLink(t); return h('li', null, h('span', { class: 'kind' }, TL[t.type] || t.type), ' ', href ? h('a', { href }, tlLabel(t)) : tlLabel(t),
+              t.detail && STATUS[t.detail] ? [' ', pill(t.detail)] : '', h('div', { class: 'sub muted small' }, when(t.at))); }))
+              : h('p', { class: 'muted small' }, 'Rien pour l’instant.')),
           notesCard('person', id, d.notes, d.canEdit, reload)),
-        h('div', null, h('section', { class: 'card' }, h('h2', null, 'Fiche'), fields(c)), historyCard(d.history), erase)));
+        h('div', null, h('section', { class: 'card' }, h('h2', null, 'Fiche'), fields(c)),
+          e ? h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Score d’intérêt : ' + e.score),
+            kv([['Devis', String(e.quotes)], ['Démonstrations', String(e.demos)], ['Rapports PDF confirmés', String(e.reports)], ['Messages', String(e.messages)], ['Newsletter confirmée', e.subscriber ? 'oui' : 'non'], ['Clics dans la newsletter', String(e.clicks)]]),
+            h('p', { class: 'small muted', style: 'margin:10px 0 0' }, 'Devis 30, démonstration 25, rapport 20, message 15, abonnement 10, 3 par clic (30 au plus), 10 si actif ces 30 derniers jours. Chaud à partir de 50, tiède à partir de 25.')) : null,
+          d.places.length ? h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Lieux et appareils'),
+            h('ul', { class: 'timeline' }, d.places.map((x) => h('li', null, place(x.geo_country, x.geo_city) || h('span', { class: 'muted' }, 'lieu inconnu'),
+              h('div', { class: 'sub muted small' }, [when(x.created_at), DEVICE[x.device], x.os, x.browser, x.referrer_host ? 'venu de ' + x.referrer_host : null, x.utm_campaign ? 'campagne ' + x.utm_campaign : null].filter(Boolean).join(' · ')))))) : null,
+          historyCard(d.history), erase)));
   }
 
   async function newsletter() {
+    const d = await api('newsletter_overview');
+    const st = d.stats, fl = d.flow;
+    const canEdit = state.me.role !== 'viewer';
+    const run = canEdit ? h('button', { class: 'btn primary', onclick: async (ev) => {
+      ev.target.disabled = true; ev.target.textContent = 'Envoi en cours…';
+      try {
+        const r = await post('newsletter_run');
+        const p = r.planned, n = r.sent;
+        toast([p.daily ? `Édition du jour créée (${p.daily.recipients} destinataire${p.daily.recipients > 1 ? 's' : ''})` : 'Pas de nouvel article à envoyer', `${n.sent} e-mail${n.sent > 1 ? 's' : ''} envoyé${n.sent > 1 ? 's' : ''}`, n.remaining ? `${n.remaining} en file` : null].filter(Boolean).join(' · '));
+        newsletter();
+      } catch (e) { showError(e); ev.target.disabled = false; ev.target.textContent = 'Lancer l’envoi maintenant'; }
+    } }, 'Lancer l’envoi maintenant') : null;
+    const kpi = (label, value, note, href) => h(href ? 'a' : 'div', { class: 'card kpi', href }, h('span', null, label), h('b', null, typeof value === 'number' ? nf.format(value) : value), note ? h('em', null, note) : null);
+    page('Newsletter', 'Chaque matin, les articles parus le jour même ; chaque vendredi, la semaine pour ceux qui l’ont choisie.', [canEdit ? h('a', { class: 'btn', href: '#/compose' }, 'Composer une édition') : null, run],
+      h('div', { class: 'grid g4' },
+        kpi('Abonnés confirmés', st.subscribed, `${st.daily} chaque matin · ${st.weekly} le vendredi`, '#/subscribers?status=SUBSCRIBED'),
+        kpi('À confirmer', st.pending, 'lien envoyé, un rappel après 48 h', '#/subscribers?status=PENDING'),
+        kpi('Lettres envoyées, 30 j', fl.sent30, fl.failed30 ? `${fl.failed30} en échec` : 'aucun échec'),
+        kpi('Lecteurs qui cliquent, 30 j', pct(fl.clicked30, fl.sent30), plural(fl.clicks30, 'clic au total', 'clics au total'))),
+      h('div', { class: 'grid g2', style: 'margin-top:16px' },
+        h('section', { class: 'card' }, h('h2', null, 'Éditions'),
+          table([['N°', (i) => String(i.number)], ['Édition', (i) => [ISSUE_KIND[i.kind], h('div', { class: 'sub' }, dd.format(new Date(i.edition_date)))]], ['Objet', (i) => [i.subject_fr, h('div', { class: 'sub' }, `${i.articles} article${i.articles > 1 ? 's' : ''}`)]],
+            ['Envoi', (i) => [pill(i.status), h('div', { class: 'sub' }, `${i.sent}/${i.recipients}${i.failed ? ' · ' + i.failed + ' échec' + (i.failed > 1 ? 's' : '') : ''}`)]], ['Clics', (i) => String(i.clicks)]], d.issues, (i) => go(`#/issue/${i.id}`))),
+        h('div', null,
+          h('section', { class: 'card' }, h('h2', null, 'Abonnés'),
+            kv([['Confirmés', nf.format(st.subscribed)], ['Langue', `${st.fr} en français · ${st.en} en anglais`], ['En attente de confirmation', nf.format(st.pending)], ['Désabonnés', nf.format(st.unsubscribed)], ['Adresses en échec mises de côté', nf.format(st.bounced)]]),
+            h('p', { style: 'margin:12px 0 0' }, h('a', { href: '#/subscribers' }, 'Voir tous les abonnés →'))),
+          h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'File d’envoi'),
+            d.queue.length ? h('ul', { class: 'timeline' }, d.queue.map((q) => h('li', null, h('b', null, DELIVERY[q.kind] || q.kind), ` : ${q.n}`, h('div', { class: 'sub muted small' }, 'prochain envoi possible ' + when(q.next)))))
+              : h('p', { class: 'muted small' }, 'Rien en attente. L’envoi automatique passe chaque matin vers 6 h, heure du Cameroun.')))));
+  }
+
+  async function subscribers() {
     const p = hashParams();
     const f = { status: p.get('status') || '', q: p.get('q') || '', page: p.get('page') || '1' };
     const d = await api('subscribers', f);
-    const sel = h('select', { 'aria-label': 'Statut' }, h('option', { value: '' }, 'Tous'), ['SUBSCRIBED', 'UNSUBSCRIBED'].map((s) => h('option', { value: s, selected: f.status === s }, STATUS[s])));
+    const sel = h('select', { 'aria-label': 'Statut' }, h('option', { value: '' }, 'Tous'), ['SUBSCRIBED', 'PENDING', 'UNSUBSCRIBED'].map((s) => h('option', { value: s, selected: f.status === s }, STATUS[s])));
     const search = h('input', { type: 'search', placeholder: 'E-mail…', value: f.q, 'aria-label': 'Recherche' });
-    const apply = (pg = 1) => go('#/newsletter?' + new URLSearchParams(Object.entries({ status: sel.value, q: search.value.trim(), page: pg > 1 ? pg : '' }).filter(([, v]) => v)));
+    const apply = (pg = 1) => go('#/subscribers?' + new URLSearchParams(Object.entries({ status: sel.value, q: search.value.trim(), page: pg > 1 ? pg : '' }).filter(([, v]) => v)));
     sel.onchange = () => apply();
-    page('Newsletter', 'Abonnés et consentements. Seule la personne peut se réabonner.', exportBtn('subscribers'),
+    page('Abonnés', 'Inscriptions, confirmations et consentements. Seule la personne peut se réabonner.', exportBtn('subscribers'),
       h('section', { class: 'card' },
         h('form', { class: 'row', style: 'margin-bottom:12px', onsubmit: (e) => { e.preventDefault(); apply(); } }, sel, search, h('button', { class: 'btn primary' }, 'Filtrer')),
-        table([['E-mail', (r) => r.email], ['Statut', (r) => pill(r.status)], ['Langue', (r) => (r.language || '').toUpperCase()], ['Inscrit le', (r) => when(r.created_at)], ['Désabonné le', (r) => when(r.unsubscribed_at)]],
+        table([['E-mail', (r) => [r.email, h('div', { class: 'sub' }, `${(r.language || '').toUpperCase()} · ${FREQ[r.frequency] || ''}`)]],
+          ['Statut', (r) => [pill(r.status), r.unsubscribe_reason ? h('div', { class: 'sub' }, REASON[r.unsubscribe_reason] || r.unsubscribe_reason) : null]],
+          ['Inscrit le', (r) => [when(r.created_at), r.confirmed_at ? h('div', { class: 'sub' }, 'confirmé le ' + when(r.confirmed_at)) : null]],
+          ['Pays', (r) => [place(r.geo_country, r.geo_city), r.device ? h('div', { class: 'sub' }, DEVICE[r.device]) : null]],
+          ['Reçues', (r) => [String(r.sends || 0), r.last_sent_at ? h('div', { class: 'sub' }, 'dernière ' + when(r.last_sent_at)) : null]], ['Clics', (r) => String(r.clicks || 0)]],
           d.rows, (r) => go(`#/item/newsletter/${r.id}`)),
         pager(d, apply)));
   }
+
+  async function issue(id) {
+    const d = await api('issue', { id });
+    const i = d.issue;
+    const canEdit = state.me.role !== 'viewer';
+    const frame = h('iframe', { class: 'mail-preview', title: 'Aperçu de l’e-mail', sandbox: '' });
+    const subj = h('p', { class: 'small muted', style: 'margin:0 0 8px' });
+    const show = async (lang) => { try { const r = await api('issue_preview', { id, lang }); frame.srcdoc = r.html; subj.textContent = 'Objet : ' + r.subject; } catch (e) { showError(e); } };
+    const langSel = h('select', { 'aria-label': 'Langue de l’aperçu', onchange: (e) => show(e.target.value) }, h('option', { value: 'fr' }, 'Français'), h('option', { value: 'en' }, 'Anglais'));
+    const cancel = canEdit && (i.status === 'QUEUED' || i.status === 'SENDING') ? h('button', { class: 'btn danger', onclick: async () => {
+      if (!confirm('Annuler les envois qui restent pour cette édition ?')) return;
+      try { await post('newsletter_cancel', { id }); toast('Édition annulée.'); issue(id); } catch (e) { showError(e); }
+    } }, 'Annuler les envois restants') : null;
+    page(`Édition n° ${i.number}`, `${ISSUE_KIND[i.kind]} du ${new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full' }).format(new Date(i.edition_date))}`, cancel,
+      h('a', { class: 'back', href: '#/newsletter' }, '← Newsletter'),
+      h('div', { class: 'detail' },
+        h('div', null,
+          h('section', { class: 'card' }, h('div', { class: 'row', style: 'justify-content:space-between;margin-bottom:8px' }, h('h2', { style: 'margin:0' }, 'Aperçu'), langSel), subj, frame),
+          h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Destinataires'),
+            table([['E-mail', (x) => [x.email, h('div', { class: 'sub' }, (x.language || '').toUpperCase())]], ['État', (x) => [pill(x.status), x.last_error ? h('div', { class: 'sub' }, x.last_error) : null]],
+              ['Envoyé le', (x) => when(x.sent_at)], ['Clics', (x) => String(x.clicks || 0)]], d.deliveries, (x) => go(`#/item/newsletter/${x.subscriber_id}`)))),
+        h('div', null,
+          h('section', { class: 'card' }, h('h2', null, 'Résultats'), pill(i.status),
+            kv([['Destinataires', nf.format(i.recipients)], ['Envoyés', nf.format(i.sent)], ['Échecs', nf.format(i.failed)], ['Clics', nf.format(i.clicks)], ['Lecteurs qui cliquent', pct(new Set(d.deliveries.filter((x) => x.clicks).map((x) => x.id)).size, i.sent)],
+              ['Créée le', when(i.created_at)], ['Terminée le', when(i.completed_at)], ['Composée par', i.created_by_email || 'envoi automatique']])),
+          h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Articles'),
+            h('ul', { class: 'timeline' }, (i.articles || []).map((a) => h('li', null, h('a', { href: `https://agro.djalumo.com/fr/insights/${a.slug}`, target: '_blank', rel: 'noopener' }, a.title.fr), h('div', { class: 'sub muted small' }, a.rubric.fr + ' · ' + a.date))))),
+          h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Pages ouvertes'),
+            d.paths.length ? table([['Page', (x) => h('code', null, x.path)], ['Clics', (x) => String(x.clicks)], ['Lecteurs', (x) => String(x.readers)]], d.paths) : h('p', { class: 'muted small' }, 'Aucun clic pour l’instant.')))));
+    show('fr');
+  }
+
+  async function compose() {
+    if (state.me.role === 'viewer') { toast(ERRORS.forbidden_role, true); return go('#/newsletter'); }
+    const d = await api('articles');
+    const picked = new Set();
+    const list = h('ul', { class: 'picks' }, d.articles.map((a) => {
+      const cb = h('input', { type: 'checkbox', value: a.slug, onchange: (e) => { if (e.target.checked) { if (picked.size >= 8) { e.target.checked = false; return toast('Huit articles au plus.', true); } picked.add(a.slug); } else picked.delete(a.slug); } });
+      return h('li', null, h('label', null, cb, h('span', null, h('b', null, a.title.fr), h('div', { class: 'sub muted small' }, `${a.rubric.fr} · ${dd.format(new Date(a.date))}${a.lastSent ? ' · déjà envoyé le ' + dd.format(new Date(a.lastSent)) : ''}`))));
+    }));
+    const inp = (ph, max) => h('input', { type: 'text', placeholder: ph, maxlength: max, style: 'width:100%' });
+    const ta = (ph) => h('textarea', { placeholder: ph, maxlength: 600 });
+    const sFr = inp('Objet en français (facultatif : le titre du premier article par défaut)', 200), sEn = inp('Objet en anglais (facultatif)', 200);
+    const iFr = ta('Introduction en français (facultatif)'), iEn = ta('Introduction en anglais (facultatif)');
+    const aud = h('select', { 'aria-label': 'Destinataires' }, h('option', { value: 'all' }, 'Tous les abonnés confirmés'), h('option', { value: 'daily' }, 'Abonnés du matin'), h('option', { value: 'weekly' }, 'Abonnés du vendredi'));
+    const btn = h('button', { class: 'btn primary', type: 'submit' }, 'Envoyer l’édition');
+    page('Composer une édition', 'Choisissez les articles ; chaque abonné reçoit l’édition dans sa langue.', null,
+      h('a', { class: 'back', href: '#/newsletter' }, '← Newsletter'),
+      h('form', { class: 'detail', onsubmit: async (e) => {
+        e.preventDefault();
+        if (!picked.size) return toast('Choisissez au moins un article.', true);
+        if (!confirm(`Envoyer cette édition (${picked.size} article${picked.size > 1 ? 's' : ''}) maintenant ?`)) return;
+        btn.disabled = true; btn.textContent = 'Envoi en cours…';
+        try {
+          const order = d.articles.map((a) => a.slug).filter((x) => picked.has(x));
+          const r = await post('newsletter_issue', { slugs: order, subjectFr: sFr.value, subjectEn: sEn.value, introFr: iFr.value, introEn: iEn.value, audience: aud.value });
+          toast(`Édition n° ${r.issue.number} : ${r.sent.sent} envoyée${r.sent.sent > 1 ? 's' : ''} sur ${r.issue.recipients}.`);
+          go(`#/issue/${r.issue.id}`);
+        } catch (err) { showError(err); btn.disabled = false; btn.textContent = 'Envoyer l’édition'; }
+      } },
+        h('section', { class: 'card' }, h('h2', null, 'Articles'), list),
+        h('section', { class: 'card' }, h('h2', null, 'Message'),
+          h('label', { class: 'f' }, 'Destinataires', aud), h('label', { class: 'f', style: 'margin-top:10px' }, 'Objet', sFr), h('label', { class: 'f', style: 'margin-top:6px' }, ' ', sEn),
+          h('label', { class: 'f', style: 'margin-top:10px' }, 'Introduction', iFr), h('label', { class: 'f', style: 'margin-top:6px' }, ' ', iEn),
+          h('div', { class: 'row', style: 'margin-top:14px' }, btn))));
+  }
+
+  async function documents() {
+    const p = hashParams();
+    const f = { q: p.get('q') || '', page: p.get('page') || '1' };
+    const d = await api('documents', f);
+    const search = h('input', { type: 'search', placeholder: 'Nom, e-mail, référence, culture…', value: f.q, 'aria-label': 'Recherche' });
+    const apply = (pg = 1) => go('#/documents?' + new URLSearchParams(Object.entries({ q: search.value.trim(), page: pg > 1 ? pg : '' }).filter(([, v]) => v)));
+    const sm = d.summary;
+    page('Documents PDF', `Rapports du Planificateur : ${plural(sm.total, 'PDF généré', 'PDF générés')}, ${plural(sm.delivered, 'envoyé', 'envoyés')}, ${plural(sm.downloads, 'téléchargement', 'téléchargements')} · ${bytes(sm.bytes)} conservés.`, exportBtn('documents'),
+      h('section', { class: 'card' },
+        h('form', { class: 'row', style: 'margin-bottom:12px', onsubmit: (e) => { e.preventDefault(); apply(); } }, search, h('button', { class: 'btn primary' }, 'Rechercher')),
+        table([['Créé le', (r) => when(r.created_at)], ['Référence', (r) => [h('b', null, r.ref), h('div', { class: 'sub' }, crop(r.crop))]], ['Personne', (r) => [r.name, h('div', { class: 'sub' }, r.email)]],
+          ['Exemplaire', (r) => [DOC_PURPOSE[r.purpose] || r.purpose, h('div', { class: 'sub' }, `${r.pages || '?'} pages · ${bytes(r.bytes)} · ${(r.lang || '').toUpperCase()}`)]],
+          ['Suivi', (r) => [pill(r.status), h('div', { class: 'sub' }, `${r.emailed ? 'envoyé par e-mail' : 'non envoyé'}${r.purpose === 'delivery' ? ' · ' + r.downloads + ' téléchargement' + (r.downloads > 1 ? 's' : '') : ''}`)]],
+          ['Pays', (r) => place(r.geo_country)],
+          ['', (r) => (r.kept ? h('a', { class: 'btn', href: `${API}?r=document_file&id=${r.id}&inline=1`, target: '_blank', rel: 'noopener', onclick: (e) => e.stopPropagation() }, 'Ouvrir') : '')]],
+          d.rows, (r) => go(`#/item/report/${r.report_id}`)),
+        pager(d, apply)));
+  }
+
+  async function planner() {
+    const p = hashParams();
+    const days = Number(p.get('days')) || 90;
+    const d = await api('planner', { days });
+    const sel = h('select', { 'aria-label': 'Période', onchange: (e) => go('#/planner?days=' + e.target.value) }, [[7, '7 derniers jours'], [30, '30 derniers jours'], [90, '90 derniers jours'], [365, '12 derniers mois']].map(([v, l]) => h('option', { value: v, selected: v === days }, l)));
+    const t = d.totals;
+    const kpi = (label, value, note) => h('div', { class: 'card kpi' }, h('span', null, label), h('b', null, typeof value === 'number' ? nf.format(value) : value), note ? h('em', null, note) : null);
+    const WATER = { rainfed: 'Pluie', manual: 'Arrosage manuel', existing: 'Irrigation existante', pump: 'Motopompe', drip: 'Goutte-à-goutte' };
+    const SYSTEM = { open: 'Plein champ', net: 'Filet', greenhouse: 'Serre' };
+    const MODE = { crop: 'Par la surface', budget: 'Par le budget' };
+    page('Planificateur de saison', 'Usage anonyme : les réglages de chaque plan simulé, sans aucune personne.', [sel, exportBtn('planner')],
+      h('div', { class: 'grid g4' },
+        kpi('Plans simulés', t.runs, `dont ${t.week} ces 7 derniers jours`), kpi('Visites distinctes', t.sessions, 'un onglet compte pour une visite'),
+        kpi('Pays', t.countries, 'vus par le réseau'), kpi('Demandes de rapport PDF', d.conversion.reports, t.sessions ? pct(d.conversion.reports, t.sessions) + ' des visites' : null)),
+      h('div', { class: 'grid g2', style: 'margin-top:16px' },
+        h('section', { class: 'card' }, h('h2', null, 'Plans simulés par semaine'), weekChart(d.weeks, 'Plans simulés par semaine sur 12 semaines')),
+        h('section', { class: 'card' }, h('h2', null, 'Cultures'), bars(d.crops, crop))),
+      h('div', { class: 'grid g3', style: 'margin-top:16px' },
+        h('section', { class: 'card' }, h('h2', null, 'Pays'), bars(d.countries, (c) => place(c))),
+        h('section', { class: 'card' }, h('h2', null, 'Eau'), bars(d.water, (k) => WATER[k] || k)),
+        h('section', { class: 'card' }, h('h2', null, 'Conduite'), bars(d.systems, (k) => SYSTEM[k] || k)),
+        h('section', { class: 'card' }, h('h2', null, 'Monnaie'), bars(d.currencies)),
+        h('section', { class: 'card' }, h('h2', null, 'Mode'), bars(d.modes, (k) => MODE[k] || k)),
+        h('section', { class: 'card' }, h('h2', null, 'Appareil'), bars(d.devices, (k) => DEVICE[k] || k))),
+      h('div', { class: 'grid g2', style: 'margin-top:16px' },
+        h('section', { class: 'card' }, h('h2', null, 'Mois de départ visés'), bars(d.startMonths, (k) => new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(new Date(k + '-15')))),
+        h('section', { class: 'card' }, h('h2', null, 'Surfaces'), kv([['Surface médiane', d.area && d.area.median_ha != null ? nf.format(Math.round(d.area.median_ha * 100) / 100) + ' ha' : '—'], ['Plus grande surface', d.area && d.area.max_ha != null ? nf.format(+d.area.max_ha) + ' ha' : '—']]))),
+      h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Derniers plans'),
+        table([['Date', (r) => when(r.created_at)], ['Culture', (r) => [crop(r.crop), r.product ? h('div', { class: 'sub' }, code(r.product)) : null]],
+          ['Plan', (r) => (r.mode === 'crop' ? (r.area_ha != null ? nf.format(+r.area_ha) + ' ha' : '') : (r.capital != null ? nf.format(+r.capital) + ' ' + (r.currency || '') : ''))],
+          ['Conduite', (r) => [SYSTEM[r.system] || r.system || '', h('div', { class: 'sub' }, WATER[r.water] || r.water || '')]], ['Départ', (r) => (r.start_month ? new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric' }).format(new Date(r.start_month)) : '')],
+          ['Résultat', (r) => PLAN_STATE[r.state] || code(r.state)], ['Lieu', (r) => [place(r.geo_country), h('div', { class: 'sub' }, [DEVICE[r.device], (r.ui_lang || '').toUpperCase()].filter(Boolean).join(' · '))]]], d.recent)));
+  }
+
+  async function emails() {
+    const p = hashParams();
+    const f = { category: p.get('category') || '', status: p.get('status') || '', q: p.get('q') || '', page: p.get('page') || '1' };
+    const d = await api('emails', f);
+    const cat = h('select', { 'aria-label': 'Catégorie' }, h('option', { value: '' }, 'Toutes les catégories'), Object.keys(CATEGORY).map((k) => h('option', { value: k, selected: f.category === k }, CATEGORY[k])));
+    const st = h('select', { 'aria-label': 'État' }, h('option', { value: '' }, 'Tous les états'), ['SENT', 'FAILED', 'SKIPPED'].map((k) => h('option', { value: k, selected: f.status === k }, STATUS[k])));
+    const search = h('input', { type: 'search', placeholder: 'Destinataire ou objet…', value: f.q, 'aria-label': 'Recherche' });
+    const apply = (pg = 1) => go('#/emails?' + new URLSearchParams(Object.entries({ category: cat.value, status: st.value, q: search.value.trim(), page: pg > 1 ? pg : '' }).filter(([, v]) => v)));
+    cat.onchange = () => apply(); st.onchange = () => apply();
+    page('E-mails envoyés', 'Journal de chaque message envoyé par la plateforme, avec la réponse du serveur de messagerie.', exportBtn('emails'),
+      d.byCategory.length ? h('section', { class: 'card', style: 'margin-bottom:16px' }, h('h2', null, '30 derniers jours'),
+        h('div', { class: 'chips' }, d.byCategory.map((c) => h('a', { class: 'chip', href: '#/emails?category=' + c.category }, CATEGORY[c.category] || c.category, h('b', null, ' ' + nf.format(c.n)), c.failed ? h('em', null, ` · ${c.failed} échec${c.failed > 1 ? 's' : ''}`) : null)))) : null,
+      h('section', { class: 'card' },
+        h('form', { class: 'row', style: 'margin-bottom:12px', onsubmit: (e) => { e.preventDefault(); apply(); } }, cat, st, search, h('button', { class: 'btn primary' }, 'Filtrer')),
+        table([['Envoyé le', (r) => when(r.created_at)], ['Catégorie', (r) => CATEGORY[r.category] || r.category], ['Destinataire', (r) => r.contact_id ? h('a', { href: `#/contact/${r.contact_id}` }, r.to_email) : r.to_email],
+          ['Objet', (r) => [r.subject, r.attachments ? h('div', { class: 'sub' }, `${r.attachments} pièce${r.attachments > 1 ? 's' : ''} jointe${r.attachments > 1 ? 's' : ''}`) : null]], ['État', (r) => [pill(r.status), r.error ? h('div', { class: 'sub' }, r.error) : null]]], d.rows),
+        pager(d, apply)));
+  }
+
 
   async function team() {
     const d = await api('team');
@@ -424,13 +722,14 @@
   }
 
   // Router ------------------------------------------------------------------------------------------
-  const ROUTES = { dashboard, inbox, contacts, newsletter, team, audit, database, account };
+  const ROUTES = { dashboard, inbox, contacts, newsletter, subscribers, compose, documents, planner, emails, team, audit, database, account };
   async function route() {
     if (!state.me) return;
     const parts = location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
     try {
       if (parts[0] === 'item' && parts[1] && parts[2]) return await item(parts[1], parts[2]);
       if (parts[0] === 'contact' && parts[1]) return await contact(parts[1]);
+      if (parts[0] === 'issue' && parts[1]) return await issue(parts[1]);
       const fn = ROUTES[parts[0]] || dashboard;
       await fn();
     } catch (e) {

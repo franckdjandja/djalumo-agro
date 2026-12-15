@@ -229,10 +229,12 @@ en: {
   newsletter: {
     eyebrow: 'Newsletter',
     h: 'Stay ahead of agricultural intelligence.',
-    d: 'Field notes from Foumbot, model progress, data sources and release news. Sent occasionally, in English or French. Unsubscribe at any time.',
+    d: 'Each morning, the article published that day on our site, or every Friday the articles of the week: you choose. In English or French. A confirmation email comes first, and you can unsubscribe at any time.',
     email: 'Email address', ph: 'you@organisation.com', btn: 'Subscribe',
     consent: 'I agree to receive Djalumo Agro updates and accept the privacy policy.',
     okT: 'You’re in.', okD: 'You’ll receive Djalumo Agro updates and insights.',
+    pendT: 'Check your inbox.', pendD: 'We have sent you a confirmation email. Click the link it contains and the newsletter starts the next morning.',
+    freqLabel: 'Frequency', freqDaily: 'Every morning, the article of the day', freqWeekly: 'Every Friday, the articles of the week',
     dupT: 'Already subscribed.', dupD: 'This address is already on the list. Nothing else to do.',
     langPref: 'Preferred language'
   },
@@ -883,10 +885,12 @@ fr: {
   newsletter: {
     eyebrow: 'Lettre d’information',
     h: 'Gardez une longueur d’avance en intelligence agricole.',
-    d: 'Notes de terrain de Foumbot, progrès des modèles, sources de données et nouvelles versions. Des envois ponctuels, en anglais ou en français. Désinscription à tout moment.',
+    d: 'Chaque matin, l’article paru ce jour-là sur notre site, ou chaque vendredi les articles de la semaine : vous choisissez. En français ou en anglais. Un message de confirmation vous est d’abord envoyé, et vous pouvez vous désinscrire à tout moment.',
     email: 'Adresse électronique', ph: 'vous@organisation.com', btn: 'S’abonner',
     consent: 'J’accepte de recevoir les actualités de Djalumo Agro et j’approuve la politique de confidentialité.',
     okT: 'C’est fait.', okD: 'Vous recevrez les actualités et analyses de Djalumo Agro.',
+    pendT: 'Vérifiez votre boîte de réception.', pendD: 'Nous vous avons envoyé un message de confirmation. Cliquez sur le lien qu’il contient : la lettre d’information commence dès le lendemain matin.',
+    freqLabel: 'Fréquence', freqDaily: 'Chaque matin, l’article du jour', freqWeekly: 'Chaque vendredi, les articles de la semaine',
     dupT: 'Déjà inscrit.', dupD: 'Cette adresse figure déjà sur la liste. Rien d’autre à faire.',
     langPref: 'Langue préférée'
   },

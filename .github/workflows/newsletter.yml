@@ -1,0 +1,31 @@
+# Newsletter: each morning the platform makes the edition of the day from the articles published that day, sends the
+# welcomes and the confirmation reminders, and works through the queue. Vercel Cron starts it once a day (vercel.json);
+# this workflow calls the same endpoint a few more times in the morning, so that a larger list or a missed run is caught
+# up. Every run is idempotent: nothing is ever sent twice. With CRON_SECRET set in Vercel, set the same value as a
+# repository secret.
+name: Newsletter
+on:
+  schedule:
+    - cron: '23 5-9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run the newsletter
+        env:
+          SITE: https://agro.djalumo.com
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          auth=()
+          if [ -n "$CRON_SECRET" ]; then auth=(-H "Authorization: Bearer $CRON_SECRET"); fi
+          resp=$(curl -s -m 70 -w ' %{http_code}' "${auth[@]}" "$SITE/api/cron")
+          code="${resp##* }"; body="${resp% *}"
+          case "$code" in
+            200) echo "::notice title=newsletter::$body";;
+            429) echo "::notice title=newsletter::a run is already under way or has just finished";;
+            *) echo "::error title=newsletter::HTTP $code $body"; exit 1;;
+          esac

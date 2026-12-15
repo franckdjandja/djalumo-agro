@@ -60,6 +60,45 @@ const PATH_MODE = TARGET === 'production';
 const API_MODE = PATH_MODE || APP;
 const CFG = window.AF_CONFIG || {};
 const API_BASE = APP ? String(CFG.siteUrl || '').replace(/\/$/, '') : '';
+
+/* Where a visit comes from: the first page of the visit, the referring site and the campaign tags of its address.
+   Kept for the tab only (sessionStorage) and sent with a form, so that a request says how the person found the site. */
+const VISIT = (() => {
+  let v = null;
+  try { v = JSON.parse(sessionStorage.getItem('dj_visit') || 'null'); } catch (e) { v = null; }
+  if (!v) {
+    const q = new URLSearchParams(location.search), ref = D.referrer || '';
+    let ext = '';
+    try { ext = ref && new URL(ref).host !== location.host ? ref : ''; } catch (e) { ext = ''; }
+    v = { landing: (location.pathname + location.search).slice(0, 300), ref: ext.slice(0, 200) };
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(k => { const x = q.get(k); if (x) v[k] = x.slice(0, 100); });
+    try { sessionStorage.setItem('dj_visit', JSON.stringify(v)); } catch (e) { /* private mode */ }
+  }
+  return v;
+})();
+const visitContext = () => Object.assign({ page: (location.pathname + location.search).slice(0, 300) }, VISIT);
+
+/* Anonymous use of the Season Planner: the settings of a plan once they stay still for a few seconds, never a person.
+   One random number per tab tells apart several plans from one visit. */
+const usage = (() => {
+  let timer = null, last = '', first = true;
+  let sid = '';
+  try { sid = sessionStorage.getItem('dj_sid') || ''; if (!sid) { sid = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('dj_sid', sid); } } catch (e) { sid = ''; }
+  return {
+    plan(plan, state) {
+      if (!API_MODE || !plan || !plan.crop) return;
+      const key = JSON.stringify(plan);
+      if (first) { first = false; last = key; return; } // the plan shown on arrival is not a use
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (key === last) return;
+        last = key;
+        const body = JSON.stringify({ type: 'planner', session: sid || undefined, state: state || null, uiLanguage: LANG, plan });
+        try { fetch(API_BASE + '/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true, credentials: APP ? 'omit' : 'same-origin' }).catch(() => {}); } catch (e) { /* offline */ }
+      }, 4000);
+    }
+  };
+})();
 const SITE_LINK = (page) => String(CFG.siteUrl || '').replace(/\/$/, '') + '/' + (page && page !== 'home' ? page : '');
 /* In the application, an address outside the bundle opens in the browser of the phone. */
 const openExternal = (url) => { window.location.href = url; };
@@ -141,6 +180,7 @@ const FORM_DEFS = {
     fields: [
       { n: 'email', k: 'email', req: 1, max: 254, ac: 'email' },
       { n: 'language', k: 'lang' },
+      { n: 'frequency', k: 'freq' },
       { n: 'consent', k: 'consent', req: 1, full: 1 }
     ]
   }
@@ -196,6 +236,10 @@ function fieldHTML(id, f, vals, compact) {
       const cur = v === '' ? LANG : v;
       return '<div class="' + wrapCls + '"><label for="' + fid + '">' + esc(N.langPref) + '</label><select class="inp" id="' + fid + '" name="language"><option value="en"' + (cur === 'en' ? ' selected' : '') + '>English</option><option value="fr"' + (cur === 'fr' ? ' selected' : '') + '>Français</option></select></div>';
     }
+    case 'freq': {
+      const cur = v === 'weekly' ? 'weekly' : 'daily';
+      return '<div class="' + wrapCls + '"><label for="' + fid + '">' + esc(N.freqLabel) + '</label><select class="inp" id="' + fid + '" name="frequency"><option value="daily"' + (cur === 'daily' ? ' selected' : '') + '>' + esc(N.freqDaily) + '</option><option value="weekly"' + (cur === 'weekly' ? ' selected' : '') + '>' + esc(N.freqWeekly) + '</option></select></div>';
+    }
     case 'consent': {
       const text = id.startsWith('nl') ? N.consent : F.consent;
       return '<div class="' + wrapCls + '"><label class="chk"><input type="checkbox" ' + common + (v ? ' checked' : '') + '> <span>' + esc(text).replace(/(privacy policy|politique de confidentialité)/, '<a href="#privacy">$1</a>') + '</span></label>' + err + '</div>';
@@ -213,7 +257,7 @@ function formHTML(type, id, opts) {
   const btnLabel = type === 'newsletter' ? N.btn : F[def.submit];
   const ts = API_MODE && CFG.turnstileSiteKey ? '<div class="full" data-ts></div>' : '';
   if (opts.compact) {
-    const email = def.fields[0], consent = def.fields[2];
+    const email = def.fields[0], consent = def.fields.find(f => f.k === 'consent');
     return '<form class="nlf" id="' + id + '" data-type="' + type + '" novalidate>' +
       '<div class="row">' + fieldHTML(id, email, vals, true).replace('class="f"', 'class="f" style="flex:1;min-width:0"') + '<button class="btn btn-green" type="submit" data-label="' + esc(btnLabel) + '">' + esc(btnLabel) + '</button></div>' +
       fieldHTML(id, consent, vals) + ts + hp + '<input type="hidden" name="language" value="' + LANG + '">' +
@@ -282,17 +326,17 @@ const loadTurnstile = () => tsPromise || (tsPromise = new Promise((resolve, reje
 }));
 async function persistApi(type, v, form, mountedAt) {
   const base = { name: v.name, email: v.email, organization: orNull(v.organization), country: orNull(v.country), phone: orNull(v.phone), organizationType: CODE('orgTypes', v.orgType), message: orNull(v.message), consent: !!v.consent };
-  const payload = type === 'newsletter' ? { email: v.email, language: v.language === 'fr' ? 'fr' : 'en', consent: !!v.consent }
+  const payload = type === 'newsletter' ? { email: v.email, language: v.language === 'fr' ? 'fr' : 'en', frequency: v.frequency === 'weekly' ? 'weekly' : 'daily', consent: !!v.consent }
     : type === 'contact' ? Object.assign(base, { subject: CODE('subjects', v.subject) })
     : type === 'quote' ? Object.assign(base, { organizationType: undefined, offer: CODE('offers', v.offer), profile: CODE('profiles', v.profile), crop: orNull(v.crop), budget: CODE('budgets', v.budget), timing: CODE('timings', v.timing) })
     : Object.assign(base, { role: v.role, interest: CODE('interests', v.interest), scale: CODE('scales', v.scale), contactMethod: CODE('methods', v.method === '' || v.method == null ? '0' : v.method) });
-  payload.uiLanguage = LANG; payload.website = v.website || ''; payload.elapsedMs = Date.now() - mountedAt;
+  payload.uiLanguage = LANG; payload.website = v.website || ''; payload.elapsedMs = Date.now() - mountedAt; payload.ctx = visitContext();
   const tk = form.querySelector('[name="cf-turnstile-response"]'); if (tk && tk.value) payload.turnstileToken = tk.value;
   let res;
   try { res = await fetch(API_BASE + '/api/' + type, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), credentials: APP ? 'omit' : 'same-origin' }); }
   catch (e) { throw { code: 'unavailable' }; }
   let j = {}; try { j = await res.json(); } catch (e) { /* empty body */ }
-  if (res.ok) return j.status === 'duplicate' ? 'dup' : 'ok';
+  if (res.ok) return j.status === 'duplicate' ? 'dup' : j.status === 'pending' ? 'pending' : 'ok';
   throw { code: res.status === 429 ? 'rate_limited' : res.status === 422 ? 'invalid' : res.status === 403 ? 'challenge' : res.status >= 500 ? 'server' : 'rejected', fields: j.fields || null };
 }
 const EN_OPT = (key, idx) => (idx === '' || idx == null) ? null : (I18N.en.form[key][+idx] || null);
@@ -390,7 +434,7 @@ function bindForm(form, opts) {
       } else { restore(); fail(code); return; }
     }
     LAST_SENT[type] = Date.now();
-    done(res === 'dup' ? 'dup' : 'ok');
+    done(res === 'dup' ? 'dup' : res === 'pending' ? 'pending' : 'ok');
     function resetTs() { if (tsBox && window.turnstile) { try { window.turnstile.reset(tsBox); } catch (x) { /* widget gone */ } } }
     function restore() { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = esc(btn.dataset.label) + (opts.compact ? '' : ARROW); }
   });
@@ -405,6 +449,7 @@ function bindForm(form, opts) {
     let t, d;
     if (kind === 'pre') { t = F.preT; d = F.preD; }
     else if (kind === 'dup') { t = N.dupT; d = N.dupD; }
+    else if (kind === 'pending') { t = N.pendT; d = N.pendD; }
     else if (isNl) { t = N.okT; d = N.okD; }
     else { t = F[def.ok[0]]; d = F[def.ok[1]]; }
     const wrap = form.parentNode;
@@ -416,8 +461,7 @@ function bindForm(form, opts) {
     holder.innerHTML = resultHTML(kind === 'pre' ? 'pre' : 'ok', t, d, again);
     wrap.replaceChild(holder, form);
     const r = holder.querySelector('.result'); if (r) r.focus({ preventScroll: false });
-    if (kind === 'ok' && !isNl) FORM_STATE[id] = {};
-    if (kind === 'ok' && isNl) FORM_STATE[id] = {};
+    if (kind === 'ok' || kind === 'pending') FORM_STATE[id] = {};
     analytics.track(kind === 'pre' ? 'form_preview' : 'form_submitted', { form: type, result: kind });
     holder.addEventListener('click', ev => {
       if (ev.target.closest('[data-again],[data-edit]')) {

@@ -49,8 +49,9 @@
       "memory": 256
     },
     "api/newsletter.js": {
-      "maxDuration": 10,
-      "memory": 256
+      "maxDuration": 20,
+      "memory": 256,
+      "includeFiles": "site/data/insights.txt"
     },
     "api/unsubscribe.js": {
       "maxDuration": 10,
@@ -62,10 +63,26 @@
       "includeFiles": "{site/src/engine.cjs,site/src/i18n.js,site/src/i18n-v3.js,site/src/i18n-v4.js,site/src/i18n-v5.js,site/src/i18n-v7.js,site/data/kb.json,lib/report/fonts/*.ttf}"
     },
     "api/admin.js": {
-      "maxDuration": 15,
+      "maxDuration": 60,
+      "memory": 512,
+      "includeFiles": "site/data/insights.txt"
+    },
+    "api/cron.js": {
+      "maxDuration": 60,
+      "memory": 512,
+      "includeFiles": "site/data/insights.txt"
+    },
+    "api/event.js": {
+      "maxDuration": 10,
       "memory": 256
     }
   },
+  "crons": [
+    {
+      "path": "/api/cron",
+      "schedule": "0 5 * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

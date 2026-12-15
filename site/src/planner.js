@@ -492,9 +492,13 @@ function plannerRender(root, compact) {
   const out = $('[data-pout]', root);
   if (!out) return;
   let r;
-  try { r = AFEngine.plan(KB, plannerInput()); }
+  const input = plannerInput();
+  try { r = AFEngine.plan(KB, input); }
   catch (e) { out.innerHTML = '<p class="notice">' + esc(L().planner.engineError) + '</p>'; return; }
   PLAN.last = r;
+  const num = v => (typeof v === 'number' && isFinite(v) ? Math.round(v * 1000) / 1000 : undefined);
+  usage.plan({ crop: input.crop, product: input.product || null, mode: input.mode, area: num(input.area), capital: num(input.capital), currency: input.currency,
+    water: input.water || null, system: input.system || null, land: input.land || null, market: input.market || null, start: input.start }, r && r.state);
   out.innerHTML = plannerOutHTML(r, compact);
   $$('[data-ptips]', out).forEach(b => bindTips(b));
 }

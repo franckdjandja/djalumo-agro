@@ -204,3 +204,33 @@
   Object.assign(I18N.en.insights, { topics: 'Topics', browse: 'Browse by topic', topic: 'Topic', count: (n) => n + (n > 1 ? ' articles' : ' article') });
   Object.assign(I18N.fr.insights, { topics: 'Thèmes', browse: 'Parcourir par thème', topic: 'Thème', count: (n) => n + (n > 1 ? ' articles' : ' article') });
 })();
+
+
+/* ---------- Data platform, 15 December 2026: the newsletter is confirmed by email and really sent, each request keeps
+   where it came from, the Season Planner is counted anonymously, delivered PDF reports are kept. The privacy policy says so. ---------- */
+(function () {
+  const T = {
+    en: {
+      updated: 'Last updated 15 December 2026',
+      collect: ['What we collect', 'What you type into our forms, and a few facts about each request. For a message, a demo or a quote request: your name, email, organization, country, optional phone number and message, and for a quote the offer, your profile, crop, budget range and timing. For the newsletter: your email address, language and frequency, the date of your consent and of your confirmation, the newsletters sent to you and the links you open in them; an address that is not confirmed within 30 days is deleted. With each form we also record the country, region and city given by your connection (your network address itself is never stored), the type of device and browser, the page, and the site or campaign that brought you. The Season Planner runs in your browser; when you change a plan, its settings (crop, area, currency, water, start month) are counted anonymously, without any name, email or network address. If you ask for a PDF report, your name, email, optional phone number, profile, place, report language and the settings of your plan are sent so that the report can be prepared, reviewed by our team and emailed to you; the copy you receive is kept so that it can be sent again unchanged, and each download is recorded.'],
+      keep: ['How long we keep it', 'Messages, demo, quote and report requests, with the copy of each PDF report delivered, are kept for up to 24 months after the last exchange. A newsletter address that is not confirmed is deleted after 30 days; a confirmed address is kept until you unsubscribe, after which only the date and the reason are retained to honour your choice. The anonymous counts of the Season Planner contain no personal data.'],
+      session: ' To count the use of the Season Planner and to know how a request reached us, a random number and the first page of your visit are also kept in your browser for the current tab only, and erased when it closes.'
+    },
+    fr: {
+      updated: 'Dernière mise à jour le 15 décembre 2026',
+      collect: ['Ce que nous collectons', 'Ce que vous saisissez dans nos formulaires, et quelques éléments sur chaque demande. Pour un message, une démonstration ou une demande de devis : votre nom, votre adresse électronique, votre organisation, votre pays, votre numéro de téléphone facultatif et votre message, et pour un devis l’offre, votre profil, la culture, l’ordre de grandeur du budget et le calendrier. Pour la lettre d’information : votre adresse électronique, votre langue et la fréquence choisie, la date de votre consentement et celle de votre confirmation, les lettres qui vous sont envoyées et les liens que vous y ouvrez ; une adresse non confirmée sous 30 jours est effacée. Avec chaque formulaire, nous enregistrons aussi le pays, la région et la ville indiqués par votre connexion (votre adresse réseau elle-même n’est jamais conservée), le type d’appareil et de navigateur, la page, et le site ou la campagne qui vous a amené. Le Planificateur de saison fonctionne dans votre navigateur ; lorsque vous modifiez un plan, ses réglages (culture, surface, monnaie, eau, mois de départ) sont comptés de façon anonyme, sans nom, sans adresse électronique ni adresse réseau. Si vous demandez un rapport PDF, votre nom, votre adresse électronique, votre téléphone facultatif, votre profil, le lieu, la langue du rapport et les réglages de votre plan sont transmis pour que le rapport soit préparé, validé par notre équipe et envoyé par courrier électronique ; l’exemplaire que vous recevez est conservé pour pouvoir vous être renvoyé à l’identique, et chaque téléchargement est enregistré.'],
+      keep: ['Durée de conservation', 'Les messages et les demandes de démonstration, de devis et de rapport, avec l’exemplaire de chaque rapport PDF envoyé, sont conservés jusqu’à 24 mois après le dernier échange. Une adresse inscrite à la lettre d’information et non confirmée est effacée au bout de 30 jours ; une adresse confirmée est conservée jusqu’à votre désinscription, après laquelle seules la date et la raison sont gardées pour respecter votre choix. Les comptages anonymes du Planificateur de saison ne contiennent aucune donnée personnelle.'],
+      session: ' Pour compter l’usage du Planificateur de saison et savoir comment une demande nous est parvenue, un nombre aléatoire et la première page de votre visite sont aussi gardés dans votre navigateur, pour l’onglet en cours seulement, et effacés à sa fermeture.'
+    }
+  };
+  ['en', 'fr'].forEach((lang) => {
+    const o = T[lang], P = I18N[lang].privacy;
+    const body = P.body.map((b, i) => {
+      if (i === 1) return o.collect;
+      if (b[0] === o.keep[0]) return o.keep;
+      if (/^Cookies/.test(b[0])) return [b[0], b[1].replace(/\s*$/, '') + o.session];
+      return b;
+    });
+    I18N[lang].privacy = Object.assign({}, P, { updated: o.updated, body });
+  });
+})();
