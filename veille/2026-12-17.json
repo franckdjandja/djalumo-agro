@@ -1,0 +1,2441 @@
+{
+ "date": "2026-12-17",
+ "generatedAt": "2026-12-17T00:57:49.073Z",
+ "windowHours": 36,
+ "sources": [
+  {
+   "id": "gn-fr-cameroun",
+   "name": "Google Actualités, agriculture Cameroun",
+   "ok": true,
+   "found": 14,
+   "kept": 8
+  },
+  {
+   "id": "gn-fr-afrique",
+   "name": "Google Actualités, agro-industrie Afrique",
+   "ok": true,
+   "found": 6,
+   "kept": 5
+  },
+  {
+   "id": "gn-fr-technique",
+   "name": "Google Actualités, irrigation et serres en Afrique",
+   "ok": true,
+   "found": 15,
+   "kept": 8
+  },
+  {
+   "id": "gn-en-investment",
+   "name": "Google News, African agriculture investment",
+   "ok": true,
+   "found": 54,
+   "kept": 25
+  },
+  {
+   "id": "gn-en-agritech",
+   "name": "Google News, agritech Africa",
+   "ok": true,
+   "found": 5,
+   "kept": 3
+  },
+  {
+   "id": "gn-en-ai",
+   "name": "Google News, AI and data in African farming",
+   "ok": true,
+   "found": 56,
+   "kept": 24
+  },
+  {
+   "id": "gn-en-kenya",
+   "name": "Google News, Kenya agriculture",
+   "ok": true,
+   "found": 51,
+   "kept": 25
+  },
+  {
+   "id": "gn-en-rwanda",
+   "name": "Google News, Rwanda agriculture",
+   "ok": true,
+   "found": 37,
+   "kept": 22
+  },
+  {
+   "id": "gn-en-irrigation",
+   "name": "Google News, irrigation and greenhouses in Africa",
+   "ok": true,
+   "found": 39,
+   "kept": 20
+  },
+  {
+   "id": "gn-en-prices",
+   "name": "Google News, food prices Africa",
+   "ok": true,
+   "found": 42,
+   "kept": 20
+  },
+  {
+   "id": "gn-en-cameroon",
+   "name": "Google News, Cameroon agriculture",
+   "ok": true,
+   "found": 18,
+   "kept": 10
+  },
+  {
+   "id": "gn-en-institutions",
+   "name": "Google News, FAO, AfDB, IFAD and CGIAR in Africa",
+   "ok": true,
+   "found": 40,
+   "kept": 25
+  },
+  {
+   "id": "gn-fr-institutions",
+   "name": "Google Actualités, BAD, FAO et FIDA",
+   "ok": true,
+   "found": 34,
+   "kept": 12
+  },
+  {
+   "id": "gn-fr-ecofin",
+   "name": "Google Actualités, Agence Ecofin agro",
+   "ok": true,
+   "found": 13,
+   "kept": 3
+  },
+  {
+   "id": "gn-fr-opportunites",
+   "name": "Google Actualités, appels d'offres et appels à projets agricoles",
+   "ok": true,
+   "found": 0,
+   "kept": 0
+  },
+  {
+   "id": "gn-en-opportunities",
+   "name": "Google News, agriculture grants and calls for proposals in Africa",
+   "ok": true,
+   "found": 23,
+   "kept": 7
+  },
+  {
+   "id": "techcabal",
+   "name": "TechCabal",
+   "ok": true,
+   "found": 10,
+   "kept": 0
+  },
+  {
+   "id": "disrupt-africa",
+   "name": "Disrupt Africa",
+   "ok": true,
+   "found": 10,
+   "kept": 0
+  },
+  {
+   "id": "agfunder",
+   "name": "AgFunder News",
+   "ok": false,
+   "error": "HTTP 403"
+  },
+  {
+   "id": "howwemadeit",
+   "name": "How We Made It In Africa",
+   "ok": true,
+   "found": 20,
+   "kept": 0
+  },
+  {
+   "id": "iita",
+   "name": "IITA",
+   "ok": true,
+   "found": 1,
+   "kept": 0
+  },
+  {
+   "id": "investir-cameroun",
+   "name": "Investir au Cameroun, agriculture",
+   "ok": true,
+   "found": 10,
+   "kept": 0
+  },
+  {
+   "id": "newtimes",
+   "name": "The New Times, Rwanda",
+   "ok": true,
+   "found": 0,
+   "kept": 0
+  }
+ ],
+ "count": 156,
+ "opportunities": 6,
+ "items": [
+  {
+   "title": "Puratos opens cocoa post-harvest Centre in Cameroon",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSndIVkhrZVFQY1dheGRGcFotQWY0WFFGc1lUM3JyMndHX0ZGdkZCN0Mzc25RVF9nZV8wVmg0cGRxQy04V1J1Vm1YdHJDWVZpZG1JdExMWXh5NHA1MURlX2phSE1RVm51WVQtUGdTWDdqd0tmMFNIMWg4RGg2ODBtdg?oc=5",
+   "publisher": "Milling Middle East & Africa",
+   "publisherUrl": "https://millingmea.com",
+   "published": "2026-12-16T12:52:56.000Z",
+   "summary": "Puratos opens cocoa post-harvest Centre in Cameroon &nbsp;&nbsp; Milling Middle East & Africa",
+   "lang": "en",
+   "source": "gn-en-cameroon",
+   "kind": "news",
+   "regions": [
+    "CM",
+    "AF"
+   ],
+   "score": 9
+  },
+  {
+   "title": "Eco-friendly innovation offers hope to western Kenya maize farmers battling Striga weed",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNS0IwbUcyaXR6TFFHTnBRWjgyazFOQ1pndG15ZUpVZldUTS1seXphSm1qNzhpVVozR1I1a0xTOW1OaGVSUDhNYUE1UnR6SEd0a283b2Q3dC1YQlljbkUtdnJnbTlfcHJRLXNXa2VFVlNLOTRHWTJYTU5sT3hiWVNmc0lWSy1QVGNTeDhBUGt2ZGk1U2ZCTm0tNDJTZzhhWVdZOGR4MUZKTVBoM3BldmV4cVg3ZXRrQWhLNGhRMQ?oc=5",
+   "publisher": "Farmers Review Africa",
+   "publisherUrl": "https://farmersreviewafrica.com",
+   "published": "2026-12-16T09:00:56.000Z",
+   "summary": "Eco-friendly innovation offers hope to western Kenya maize farmers battling Striga weed &nbsp;&nbsp; Farmers Review Africa",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "KE",
+    "AF"
+   ],
+   "score": 9
+  },
+  {
+   "title": "Cotton farmers can plant retained seed after Agriculture Minister Willie Aucamp brokers deal",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPUEJ4WE5UMlhDUlYxNXZrbm1QQlZOS1d5Q00xb1hJTjdZS1ByMFlMQ3VhRnJCbWNRSUV4ZjhtV2dPUGVRd0xwZ0pueXZrUTJ1SlhUeUMwSU1rUEFWaXBvMTZYa2NkdGpnVGFaYUxyWTh6eTA3aGZ1TmFDaG9LczNBVWwteXBPeEZuTlZLLUl6RzRmN3FiUW1xdzVnWk9DS2hiWlExQ0I3OTRHbUNqYmE1MjNzNkRNRU1WT2U4U0hNZEhvSHZvU1RudU81RDUwU1VF?oc=5",
+   "publisher": "African Farming",
+   "publisherUrl": "https://www.africanfarming.com",
+   "published": "2026-12-16T10:00:00.000Z",
+   "summary": "Cotton farmers can plant retained seed after Agriculture Minister Willie Aucamp brokers deal &nbsp;&nbsp; African Farming",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 8
+  },
+  {
+   "title": "Mozambique farmers turn to climate-smart technology and improved seeds as El Niño threatens harvests",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcTlaYVdfLWpQSFJBZnBjeEVNb3JrbGpYcFF4UE1QcXY4c1V0Wm13bGFSSjV6ZWJWelE1SGhGc3ZuQWtCdVZpZl9YR2xPRzFrTUFSV3U5S3dtMHVpblNKV1d2SDdLYnVhYWl5NEloWnlrTEhSUWxydVlmTmQtM29GN1g3aXBjVWxBY213NjJTelZFaDhRa3V6MlV0WW94ZXB6TzNQOHBxaUhiam9DOUxkcUVOTFBBbHNHOTdnV0ZWblJFc21QZG5BZtIBzgFBVV95cUxOVlIxWFV4LThTWFd5dkZicVB2a2xlQ1pMeGpidjd3M255S1U1S3NDcFRlNFFYTHQ5YlZRVDk3Qlpaa0ZRV2U2QjhGc20yYjdoYV9jM3VqZ1lsQlRDNjliVmFpUTRNZ2RCSXg1ODkxY2gxUmk1SmNVb2FHbkZjM2F0NHZBS1JJSzlXS2ZXcGt3cVJTTTJUR0VXdDFpZW5YTHd0Q0tHcUl1OUpCUnZ5aU5HX3RodG9SUDhnS1c2alRPUmcyYktqT3ZGT1VjVHNwQQ?oc=5",
+   "publisher": "Africanews",
+   "publisherUrl": "https://www.africanews.com",
+   "published": "2026-12-16T14:33:19.000Z",
+   "summary": "Mozambique farmers turn to climate-smart technology and improved seeds as El Niño threatens harvests &nbsp;&nbsp; Africanews",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 7
+  },
+  {
+   "title": "IFAD–VCDP distributes agricultural equipment to 600 Ebonyi farmers",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdkhIOTNTVGcydlcxdEo0WllYTmExMzhrQTd1dXZnd0RfcDBqb2lRVWw5REU3MFZoeEhYemJ2QW92dktpNW1xeE1QbE5GQ083RXZ1XzREYlhvM0ROMG5qaWtJZDNMbC1FN3ZJc1hXZGZJY050enkxei1IMHBEdzB1SUtGMURGTzV6ZURGZ1AyWnVVZ2pn?oc=5",
+   "publisher": "Peoples Gazette Nigeria",
+   "publisherUrl": "https://gazettengr.com",
+   "published": "2026-12-16T13:34:27.000Z",
+   "summary": "IFAD–VCDP distributes agricultural equipment to 600 Ebonyi farmers &nbsp;&nbsp; Peoples Gazette Nigeria",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 7
+  },
+  {
+   "title": "World Bank Names Agribusiness a Priority for Investment and Jobs in Cameroon",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOV2dfMEZuRU1wQjNydHFJRmdSVnV0dkNVUW9TMVhfNmdTbGUyZmVjeVhBbDhJYmFmTmhCT0h0Q3FyOHB2aHdZMHhoLWhnOUlSeUJnTzFKQUNsRXlnSnZqZ29FS1Y2SFQ5SVRKalFic0JOamZ1djJQckRDR0Q1OTE2M01hZUNpbXBfQlV1MzhRVUkwdGdrWGpxdEZzbkhMck9mNTNUSGFHOFh3MmV4cjBnWjUyakx4b29hYXRvQnRsT3pRa2F2TGppQjhDMF9tSXc?oc=5",
+   "publisher": "Business in Cameroon",
+   "publisherUrl": "https://www.businessincameroon.com",
+   "published": "2026-12-16T13:02:49.000Z",
+   "summary": "World Bank Names Agribusiness a Priority for Investment and Jobs in Cameroon &nbsp;&nbsp; Business in Cameroon",
+   "lang": "en",
+   "source": "gn-en-cameroon",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 7
+  },
+  {
+   "title": "FAO targets women farmers, climate resilience in new five-year Uganda agriculture programme",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOcU9LWmxjaGNnUVNNWU1vN21xRDRQMzZRQlBoSlc2T0NRYy1DX0VGb0xPcHRmdDl4OHRNbEI3eTFLQXZFU1Fvd2xMV0tabmpZQUgxOFhrcjhOYnlaMmxhbHF3SEhuaTlwa1dwemJJSUpRa2p1bHZFcDdKZElZMFk1dnY2LWZqVWQyRnUzR1Z6SGh0dVU1V3JOM0NnTFVBeFRqNEttV2dBN0NEY1Q5bjFBcEpQTE1JYmsyOWFGaU1pcGFSeGpMLXdhTWdybVU2ajNoOUY2Zlc2dDktbXBkUlE?oc=5",
+   "publisher": "PML Daily",
+   "publisherUrl": "https://pmldaily.com",
+   "published": "2026-12-16T07:58:25.000Z",
+   "summary": "FAO targets women farmers, climate resilience in new five-year Uganda agriculture programme &nbsp;&nbsp; PML Daily",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 7
+  },
+  {
+   "title": "Kenya commemorates the International Year of the Woman Farmer 2026",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNmZtSHlGX2pTVWZKM0tnVlQ3R0dLei1IM0NtdG5NU2JGU2FLQk81RkxwUzZuYUplUU81dmZqallKbDZpVF9sWU5FUHRYLXVENlFVYlNvLVBZYUdBay1LbVhsM3c0RlE5TUhWTHRxN0puQmJzX2RpZ3JVM01CY2tleFZZRGhjRDIxUVdoX09QNGE0S1Jwekt4STRB?oc=5",
+   "publisher": "CGIAR",
+   "publisherUrl": "https://www.cgiar.org",
+   "published": "2026-12-15T14:47:13.000Z",
+   "summary": "Kenya commemorates the International Year of the Woman Farmer 2026 &nbsp;&nbsp; CGIAR",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 7
+  },
+  {
+   "title": "Le Nigeria investit 15 millions d'euros dans un pôle agro-industriel pour soutenir la filière tomate",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNNlRUU2R6Sm5qM244WlNPNzBsQlZWbFlqaEItWEVYMG91S1QzMjEzdUpTZnlkUndHcDNuQUJ0VWRBZUo5TEptbF9BV0R4by1xRVFGTzBIXzF4ZnloejVjYzNHbmZMdFJnTC03VHpDME9sWU1OR29xWHVNUTUwOU1WYWU1SzRtV0xZQ25CRU5OREpiVktCYWVaRmEweUY3ek92TlRUTGpfTXpnNUc0Q3ZpU19ndlA1ZmxvQ2tZYjJaU0VraElVMkxiUTdnbTZVNzNITC1XbjlPWFFycGZJUnF5TzFjRnpKMzRUTTBJ?oc=5",
+   "publisher": "La Tribune",
+   "publisherUrl": "https://www.latribune.fr",
+   "published": "2026-12-15T14:21:39.000Z",
+   "summary": "Le Nigeria investit 15 millions d'euros dans un pôle agro-industriel pour soutenir la filière tomate &nbsp;&nbsp; La Tribune",
+   "lang": "fr",
+   "source": "gn-fr-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 7
+  },
+  {
+   "title": "Agriculture : à Lébamba, la FAO mesure l’impact de son appui aux producteurs",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUVRVV1FHdWowN09jYTVuemxlLXBLVy1RTEdlYzllRU5sZi1ycTVra0RvWHBUOV8xZ0VzNlpFMmZlVzRJOHQ4dE1JYV91bXdHSXdlYmRPWlFTTTVyUVNyem1JZVdZT3h4cjRaeGw2ZmxRUkh0SVg3OXMwMEFsU0hFTEp5T2RLeGNVVXc1LVhaRGNUaEE1OHBhdkFMMXF2NVlVVUE?oc=5",
+   "publisher": "Gabon Mail Infos",
+   "publisherUrl": "https://gabonmailinfos.com",
+   "published": "2026-12-15T13:10:36.000Z",
+   "summary": "Agriculture : à Lébamba, la FAO mesure l’impact de son appui aux producteurs &nbsp;&nbsp; Gabon Mail Infos",
+   "lang": "fr",
+   "source": "gn-fr-institutions",
+   "kind": "news",
+   "regions": [
+    "CEMAC"
+   ],
+   "score": 7
+  },
+  {
+   "title": "Finding the Missing Link in Kenya’s Dairy Goat Industry",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRDFWQ2lFdE81RGttVzhJVXRFLUpUR2RtUkVkV3BZMy11NHpYc1JiV3ZiYkxmRV9wS3NEQl9peFFodE5yc2ZPZVB4R3IyOVpFTUdocjJFdkNEcWVNNWNTc2VmMjdnM1ZKNUpweHpFaGxVa1RFUm94WVFxSjF3bUVyRDF2Z0pQX3Rrd2FMSWxuNUZBdEhUNUd3MQ?oc=5",
+   "publisher": "Kilimo News",
+   "publisherUrl": "https://kilimonews.co.ke",
+   "published": "2026-12-16T17:22:50.000Z",
+   "summary": "Finding the Missing Link in Kenya’s Dairy Goat Industry &nbsp;&nbsp; Kilimo News",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 6
+  },
+  {
+   "title": "For Rwanda, Minerals Sector May Overtake Agriculture Production Within Eight Years",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSFduRjNnLWFBTkRhZ2F5MHZ6TWFuei1wMUtZUi1fSHAydFR3MUs0Ri05TEhaTlNOZ1kzS1kyeWU4VlJ5TUlvRE1jc2ZINzFCbUlaa0dRSjZoeFVVZURKaFNCcm55Z1Q2dWpiWlF0NzR4bTRwRWpld3Z5MzdEUkhWT2pGRVh0NUpvdjhmbnh2M0pfZGtPSHJaNnBFejNtcjlRWGt4Rk9weHVXdFdYUTVJTXhlYw?oc=5",
+   "publisher": "KT PRESS -",
+   "publisherUrl": "https://www.ktpress.rw",
+   "published": "2026-12-16T15:03:02.000Z",
+   "summary": "For Rwanda, Minerals Sector May Overtake Agriculture Production Within Eight Years &nbsp;&nbsp; KT PRESS -",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 6
+  },
+  {
+   "title": "Weiwei Irrigation Scheme transforms livelihoods in West Pokot",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaGh2MmVKcWZENmZxcTJvSEYxRDBqcjhqSmRTMlhzeW9jR2d5amlHVTVYQXE3WTI3X0l3SDV5ZGc1TlZNSmFOM3Y1ZHl4MmFPQUJ1TWltWG4xWmw0dlFUT2Q2Tlp4Ukw2ekxMUGFJOHBsWG5EZ1ctR2dIT1BJX19xS1UxbW9ZbGxDNjVERVA4M3lqcVBP?oc=5",
+   "publisher": "Kenya News Agency",
+   "publisherUrl": "https://www.kenyanews.go.ke",
+   "published": "2026-12-16T14:26:46.000Z",
+   "summary": "Weiwei Irrigation Scheme transforms livelihoods in West Pokot &nbsp;&nbsp; Kenya News Agency",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 6
+  },
+  {
+   "title": "Growing Sales, Tight Cash Flow: Understanding Invoice Financing in Kenya’s Agricultural Trade",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMmg3RG5DMmlscmF2bTRPRzQ1VUJmUEFHRnl5X1NOTllEVmx0UTVlYmNsZE9kcEdfdlQ4S3V5RllPU1Z4cGZqR3VKa2FQeWpxdXNlOWk2WXZQUkdjb0xGTkozNmlXRTR2azU3RTFpM3RsR2tCNTVweEQ2eFc5QllXM2ZTblMtWW8wQjNYay1uQ0U1Tk1HU0hZazhjMmdiYjA4SHU2Tm82SFBUMGNWRnZSSjU3OFJHQjJ0ZV9B?oc=5",
+   "publisher": "The Kenyan Wallstreet",
+   "publisherUrl": "https://kenyanwallstreet.com",
+   "published": "2026-12-16T13:46:52.000Z",
+   "summary": "Growing Sales, Tight Cash Flow: Understanding Invoice Financing in Kenya’s Agricultural Trade &nbsp;&nbsp; The Kenyan Wallstreet",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 6
+  },
+  {
+   "title": "Counties urged to prioritise farmers’ profits over higher yields",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNckJMWFByU0VEX1BlWGFhU1BKcUYtVnlqWkpwWFVlV2tmRmdqRndfYUw0bV95eWJrN0R1RDBDUjBWVllFVG1QRUxaLWdRaFZvelh6Tkw2cEIwSDVaQ2RaNG1jVk1PMEVHSnhnemV2bWpOWkdIdlctT3pYektOOThuZENISDZxSG0xMkFrSDQzRkRscy1RUU9F?oc=5",
+   "publisher": "Kenya News Agency",
+   "publisherUrl": "https://www.kenyanews.go.ke",
+   "published": "2026-12-16T13:26:28.000Z",
+   "summary": "Counties urged to prioritise farmers’ profits over higher yields &nbsp;&nbsp; Kenya News Agency",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 6
+  },
+  {
+   "title": "Prime Minister discusses food security and new agricultural project with IFAD",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbHlPYkdKRlRUckJsd2RGanJzX1pKR2RQNTJfXzBnbzYzYnY0Tmh5RVFxZFlLclRHTU15eGxoRGpJUmc1aXdkOUVYMXJxQks1X2dtX0ZZUGRtSlN3NDB4NTBlcE1oMWEySGI0UzRuSjQ5MXk4eEdtOHU1MTU5N2FCQlNRU2MyVjZpaDZxTVBLOEE2clNoLVlpRDMtclJxelRvbzJFODFVQ3RUNnpXV2gxSFl0eld1UjBQUXJEN3ZYZkpVM2JJaHR3?oc=5",
+   "publisher": "وكالة سوا الإخبارية",
+   "publisherUrl": "https://palsawa.com",
+   "published": "2026-12-16T09:54:00.000Z",
+   "summary": "Prime Minister discusses food security and new agricultural project with IFAD &nbsp;&nbsp; وكالة سوا الإخبارية",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [],
+   "score": 6
+  },
+  {
+   "title": "MSC Strengthens Coffee Export Links Between Rwanda and Global Markets",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNdjUxUVc2Rmo2MTdnU19iNEtTcDlOSW5vclU0ZFk3OGczdGtiYXY1NlJHY0RNWXBqajdOSF9GR1ZIUVItaHhSYmY2MVdfYXdKYUp4Tnl6Ni15b2hSVlQyTU9UTzdPYWcxQk9MbXpSUVp2ck5IMWNpbkVOamNVRVpWS1hNWFMxVS1Ld255RkNwNmR0S2NRSVQ2WmF1QXRWb3VGajlmUEEtbHpOSkVtaGdLZm5Na2t4YkpFTWRUSQ?oc=5",
+   "publisher": "MSC",
+   "publisherUrl": "https://www.msc.com",
+   "published": "2026-12-16T09:40:13.000Z",
+   "summary": "MSC Strengthens Coffee Export Links Between Rwanda and Global Markets &nbsp;&nbsp; MSC",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 6
+  },
+  {
+   "title": "Rwanda : un marché de gros pour réduire les pertes agricoles et créer jusqu’à 1000 emplois",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQZURUc0JLeUZCbUlzMnhJbkF6NWYxQTZ0U3lGV2I0NVJObkoxb0szWjdNbG1LRUFMN2FuOWRWQ0NVZ2I2LTNzSEpmVTQzclpudi1sV0RKRktJVHNTanhjbXhyY1liMG5FejloaUVDeEpRbXpKb0NMLTYyYXMyRjA0dGdVN3QyUEZGT3ZwVjJoVVdvdE5sMHpxTU5pYXdSdW1nNGRacVFORXBYaXU1dm9GbU0tLXlHMk9lVV9ENkVGLVI2amtMczUxOU5CeXdDWTRnR3FKOGM1bw?oc=5",
+   "publisher": "AGENCE ECOFIN",
+   "publisherUrl": "https://www.agenceecofin.com",
+   "published": "2026-12-16T08:17:00.000Z",
+   "summary": "Rwanda : un marché de gros pour réduire les pertes agricoles et créer jusqu’à 1000 emplois &nbsp;&nbsp; AGENCE ECOFIN",
+   "lang": "fr",
+   "source": "gn-fr-ecofin",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 6
+  },
+  {
+   "title": "GAFSP, Government of Canada, IFAD and CRDB Bank unlock US$21 million to expand private-sector finance for Tanzania's farmers",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOUGpITVJMQ1NrcU9wa3FOMnFyRlZEZDdRaFF4cW5UZHNSQU1oM1BKb3l1YmxkN0RlLTNSTVB4TDVGbWRnMXA5eFNlS08wX09zRzl2Wi13MEJGdV9xQWhPZFZHM09aWU5WSHY3RGh4dWc2ZGxucDZUWno0YkViOEZjT0l0OXRva0V1ekxVSHB2UWh6QnpOLWFTWGppNHlHeFIxX2ZkZG9JbjcwV3J1YUctWlVjYlJCZ2VJZjZZMlJDUl9URzUxM1FiaEtja1kzRnlxS2V2T043UlhKNWxkaG9EZEFjOTdYcldE?oc=5",
+   "publisher": "IFAD",
+   "publisherUrl": "https://www.ifad.org",
+   "published": "2026-12-15T18:29:28.000Z",
+   "summary": "GAFSP, Government of Canada, IFAD and CRDB Bank unlock US$21 million to expand private-sector finance for Tanzania's farmers &nbsp;&nbsp; IFAD",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 6
+  },
+  {
+   "title": "Improving Rice Cultivation in Kenya",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBqQXhMMlhrdjVyejNHUUNYZE92d3R0Vm1CMk82RDhfemo4VXRjeHU0aVR4S21obmR1d1ZBdl9GUFBOWjZZV3lSXzZOcGdpTjU2ME5DTWVtbjRWNFoxX2o3ZTNR?oc=5",
+   "publisher": "The Borgen Project",
+   "publisherUrl": "https://borgenproject.org",
+   "published": "2026-12-15T15:30:51.000Z",
+   "summary": "Improving Rice Cultivation in Kenya &nbsp;&nbsp; The Borgen Project",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 6
+  },
+  {
+   "title": "Egypt, Algeria Explore Agricultural Investment and Food Security Cooperation",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVm1iS2Ztb3RwUzZicWRGWTQ5Z05jN3JGdTgyTHU2UjJaNEM2ejQ1N0JRajMxZlV2VVh6T1lzRjc5bVlfWmlZb1NxZWxzOEZWQk1QNmdZUmF0M3NlNXhYZjA4QmdsYlJ6SmM5TzY5ZHVpcWxqU3h3Zlk3aEhIOUlldVJTMXBVRlVKTVc4QmdmdDZnbVI5ZGtLcWZXMGh2WFpHVHFGYS1uTENZa2xfTjVr?oc=5",
+   "publisher": "DNE Africa",
+   "publisherUrl": "https://africa.dailynewsegypt.com",
+   "published": "2026-12-16T23:19:54.000Z",
+   "summary": "Egypt, Algeria Explore Agricultural Investment and Food Security Cooperation &nbsp;&nbsp; DNE Africa",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Cameroun-Namibie : vers une relance de la coopération économique",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQXNjR2lmemo4dVpMM1Fud3JXUnVlSndTYjJHWjBjUFFVTWdLYS1FRDJCQmNteGRXeXNxUmd2TzlBdS0xR2FzS0R6WjdyRXE1ejBkd00tMmFMaTJsQU1SektIeExDV3h4ZTZFOVpJMWhnbGJGZjExUlh3VVRQdEQ2RVBlQ2QyOG4zal9zQzdwamVZZTFLeGc?oc=5",
+   "publisher": "Alwihda Info",
+   "publisherUrl": "https://www.alwihdainfo.com",
+   "published": "2026-12-16T23:02:06.000Z",
+   "summary": "Cameroun-Namibie : vers une relance de la coopération économique &nbsp;&nbsp; Alwihda Info",
+   "lang": "fr",
+   "source": "gn-fr-cameroun",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "“Make Cameroon better than you found it”: Bishop Challenges Catholic University Graduates to Become Problem-Solvers",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPRzRFMy03ZkpITzN3Ri1ZTThGZEpYclB3VUZJZm9Bcml0VEE4N2hhcDU4RnZQdWNYVEVRam12dUpOc0dVWVZkeW51VVpZMHZiZ1RubGNhRm5Ob1E2N0JJRUZMeDJ1RW9WeWFLY1duUUNlZVJzX3JzMEl6Rnd0MloxZnZUQV8yV29oUVVUaUEwSzFmemViTHB3T3M4b2Q4bkdubTFRYWZjaHJTMDNsRHctcHI5NkluRWlXemJqS0MyXzhSNEQ5Q2pYbG53NXRlLVBHVjZPSkhncjJKWWRjRzdBS05lb9IB6AFBVV95cUxQcEZSU2ozQXd3ME10Z2VvRWlpRmlHaE1qLTJKd3F5ZjZNZnMySFBsamwzcmlkZndZbkJ6S1ZqOW4tT09MQ0Mwa0F4VFJQUmU1bjJwSUtsVGZGNzRHNHVSNDRya0czQzRhQUZyWEVNZzhCTkpPY19PRzBubWhJaVJOb1ZCamV5cHdVaDZNd2RyeWRjMmdkLTEzd2Z1R1pRS3VYY0dQaUlUbmlTblFoelJ6X3dQbHRNOENCZ1JkOVpab0plSERTVlRXLUhaUjBMOEJFcDJhdGwzbE01aXdfY3hMTnBScmNiSGo5?oc=5",
+   "publisher": "ACI Africa",
+   "publisherUrl": "https://www.aciafrica.org",
+   "published": "2026-12-16T21:44:30.000Z",
+   "summary": "“Make Cameroon better than you found it”: Bishop Challenges Catholic University Graduates to Become Problem-Solvers &nbsp;&nbsp; ACI Africa",
+   "lang": "en",
+   "source": "gn-en-cameroon",
+   "kind": "news",
+   "regions": [
+    "CM",
+    "AF"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Digital payments for young African farmers: Beyond the harvest",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObEx4Vy1KRmJJWXc3TnFDbENyS1RRcTgwMkh2T0U3YXg0TGZhTTNMMHphX2VVbnZwczlrSV9CSUd0ekE4MlJfcUtFQ3RVV01zc3Y0Qm9RVkcwNnV2ckhjR01aNnhic0xobjdEZHYtM3ZGcTNDeTRhU2R4UFptRlByOTZPemxzcFFjRHhSeEZKdEx5RnkxM3ZIUk1DRllrQnEzS1RZOElLNWstOHlpV0NnWg?oc=5",
+   "publisher": "World Bank Blogs",
+   "publisherUrl": "https://blogs.worldbank.org",
+   "published": "2026-12-16T20:31:37.000Z",
+   "summary": "Digital payments for young African farmers: Beyond the harvest &nbsp;&nbsp; World Bank Blogs",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Agriculture : le Fida et le Sénégal font le bilan annuel de leurs projets communs",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWkZhOEdCQk9ISXlvb1F4cDFBaVg1WWpobTRZcTR5dE5reEZtUFdJTlRycGI3dWkxUDFnNW9CVlY3LU1Pb0lHdXp6djFnbGN0aWdSRnpEbnNMdVk3LUpQRnRDQlJBT2RpUWs2NHRrOGZSUHBhZ2FNQ25DTzFDbTRfVUtEa2VseVk0ZV9UZ3N5NDB0VlBOT1lMYXpZaFpwR09uZkpTOUlMalFFdWdCc3JwTGtoamw?oc=5",
+   "publisher": "Leral.net",
+   "publisherUrl": "https://www.leral.net",
+   "published": "2026-12-16T19:59:00.000Z",
+   "summary": "Agriculture : le Fida et le Sénégal font le bilan annuel de leurs projets communs &nbsp;&nbsp; Leral.net",
+   "lang": "fr",
+   "source": "gn-fr-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Cameroon’s Finance Ministry Finds 13 State-Owned Companies Effectively Bankrupt",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxONlp6OUlKRzg0UG01TkFJZnZMd3NiTWF6cDN0WE95eUg3dTRWNmM1SVRoa2VsR0lsbm5ONTdnMXVFOTduT2FrLXpMVHNuSXhOZndtZHJEUnRlYXBiV3l4WkMzRXVSU1R2SnZYakpuV0RPTlRvbnJwbThZOV85RnQ4MmRIeDJuSVcxNVBWVllZbFdWTHdIZ1FmR2VTTldsdGN4MVhSTE1DYnk1eUZpRFlvN2Zqc3lUZWIzdlYzR3FyYTYyYjJ4NXY1MC14bko0cVVPMkV5eVhoT0x5bG8?oc=5",
+   "publisher": "Business in Cameroon",
+   "publisherUrl": "https://www.businessincameroon.com",
+   "published": "2026-12-16T14:23:10.000Z",
+   "summary": "Cameroon’s Finance Ministry Finds 13 State-Owned Companies Effectively Bankrupt &nbsp;&nbsp; Business in Cameroon",
+   "lang": "en",
+   "source": "gn-en-cameroon",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Cameroun : Sino G-Stones prévoit une centrale hydroélectrique de 270 MW pour exploiter le fer de Grand-Zambi",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZXhIZzdTMGRLRVRsVE5pSE1XcTFTRTZ3ajBYUXdpRl9BQTAtcGduQ2Iwd3FyWVd5cmtaTGVwR3VjS2R5MmJKbkhnX0lSd0ZmSGdaWnZYMmpvOE1UZFN1OUF6TklwOTcteHVXSnhXR0FycGNaM2x5Yjh0Y0FhR1RpT3pwMlQzUzVRc1drLV94UHJhRENJUVpIUXRRb21WOWQ4UllUYzFNYWdnQng3VUl2dWdaX3ZkWTU1RWoydzJpMlNKY2thVEpuRmJ1YTdkb0k?oc=5",
+   "publisher": "Cameroun Actuel",
+   "publisherUrl": "https://camerounactuel.com",
+   "published": "2026-12-16T13:54:46.000Z",
+   "summary": "Cameroun : Sino G-Stones prévoit une centrale hydroélectrique de 270 MW pour exploiter le fer de Grand-Zambi &nbsp;&nbsp; Cameroun Actuel",
+   "lang": "fr",
+   "source": "gn-fr-cameroun",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Foire internationale de Maroua: Une vitrine pour la région",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb0tSakV5OE9sUzVOaGR5QXg0bEhjTF9LVUp4T1p6YkdWOTd2R0JPakZtLUFpdjQ1bDRJZG1UR3o5S01ZV1FoY240RXJLeUNrMFVpb1ZXd3N0MEU4V1JyaHZLTDY4aWlfYURrRUJOU2UySWFuMDVueW5Fa3VBWFltRFdFcmlGMkQtU29qV3VleDU4Sm9NRXB1RV9rc0JIYy0zU2tkcTdqUVU4SXRoSThBa3BiQnF5dE0?oc=5",
+   "publisher": "Cameroon-Tribune",
+   "publisherUrl": "https://www.cameroon-tribune.cm",
+   "published": "2026-12-16T12:45:00.000Z",
+   "summary": "Foire internationale de Maroua: Une vitrine pour la région &nbsp;&nbsp; Cameroon-Tribune",
+   "lang": "fr",
+   "source": "gn-fr-cameroun",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Gov’t, FAO Launch USD 150M Programme to Strengthen Uganda’s Agriculture Sector",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYk1OZXBuaFZoYkJZZ1JOT3k5SUJFOU9YeFZLc014MTVQeFYyenhSN05acktNV1lWRzRqSzNoLVJUUFZoMDJyT0NGY3VkSXM3djZEOVpYTnU4cVpvRy10V2hZV01sTmJlUDE4M0M3RnZocjlFREkxTElsaWlfZU03aUR4TEZ2ZjEwYm40bjZubURZd0NDZWszc2VRbkR0bjR5NGhz?oc=5",
+   "publisher": "ChimpReports",
+   "publisherUrl": "https://chimpreports.com",
+   "published": "2026-12-16T12:00:59.000Z",
+   "summary": "Gov’t, FAO Launch USD 150M Programme to Strengthen Uganda’s Agriculture Sector &nbsp;&nbsp; ChimpReports",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Cameroon - Tropical, Humid, Rainforest",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE83WkNpVExjYU0ybEtSZlAwYW8ycDVVOHpZbW5mWFUwYWpqbzg2V3J3RWUxenVFVE9GNVBUeWFpQUtfTmsyb1QzUDJhVm11VHJOQk1RdmotR2ZtOUhGTkE?oc=5",
+   "publisher": "Britannica",
+   "publisherUrl": "https://www.britannica.com",
+   "published": "2026-12-16T09:52:12.000Z",
+   "summary": "Cameroon - Tropical, Humid, Rainforest &nbsp;&nbsp; Britannica",
+   "lang": "en",
+   "source": "gn-en-cameroon",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Cameroun : malgré une campagne difficile, la Sodecoton investit 6,5 milliards FCFA sur fonds propres dans ses usines",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPYnlQQnFDT3QxTW95d1Z5VnVzaUFvMUVLLUFLSDF0Sm1odjVKb2FMNndlQk9ielpQOUVyc2V0bXNKVE4yYTlObkV5LVRWTW1Qd2t4ekVDcDRzeGgwQVRRNi1YeS12M0dsZGlDTGdHZjZoZ3JyWndhYVNZR0FVUmpFUklMNGk5ZVJyLXpRUEdwVDNZS1R0WjI4SnRmOWFlWmRhanBfRWFHN01yY0s5N1FjMm55VU1ZTGxaaHlFNHBEQ3FqWU1GWGlMb3FZWDJPZw?oc=5",
+   "publisher": "EcoMatin",
+   "publisherUrl": "https://ecomatin.net",
+   "published": "2026-12-16T09:32:56.000Z",
+   "summary": "Cameroun : malgré une campagne difficile, la Sodecoton investit 6,5 milliards FCFA sur fonds propres dans ses usines &nbsp;&nbsp; EcoMatin",
+   "lang": "fr",
+   "source": "gn-fr-cameroun",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "FAO’s US$150m plan puts Uganda’s farmers to the test",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNUDlMNTJ2WHZudVI2alVhN0E0YXRsYk12Q09iWnlXUkMzdFc3RjZMZ1Rwc2lleTZjQlZwcGQ4cV9ZRVJZaWo5WUZ3TXdmYkZfSWRHcU5ZbVdYMU9ZRDFDTmNLZ3lCcUNiMmVEeDJ0WklzNjhXVGt1TXBRUXZZWkhlX0Q1dlhxQzA?oc=5",
+   "publisher": "The Independent Uganda",
+   "publisherUrl": "https://www.independent.co.ug",
+   "published": "2026-12-16T09:20:42.000Z",
+   "summary": "FAO’s US$150m plan puts Uganda’s farmers to the test &nbsp;&nbsp; The Independent Uganda",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Tanzania launches $21 million agricultural finance programme to expand lending to smallholder farmers",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNeXJzQURrNGZ0eGJKN09yYVNic1haVmpRaHF3WVhieW9qY1NLWTYxc2dvUjNCdHVzS29Nd1RSVmVxMnUxTkNxeWRSYkFyXy1sZlZhajRQV1JsUFVYWXlXbUlqQ05hblVjR3JYdGNrYmFiOU9zTU1STmdCWk1jeC1PNEljYUpxUTlQaFp5WUNHNnY5a0lHRi0zRjAxeHFveWJBcTdmSzdBY29oWDQyV1VzSXlDRFpYYlFnUlJVUlQwV0pOMkdhTkdTUWZGcFhpckdiWjVhS0R4WXk?oc=5",
+   "publisher": "Africa Sustainability Matters",
+   "publisherUrl": "https://africasustainabilitymatters.com",
+   "published": "2026-12-16T08:29:06.000Z",
+   "summary": "Tanzania launches $21 million agricultural finance programme to expand lending to smallholder farmers &nbsp;&nbsp; Africa Sustainability Matters",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Polémique « 40 % de l’Ouest » : Quand les chiffres d’Alain Foka se heurtent aux statistiques officielles du Cameroun",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYy1xbFo2aFNqc3ZRUXY2RWVlRnFfT0c5bUUyTktPVnFJa2pwLXY5ei1LWmhZaTVadGRXMHhkOTlxVWZFRldFTFlTZmxhdmZtS21hN1pHNDRJOXZfSzRxbGtFNl9pYnhaNFBPSVkydF9Tb09kMnJmcGJJTWhGc095SGR4YTZJRG1fLU9PbWphV2hWdFc4LWs2TlpKSklJanUxQW1LUlhpUG8?oc=5",
+   "publisher": "Saimondy",
+   "publisherUrl": "https://www.saimondy.com",
+   "published": "2026-12-16T07:43:10.000Z",
+   "summary": "Polémique « 40 % de l’Ouest » : Quand les chiffres d’Alain Foka se heurtent aux statistiques officielles du Cameroun &nbsp;&nbsp; Saimondy",
+   "lang": "fr",
+   "source": "gn-fr-cameroun",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Extensive livestock farming and the Málaga goat as a means of fire prevention and improving biodiversity: Presentation of the International Year of Rangelands and Pastoralists 2026",
+   "link": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxOcHBIOWVpZDhaZi1YeFFqblBZcGRHQTloaW56bG8zaE9RbWh1bkwxa0ktaXEyVm9vTHo4MDR1TU9NYUNCeHJ6XzUzVEV0b1c0YVpLYnN2VmJVMUhFSzJaYkgyVFZrTmRrcENsYnpUblAzM2xEUHp2dUJza0l6VURGM0xpc2RWWkkzbDdodXJyc242WlctTlhIX3JHLUtBNnFJS09jenFsTEdsUUVZOG96YndVLXgyY0V3UUxmeXBmTkFhZGpjWEFsUnppOFA2Q0tSRk5Keldsd0xCa3kyV25VSDdFaW1KajllRHc1N1R3cEQ0bWdIdG1PTE95bXR5NFRKcS01dFVzOC1fQ0Z2RFpKZEg1bkxoSElpczdDUUI0VFlRSWhkNzBWcWxlaXhoRUoxZ1diYzI5aWVFMVZwLXh1MHNHRG91TXdFLWlHSmc5Z3JWRXZBbEJuaHhaYTJLT0dHNGRKRFFoRmZYckU?oc=5",
+   "publisher": "Food and Agriculture Organization",
+   "publisherUrl": "https://www.fao.org",
+   "published": "2026-12-16T06:44:54.000Z",
+   "summary": "Extensive livestock farming and the Málaga goat as a means of fire prevention and improving biodiversity: Presentation of the International Year of Rangelands and Pastoralists 2026 &nbsp;&nbsp; Food and Agriculture Organization",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [],
+   "score": 5
+  },
+  {
+   "title": "Governors’ Agriculture Caucus Elects New Leadership to Drive Food Security Agenda",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMVNnemhHYjd5X1VmUWtITkJTeU9OZ0Q0YTRRdzlsX2N1d3l5NHc0RHZpaVlXeDM1MVBwRk83RU9YLUlkMUlqVEZlRnRYXzNRQkhQUHBmSFB2bnQyTmp2b3h3QTRKWUZqR1pKSmZJeDAzOXFURUpwakN2Wm9xZTlCQS1EajY1SGoyRi01SkJPT0FTZnFockptdzdFNTBmWTB1NG5MUmtlWjNUUQ?oc=5",
+   "publisher": "Capital FM Africa",
+   "publisherUrl": "https://capitalfm.africa",
+   "published": "2026-12-16T06:42:03.000Z",
+   "summary": "Governors’ Agriculture Caucus Elects New Leadership to Drive Food Security Agenda &nbsp;&nbsp; Capital FM Africa",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Mécanisation agricole durable",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQU1BTT2dDR1FwaUprOU5IaWE0LWQxNlJGZ1h4U2ZhRWhaNExIUzZzbGtlOS1pT3FEV1Fpdncyb19JUWZFUmhUYWNlekpwRDhwb0llQXAyVXJGdDhleGNQdmhjTG1yeXlybklDT0k3LTJFMk1XUncxSGVQSkh5WDhGSFBTX19qd2ZHTlFNaWxaZXdGcm5wamsxMUNRaE5TU3d4UTdfU3lKUno?oc=5",
+   "publisher": "Food and Agriculture Organization",
+   "publisherUrl": "https://www.fao.org",
+   "published": "2026-12-16T04:15:35.000Z",
+   "summary": "Mécanisation agricole durable &nbsp;&nbsp; Food and Agriculture Organization",
+   "lang": "fr",
+   "source": "gn-fr-technique",
+   "kind": "news",
+   "regions": [],
+   "score": 5
+  },
+  {
+   "title": "How did the Bamileke contribute to Cameroon’s economic development?",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcFdUUmtGSlllZXUtVTdGb0VjWmhBOVlNZTdvVmswcjBzdWVIRkJqXzhKS2ttaUozVHNQbFQ0SEJ5NlhVWmZxcjBLaHZhbF9DRGZmeE1OSjlwd2lYTUxUTUc5WlkxbTI0SHVyNGRncFN4QVZuOVc3ZTlZNGxxWGZRZG5CZjJTV3RSbXo3UGdWdVluV1pRMHUxalJ5b0M1YTQ?oc=5",
+   "publisher": "Britannica",
+   "publisherUrl": "https://www.britannica.com",
+   "published": "2026-12-16T01:06:59.000Z",
+   "summary": "How did the Bamileke contribute to Cameroon’s economic development? &nbsp;&nbsp; Britannica",
+   "lang": "en",
+   "source": "gn-en-cameroon",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Absolute’s INERA begins commercial sales of biologicals in Kenya",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNLTF0bm1JZkZTXzJTWjJVSGZjRTNjMUdRRU04ZGg2dldKVGhYMm5HblBKV1diLWhqWDZUOF9LSkZZbGZudUZsb1Vxa2NoNS1fU1F3a0pGX3Q5eFdwOWplc1ptVXJLOWk4LWZMZnBUYmJjWUNTNGdRVDRiV2FOYmdhTTFLQVJoV1JPeDFzZ1YzVnljNUg4bTE2MWwyUHlwdGxHWHRaT1I5R0w3M1FOdHNFOXlB?oc=5",
+   "publisher": "AgroSpectrum India",
+   "publisherUrl": "https://agrospectrumindia.com",
+   "published": "2026-12-15T22:05:34.000Z",
+   "summary": "Absolute’s INERA begins commercial sales of biologicals in Kenya &nbsp;&nbsp; AgroSpectrum India",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Parijat Industries wins ASSOCHAM Excellence in Crop Protection Award at 4th AGRITECH Summit 2026",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1l5YWV4bkJsMjBDemctcWFudWZDX1BYVUIxb1ZzMTJzSnhRRXlKckxReFlzWmhRbmxuUG4xRVlXN0duRlRyYXdwemhibUVaOFY0dEFwOU44WVp5SmNIbGVlRVdNa0t1bGRvZ3VXUjVRR2VJYURrNzVLUFVtOXlMVVVOSUlDeXlDa1l0Y25iTHdoMktiZkZSY0hLclNYNlNoQllmRWNERWNTcnpIR04wR2FOVlRmeHo0eHZ6MTdEZVFjTWNtVjluTU4tNEwwWlhBazJpcE5mVlpiWUdnaWc?oc=5",
+   "publisher": "AgroSpectrum India",
+   "publisherUrl": "https://agrospectrumindia.com",
+   "published": "2026-12-15T20:57:08.000Z",
+   "summary": "Parijat Industries wins ASSOCHAM Excellence in Crop Protection Award at 4th AGRITECH Summit 2026 &nbsp;&nbsp; AgroSpectrum India",
+   "lang": "en",
+   "source": "gn-en-agritech",
+   "kind": "news",
+   "regions": [],
+   "score": 5
+  },
+  {
+   "title": "Cameroun : la Sodecoton affiche 18,6 milliards de FCFA de pertes en 2025",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWnM0UVhSNmcwbV9PUzR0SzFzVlpaMHFSUmpnMWJDMmRqckh0REE3VWExQTJtRHFhUndpbEVXM3RJRndkay1ickdUckJ2d0NNNUZFRTdYc0VINmRTVDZrQWtYNHp4R2hZSHJzVGJTdmozVDhTc0xSSURqR2wxWU5SaDBCUkZGLVlxT0VrNEFhNzFIcDlRNTZtcHE4RExVaUNHcFVUYTRxeFMtWGZOdXp4WjJ3?oc=5",
+   "publisher": "Financial Afrik",
+   "publisherUrl": "https://www.financialafrik.com",
+   "published": "2026-12-15T20:39:17.000Z",
+   "summary": "Cameroun : la Sodecoton affiche 18,6 milliards de FCFA de pertes en 2025 &nbsp;&nbsp; Financial Afrik",
+   "lang": "fr",
+   "source": "gn-fr-cameroun",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Novia Industries and Opalm Invest CFA 122 Billion to Reduce Cameroon’s Reliance on Imports",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZ0JidkdRVUtmanFua1Q1dXBwT0FZNXJKUWlvalhnc1Zfak1QdU9yY0t3OTVVNEVaZUY3SUZFVEFJeXRjbmJkd0p2b2hWN0xDcnFrUHFma2xqMEc1VzBwMW0tc0ZJd0F2NURMdDVDY2NCVnNlTHlheGRxbms1MVlwQkFNcTFFaXVtRVRFRkh6ZWVwcEd2dE04cTRkUUtiSmR0T0s4aUJzVm9MclRVb2tZTWRtbjEtMVVQUTJJeFBuOWdBenZMYzBSWW01MXZ0Q0hPSm8xbFYxeTh6Y3hLUFZBclF3?oc=5",
+   "publisher": "Business in Cameroon",
+   "publisherUrl": "https://www.businessincameroon.com",
+   "published": "2026-12-15T18:22:17.000Z",
+   "summary": "Novia Industries and Opalm Invest CFA 122 Billion to Reduce Cameroon’s Reliance on Imports &nbsp;&nbsp; Business in Cameroon",
+   "lang": "en",
+   "source": "gn-en-cameroon",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Agro-industrie : après l'Ouganda, l'italien GKSD explore des pistes d'investissement au Gabon",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNRXpqQ0pySm1icTVoWTJ3aDEtUnJMWWlPbE00YVlhT0puX3RaRWV5SkRYNzJka2U1ZDRuV1U3NWhBUzF2NkYtd2htaE1URjFBZUhmR2FDdG9vNGd6QTJSRHFMdUlOazRqZXlrejRwZzZmdWoweGFhREZ0QjRFM3hQWWQtZWxaUzFUOXE5NWNvZkR3c05jZDJPT2JVTFVZOWgyXzJsSFNHMWJvWFNRUDM5V0d5MkdGOU1td00tb01nNUZhS2J0eUNVeXMtcXdnRzVuZmx6QUtn?oc=5",
+   "publisher": "AGENCE ECOFIN",
+   "publisherUrl": "https://www.agenceecofin.com",
+   "published": "2026-12-15T16:47:00.000Z",
+   "summary": "Agro-industrie : après l'Ouganda, l'italien GKSD explore des pistes d'investissement au Gabon &nbsp;&nbsp; AGENCE ECOFIN",
+   "lang": "fr",
+   "source": "gn-fr-afrique",
+   "kind": "news",
+   "regions": [
+    "CEMAC",
+    "AF"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Motos électriques : Spiro lance une unité d’assemblage de 468 millions FCFA à Douala, 50 engins montés par jour",
+   "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNRUZTWUdoeHlPa3REUGZrZ1ozcURiWm9vbmFqalNhZjZSVnI4X2ZUMXFOWUVnV3pjQnZ0Y21wOFRoaEh5WnN0VWlNSGZKMGMtV1pyQ0ZNV2NYTnA3b2EwYUdFR0QzQzRES1FGMlpIYmZuMHJaLVR2UkVlSW00SV9UdUJpVWFEN2E3R0t4ZzdOcXQyOGtPSGY3eHJVUzA4d05ySE5oVHBKY1lLN2tJMURoRWFZSGp1WWRiakFYUEJrZVI0by1iODJmYTlaODM5WERsV1BMbWVCQmFyM056c0lFVTRFWXJjNmdGbDVzcWJXeWptTW1Ed1l1UUZNck9kYnVl?oc=5",
+   "publisher": "Investir au Cameroun",
+   "publisherUrl": "https://www.investiraucameroun.com",
+   "published": "2026-12-15T15:15:00.000Z",
+   "summary": "Motos électriques : Spiro lance une unité d’assemblage de 468 millions FCFA à Douala, 50 engins montés par jour &nbsp;&nbsp; Investir au Cameroun",
+   "lang": "fr",
+   "source": "gn-fr-cameroun",
+   "kind": "news",
+   "regions": [
+    "CM"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Le Vietnam et le Malawi s'orientent vers la signature d'un protocole d'accord (MoU) sur l'agriculture et l'irrigation.",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOM0FGR1c0UTZ0cWdNeS1hV1V3cm5FeXBaTWZzb1psUWFnbVExQ3o1bDRuZkpDcVZORWY3bEZiTXJYRF9KbHZhcllGTDFTamI3N1o0bzNZNTRjYkVTc3JjNXE4ZFllZ2RfdkczZXNxcmF1SzdrSHl6bGE1RURucHNnRlhGeTBpejRTTEthU2Nn?oc=5",
+   "publisher": "Vietnam.vn",
+   "publisherUrl": "https://www.vietnam.vn",
+   "published": "2026-12-15T14:42:20.000Z",
+   "summary": "Le Vietnam et le Malawi s'orientent vers la signature d'un protocole d'accord (MoU) sur l'agriculture et l'irrigation. &nbsp;&nbsp; Vietnam.vn",
+   "lang": "fr",
+   "source": "gn-fr-technique",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 5
+  },
+  {
+   "title": "Harvest to Market: Govt bets on value addition to put more money in farmers’ pockets",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNT2RhQ214Q01hQzdCaWRET2hhd3FJQ3FDN1AxN2JYV3J1ZzBGUFd0RmRMRWxlazdiVXh1TWpmVkNfTHNEVC1ZSlVEZUx5UHdvZzRnc3RPb1NFQnB3ZUhsN2hVYklrZ1lLcU9vN0hudnp1LUFMakN1b3RKNUxRTExJZGJEbEJ2eEg1MnI5c1VTVTN6ZjRrbHZkWnZ0MXFqU2RvMzNMRkl2Wks?oc=5",
+   "publisher": "KBC Digital",
+   "publisherUrl": "https://www.kbc.co.ke",
+   "published": "2026-12-16T20:53:55.000Z",
+   "summary": "Harvest to Market: Govt bets on value addition to put more money in farmers’ pockets &nbsp;&nbsp; KBC Digital",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [],
+   "score": 4
+  },
+  {
+   "title": "Five die after eating anthrax-contaminated hippo meat in Kenya",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWkF1aE9lZ0piNFhvTnZjWUpmczJVYXNWbnk4NmRPVkxhMlVkX0JFMVQ1ZXdpdDFoNlJmVU81VFdxWWtXcUIxRHhmSVhhR3YwUk1KTENobDR5NnplRzlXZ0tUdEFlbjVHM3JFZHI0Y1V1YTdZNmdPeko2ZHMyOEZVSWFmMU94bVh5aXlsTmt5RXFtbU9yMlhR0gGrAUFVX3lxTE4yVUlIWVl0TXczaXRWMTlGaldUZHl6cHQ1QThucHgwelQ3dmFFWnBfbHU5OTVXcW9yeGduUTU1XzJHNjQ2QnBuTEpvZzBsY09VbDJJMVo4WUE2ZEo4NzkxZms0UXY5anNOSVhHRDlKUFNaMVRMQ1J5S2VIOGZLdEZOenBXS0pVRWQ4QXlyZU5RVnd1WmpSTVVhUXFmOTZSYURldjVpdmZjeno0SQ?oc=5",
+   "publisher": "KWCH",
+   "publisherUrl": "https://www.kwch.com",
+   "published": "2026-12-16T19:49:00.000Z",
+   "summary": "Five die after eating anthrax-contaminated hippo meat in Kenya &nbsp;&nbsp; KWCH",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 4
+  },
+  {
+   "title": "NALDA seeks CGIAR’s partnership on research-driven agricultural development",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZVZ0Tldrb3AtY3E3ZWhfekFiTEkzajIzYVBYTFpWdzRrOVBxa1dqWjB5RlMzbWVxWWpmR084VGZwQXN3VnAxQUJ6NmtoTkFjUmtvMFZDTEItM29sdjRoRXV6M25GMklwMG9XOEp1WXcteFhWeUwxcWNud3JTa2UyWGtKNnhJSGw3S2FTaEZJOVJiNDhrU3FRZTVBVjVodDFndVFzWkt3cjbSAa4BQVVfeXFMUElCS3hXaXZMRmpEMkwyMkJJd1BEaDI3c3V2SGwxQlM5bEItRG9KaGpub1ZZRWcwOG1qYVFGaUc4TkdKcFNoNS1jOGU2eTlyb2JKbVYtcWdpbU9adFJkejdzUENRbEptV1FWRHhNeXhEU2NBd3JfSVM4RFVkdDRVc21Zb2NBalY1cUdFM212Sjkxd1c5ejRyUm8wbzBEaWVVaVdXcnFaeEQ1LUNsM2JR?oc=5",
+   "publisher": "The Nation Newspaper",
+   "publisherUrl": "https://thenationonlineng.net",
+   "published": "2026-12-16T19:35:33.000Z",
+   "summary": "NALDA seeks CGIAR’s partnership on research-driven agricultural development &nbsp;&nbsp; The Nation Newspaper",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [],
+   "score": 4
+  },
+  {
+   "title": "India-Kenya Ties Hit New Heights in 2026",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE45UXVOeDVEVTdRQ0x5NTJ3ZXpDOHpmVHhnRHhsSWtSUmx2bFgzb0NNalNIWFBtSmE0SUVpblpUSXdzUnROR1ZSLThtOFIyVWFTeUhsQXVxS2I1WElTbElja2ZJWGZ0akNlamE5aUtKQQ?oc=5",
+   "publisher": "Mwanzo TV",
+   "publisherUrl": "https://mwanzotv.com",
+   "published": "2026-12-16T17:51:34.000Z",
+   "summary": "India-Kenya Ties Hit New Heights in 2026 &nbsp;&nbsp; Mwanzo TV",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Five Die In Kenya After Eating Anthrax-Infected Hippo Meat",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOOTZud2ozUGJGcVpVZHN5UDAydTZRMndUUTRZSFhyR3JudWJSbHR1MFhxaFZ2Q0FaNHp5cWxmdlVCRmktbnZMQWNPQUd6enUzZkpkMy02a3NjOFpRMVYtWFNHLVR3NWYwMC1MaTU1cjJieG5mZzhTWERfc0lPNVVsX1BGemlYbFBJcGc?oc=5",
+   "publisher": "TVC News",
+   "publisherUrl": "https://www.tvcnews.tv",
+   "published": "2026-12-16T15:50:00.000Z",
+   "summary": "Five Die In Kenya After Eating Anthrax-Infected Hippo Meat &nbsp;&nbsp; TVC News",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Resilience remained agriculture’s greatest asset in 2026",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbUxCVGtVRjByek8zVGc3ZUc3UmFBaTR6ZWNkRl8wNGxoVmNibXJYX1g5VGxPb2l2aExkTHVsM3pqZFl6Y1NRQ3JqWk5NdkhEYWROb2wtS3VselJOZ0pBRVJ1R0VfOXM3MlA5MFY3QjVrUEFjZFR1cHp3Si1sZXNRODl5MktHTlpNTVpEelNzMGdzSTY1aFRibU5yN1d3Ujg?oc=5",
+   "publisher": "African Farming",
+   "publisherUrl": "https://www.africanfarming.com",
+   "published": "2026-12-16T15:00:00.000Z",
+   "summary": "Resilience remained agriculture’s greatest asset in 2026 &nbsp;&nbsp; African Farming",
+   "lang": "en",
+   "source": "gn-en-opportunities",
+   "kind": "opportunity",
+   "regions": [
+    "AF"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Rwanda-Bituntu Bridge Restores Connectivity as Bwongyera Residents Decry Development Gaps",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYi1GdVFyaFN4X1ZZaEZFa0piMmZXYk56NC05TV9xVWFtaGtvbUxnZklXN2ptdFFKdzlfZ3lQMVlmLXJzdXFKdnlhRFR1LThYMHc1UmtSTDBNUFhXUDNkMXd0bl92RDFzZ2JreTdMcHRHYk42aEZRZkZPS25lNUpIclFRQkdmc0lra3IwOWpNXzhKZ0M2QnlaZU5vbjRfckpKYWloc29FUEkwYVFFeUVxeEhGaC1nbUt6dmh1bm05RzRNZ9IBygFBVV95cUxQQUdzcjMtMlB3QTRVZzZqM1FNMDlwejBlSms2Z0RYZ1YwMHFVZVB4c3NaemczdEQxTWhVd0VQSHJTbV9rQVl4MnhncHFyOGxjZHpubHdQa0Y0Z0pycmc1Ti1wcHRTT2VWLVlQX05reHdNQ0dLSFhHd0lGd2o0M0t1dzZQQVhDOGxLLVRkcFp0eUR5MTlhOEV3Yy0zcjQxZFZmMzVFMnJqbnBUM2p5dUZjWmdacldrcXZ3SF9OajlNeFlSaE1PYUpTNVRB?oc=5",
+   "publisher": "Nilepost",
+   "publisherUrl": "https://nilepost.co.ug",
+   "published": "2026-12-16T14:47:50.000Z",
+   "summary": "Rwanda-Bituntu Bridge Restores Connectivity as Bwongyera Residents Decry Development Gaps &nbsp;&nbsp; Nilepost",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "What We Learned Building Kenya’s First Locally Domiciled ETF",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPYms2b3c4SEFOdE5fOFNiWlJtTkJpYklYV0ZLakdxSXB3T1VZc0VLaHVndXBIb1BDQ0FSbUc3QVd4ZmVYMm1oQzBkeXVtMjVzQ0x2bHdwTTlxd19wQ1hFYW1CeVBaX2VUazFDdGJjTUhHc2hQYVlkSjgtMHMwWm9ISUVKcTVSNjlNNHVWRkRpcUNZMW5UMVVnXw?oc=5",
+   "publisher": "The Kenyan Wallstreet",
+   "publisherUrl": "https://kenyanwallstreet.com",
+   "published": "2026-12-16T14:41:22.000Z",
+   "summary": "What We Learned Building Kenya’s First Locally Domiciled ETF &nbsp;&nbsp; The Kenyan Wallstreet",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 4
+  },
+  {
+   "title": "FIDA : 80% des producteurs bénéficiaires adoptent des pratiques agricoles améliorées selon la directrice pays",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVGtEMmFzTlRlOG1KOHpyMHk4NXh3eDBlVDZnVzhyejNWdGw2Tk80d0Q1MmlNZzQ1b1BXTWIzWExlaVBvT05zYk5NakFPd3dSZ2c2eDNOdnB0ZmNBM3U2VHVZR3BZbnBRMFJUX1dKYkdVblZ4Rk50X3h0cnh3T0ZhN2ZpdURoN28zUU9sT1BjbTZzVVFmOUZ4R0NWa0RYYXdtU1NUelB6endjUVBOaXY0a2ZKbEl3aGpCRWJtT1U1VmhiemNlbU81WFJjOEpWcU9RNjZpdjRiS1E?oc=5",
+   "publisher": "Leral.net",
+   "publisherUrl": "https://www.leral.net",
+   "published": "2026-12-16T14:03:00.000Z",
+   "summary": "FIDA : 80% des producteurs bénéficiaires adoptent des pratiques agricoles améliorées selon la directrice pays &nbsp;&nbsp; Leral.net",
+   "lang": "fr",
+   "source": "gn-fr-institutions",
+   "kind": "news",
+   "regions": [],
+   "score": 4
+  },
+  {
+   "title": "Ten sectors with the largest share of Rwanda’s GDP",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOc29vTWVraHVYcno1RFRINUctN1pOSk1LdHVIdGFZNVJLU0w3TUItQnFUaHVERnhnZDI1WGZLRHZTbGZJWDUyZUFBZWNPTmlLM1k3M3EyN3BhSHY5ZFRTWkJDVE1YZlRyNlJsY08wX2NUNmI1bjRZRWU2UUlKbHR3OHJFQVRtc0dtb1VUTEp1NA?oc=5",
+   "publisher": "igihe",
+   "publisherUrl": "https://en.igihe.com",
+   "published": "2026-12-16T13:33:27.000Z",
+   "summary": "Ten sectors with the largest share of Rwanda’s GDP &nbsp;&nbsp; igihe",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "At least 5 dead in Kenya after hundreds eat hippo meat infected with anthrax",
+   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1Tc3FLNW1kNnYwRXd2eG5RZmNCNUJJcjZxemRoNDN3N2pKcmUzRHVBQ2w0VzdtUkoyX2FNUWJ2WWk4MllFaXpvTg?oc=5",
+   "publisher": "Dawn",
+   "publisherUrl": "https://www.dawn.com",
+   "published": "2026-12-16T12:05:48.000Z",
+   "summary": "At least 5 dead in Kenya after hundreds eat hippo meat infected with anthrax &nbsp;&nbsp; Dawn",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Kenya : les minoteries renforcent leurs capacités face à la croissance des importations de blé",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQYXpUZ3BUdnZQaFVQNFV6S2t0UDBrWEhWN1FQN1NETW01ZUZwWDZMTW1FYnZva0hYWWNWWFRnNzFHYnVNXzBoYW42anF6cU9Wckx4RGNUQzhDeWNNSG1qYmsxT2lsQ2d1bkFfaFhTNUtTRUhZZGUyOHVZS3NOYnhIaGROdFExaWh2ZU5NcGtQTkpSSXRQdGk2RTlXby05MFl4VjlZYVVuQXpqMGsxaXhnM2RNT3NSNlpJc1lCT0p3WnplNnFOVHA3bE5PemctRzlxd0o4UXVxaUxnUDVjWnVLY3dqYw?oc=5",
+   "publisher": "AGENCE ECOFIN",
+   "publisherUrl": "https://www.agenceecofin.com",
+   "published": "2026-12-16T09:07:00.000Z",
+   "summary": "Kenya : les minoteries renforcent leurs capacités face à la croissance des importations de blé &nbsp;&nbsp; AGENCE ECOFIN",
+   "lang": "fr",
+   "source": "gn-fr-ecofin",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Kagame hits back at EU over sanctions on Rwanda’s new mining minister",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZmJoWXlDTkpBR05rMUh0VnhyVS1VdXRueGl0cWRGUTZnNnBra1EzQmpEUTlBeGdQZ1NtWTRyaTNHaGVKS2RxMDlvcXB0dWYzRy1vUk1kOGJfMnZ6WjQ5TnlVeEJBSFFTT1hvdkdMUUpjZER1SWc1VlFlRGEwSVVFQTVXc3RPelRqQ1NROWJoZ3F4Tm5jLXFyeEZR?oc=5",
+   "publisher": "Capital FM Africa",
+   "publisherUrl": "https://capitalfm.africa",
+   "published": "2026-12-16T07:56:19.000Z",
+   "summary": "Kagame hits back at EU over sanctions on Rwanda’s new mining minister &nbsp;&nbsp; Capital FM Africa",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW",
+    "AF"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Rwanda’s Economy Grows 8.6% in Q3 as Mining, Trade Drive Expansion",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcXUtTTRUUGJpS2k0aUxxdUtlWVlvUGFWX0l0NXR0TkN3eGlFRm5CYVB4NlgzTC0yWVZhbGR6a0FZb3lzbmIxVWVvTnRITDA5RVZrTHh4T2NDY2xDcUdibF9Kb01DaWtaUVlqMWQxWkFlSWxWdmdVYWZDNF83QUFmcVB1eXBKTS1XWEZjV2w1ZFVVazg?oc=5",
+   "publisher": "ChimpReports",
+   "publisherUrl": "https://chimpreports.com",
+   "published": "2026-12-16T06:52:25.000Z",
+   "summary": "Rwanda’s Economy Grows 8.6% in Q3 as Mining, Trade Drive Expansion &nbsp;&nbsp; ChimpReports",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Assessing meaningful community participation in climate change resilience: a case of green gicumbi project beneficiaries in Gicumbi District, Rwanda",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JZ0JZenJXR2NST2JjS0VwWlNva1FndVRSY1lpX3ZHaFUwVXlVbkJJNEczRjFoc1JYblVHN0NiXzJhbXpocnRubkFHT3Q5d1hHSlh1a2NBYnNhWERxYWV3?oc=5",
+   "publisher": "Nature",
+   "publisherUrl": "https://www.nature.com",
+   "published": "2026-12-16T05:38:59.000Z",
+   "summary": "Assessing meaningful community participation in climate change resilience: a case of green gicumbi project beneficiaries in Gicumbi District, Rwanda &nbsp;&nbsp; Nature",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Through my lens: Rwanda’s global footprint in 2026",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPUWJibnVpZ1BaTUU4Sm1GMnZybTc4TUZPbWhkOHdUNmZBbWpyWV9TMW1NcFFDLVVBWjJDZWFiZUF5Z2ZJTmlkVmtmZ2E3QXhqU0ZVSzl1T3RDeHpnN3hhVkZWQmFad2xDTXZJLTFKMHFzNjVLWWt4TWFIdGhQb0p0b0F0TWxrVE9sa29sNHJB?oc=5",
+   "publisher": "igihe",
+   "publisherUrl": "https://en.igihe.com",
+   "published": "2026-12-16T05:28:11.000Z",
+   "summary": "Through my lens: Rwanda’s global footprint in 2026 &nbsp;&nbsp; igihe",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Ruto seeks stronger Kenya-Israel partnership following leadership change",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQ0RlbXU3NXhseGx5RjY1SThySUlSSmRwSkduSHpBeW1IRXI0dmJqVFhNVjdlQ2dKcWNDNi01RnA1NXFVSHNscXV3dElxbzF5TWlGdEI0Zmk1LWY3cjNGaFhsaldQTGJXaWRNY2l1ZmhkLWtZQTM0eUhvdmwxaFhMX1Q4Q2NYdW9FeTFGc3ZBNU5JWkdWZHJhOG5B?oc=5",
+   "publisher": "Sifa FM Kenya",
+   "publisherUrl": "https://sifafm.co.ke",
+   "published": "2026-12-16T04:44:17.000Z",
+   "summary": "Ruto seeks stronger Kenya-Israel partnership following leadership change &nbsp;&nbsp; Sifa FM Kenya",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Osteomyelitis affected 28% of surgical cases in rural Rwanda",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQcWNoR2N0OUZJVEZxektXNWY1cGdBYUtKa05ib2gwbnBfaEpGWGNyQ1NBY2NDOHNjWFBtZDFnRUM1WUJJWHY3bTVVYnI1Y1NVR3dXeFNyWXBOaVpaMVAzS3VyS1lKbkJyMENuRXpnbFpIakNuZzFadndLek4yRV80VF81M2tHZGg0V1lXcA?oc=5",
+   "publisher": "Bioengineer.org",
+   "publisherUrl": "https://bioengineer.org",
+   "published": "2026-12-15T22:47:04.000Z",
+   "summary": "Osteomyelitis affected 28% of surgical cases in rural Rwanda &nbsp;&nbsp; Bioengineer.org",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Kindiki: Mt. Kenya keenly interested in supporting Ruto’s election",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNN0dYT0gxMGx1OHZnLXdQSlRIeVkwM0NhUGtwVmJkOUMwUXB4WXpoSWVQYVQxT0hGejFRLVFGTHA5WHVtZFd2T3BRQW5pYW1aWVA4OUVQU0xQdUxIVC1tWTJ4WDF2LVBXR2s1bUJnTGxoWXRJd0VkYnhhaGUxeWFKS1lNMm96eVRvUVI0aDUtMA?oc=5",
+   "publisher": "KBC Digital",
+   "publisherUrl": "https://www.kbc.co.ke",
+   "published": "2026-12-15T18:26:46.000Z",
+   "summary": "Kindiki: Mt. Kenya keenly interested in supporting Ruto’s election &nbsp;&nbsp; KBC Digital",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Mugo shines as Kenya records mixed results at PFL Africa Finals in Rwanda",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdUJnR1BxQXZCM05NR2t5UnRXN3R6dDFYTlN4NnU1a3kxSXBhQldfVnZvU0JkS1VEYXNhMEltVm4wRnpHVTQ3M3hpTDdmY1h4N2R3ZFdmOUhEeUNNTk0zQi1hM2l6bTV3Ri1jTnBPb3FrMlZBLXNJTkpUSXNZaFBfSmdpRFZSZEs0SUc4X1ZhczlURUdkVEtIaEo2QkFyMXJJ?oc=5",
+   "publisher": "Capital FM Africa",
+   "publisherUrl": "https://capitalfm.africa",
+   "published": "2026-12-15T18:26:09.000Z",
+   "summary": "Mugo shines as Kenya records mixed results at PFL Africa Finals in Rwanda &nbsp;&nbsp; Capital FM Africa",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW",
+    "KE",
+    "AF"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Rwanda's economy grows 8.6% in third quarter of 2026",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQbEt4QWdvM3NVWUlIZjk4VlFFeUpSbWEtWFotMi0yQktYMzhhSFVWMTRYX0x5MHhyTjVrZmVMSjFWOXNyY2NGLVFHWnlQNmlOT2d6Zmk3a2VLc19QSVhCQ0NtcFliUVZZVFNnOFd2c1pRSklxb0xidEl0UkFUbEJVWTJwV01jcGJEVEhMX1F6akE?oc=5",
+   "publisher": "igihe",
+   "publisherUrl": "https://en.igihe.com",
+   "published": "2026-12-15T17:36:20.000Z",
+   "summary": "Rwanda's economy grows 8.6% in third quarter of 2026 &nbsp;&nbsp; igihe",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Rwanda’s Economy Grows by 8.6% i 3rd Quarter n",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1aNWJBNVdpY29PS3FSdC1CRkxENHRXZ2ZDOTBUV2tOa1hxR3U0NXV5Nk5UamY5SkNGNDgzYVVHdnpkclJxYzU5X0M0eXF6b0ZMLXpIaGhyTE9abHU4QkRfQVFmbFd5Y1RXaHR0VDZfQXREeDJsZnlNdDh3eGZjczQ?oc=5",
+   "publisher": "Taarifa Rwanda",
+   "publisherUrl": "https://taarifa.rw",
+   "published": "2026-12-15T17:27:51.000Z",
+   "summary": "Rwanda’s Economy Grows by 8.6% i 3rd Quarter n &nbsp;&nbsp; Taarifa Rwanda",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Rwanda’s economy grows by 8.6% in third quarter of 2026",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVE12X2xYMm1vZThMdFhZaHhUQ2FkYWo4TzJRcU9KWTVfejBBY1NDaGU5WWx1WVF4TDFGSE9iUGc2dlcwOXRPTlo2UE42Znh0M2Fsd29ZVEs5alo3THI3bmFTa2pRVVAwdTFUVUJOX3VMaGtlZG5CcFZUNjhDa0JmaHFVSQ?oc=5",
+   "publisher": "Umunota.com",
+   "publisherUrl": "https://umunota.com",
+   "published": "2026-12-15T17:27:14.000Z",
+   "summary": "Rwanda’s economy grows by 8.6% in third quarter of 2026 &nbsp;&nbsp; Umunota.com",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Rwanda Bets on Mental Fitness to Drive National Development – CHINA AFRICA NEWS",
+   "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1CYWNJMlR3TjVOdm5ZemU3NWN2ckZIcUFuOU9nR1UwQlVNQmtrSXdGRmt0V3FBUVRVV3hj?oc=5",
+   "publisher": "Howl.Link",
+   "publisherUrl": "https://t.co",
+   "published": "2026-12-15T16:32:23.000Z",
+   "summary": "Rwanda Bets on Mental Fitness to Drive National Development – CHINA AFRICA NEWS &nbsp;&nbsp; Howl.Link",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW",
+    "AF"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Ruto reveals Kenya’s plans with Israel after Netanyahu’s exit",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUy1DNTVMY3AyYUhWQW51S2RBd0d3WU1ibFhhT2o1dnMtdWhheDByOTRDYVdSY3VUN25NSG1BTmVYblB3YzRYY3NTd3F2enRRQ3dCRTJGeU9sZmpJSHpWOFUzQlI0bEdmNmk0enl1ekpsMlo4NTRrQzhUS3JnT0ZFejJ0ODAtcmVaYkEzMGZSM3plSS1JcWdrZ2ltTXdyeDgtRERRbmR3?oc=5",
+   "publisher": "People Daily",
+   "publisherUrl": "https://peopledaily.digital",
+   "published": "2026-12-15T16:28:45.000Z",
+   "summary": "Ruto reveals Kenya’s plans with Israel after Netanyahu’s exit &nbsp;&nbsp; People Daily",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 4
+  },
+  {
+   "title": "India and Rwanda review entire gamut of bilateral ties at third Foreign Office Consultations",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPc0RmdmwySGhUUm5jd0VWZFR2YUs0NHRvNnhVMHBWd18yaW1hbmZlN0VBM2VQWU8tMFV3RDRtbEF5OHRiajlUS2tkZVFWYTE3WHEwVDZVRVBiT2RMREF1ZnRlZzB4cHNDcEpSRjFmYnpmRkdXZzNvZDBmcnducW5MWmtIOENoNTg0aTk5cEhIdlJ1bFFUdGVLYU1wejREUGdrQTR3aUs1N2FHc2VDQUpIclVIV3FfZ3kxeTdoZ2NMcGFlcWx3Qmc1NjZnd1lZcXNVdVduQUNJaXVZTlU3OWwzOTZn0gHnAUFVX3lxTE9oRWFySHJVODVUbWFKRFZCd1o0OWxqd21pX3luV1lYTEUtdXBfbVF5SG83TThubGZYek5BSER1ZlY2TlJGRkdJMVFGM2ZxNDNYZklPdFRoamhFYUdyQkhsa2lzTGxMMi02NExpdGxGQnJ3LXRtRUltdHdlcTJHUTFxaHhvM2pUUG1IUzFyRzJTdjVJSHhiS3FDdUg2blMwQVpfdzFsdlo4Yk9KeFlCQWhBTVdmNmlyTldudVdwZzRPU1Z1a0FCY2w5NFUxSFpITXdoQWtlMHQxLUNFRGZQcmhHd3h1WXlfbw?oc=5",
+   "publisher": "The Hans India",
+   "publisherUrl": "https://www.thehansindia.com",
+   "published": "2026-12-15T16:18:33.000Z",
+   "summary": "India and Rwanda review entire gamut of bilateral ties at third Foreign Office Consultations &nbsp;&nbsp; The Hans India",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Food Security & Agriculture: New Grants for Innovation, Nutrition and Rural Development",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQak1teEE2cFltM0tmVjRDQ05Oanp3MENhX2pTN2dUQl9BT1AzcG1mYWJaQ1VaQjNYazJGR3hXZFNBbWR2YTVKVHN4ZUtnWDU1QVV6ZVRZMzdlZXRUZ1VFUVZiUHp1a1lySVlMSjFENFJwd2lqcV9UTDdrMmtXcHBnN01YOVpsNnY3Tk5NMlRrTFV1dUJTV0piOGloVk9MeHJPdTZNY2FRNk81MGFVTXZHSEFpekN6cUx5cEdsRlc4c9IBxAFBVV95cUxNNURiMXNqNlJoRkRYUXJHZW9vSXQzOUJoaHh4cFhqeXdZd1VzVlF4a2VzMlZIOERqRmdSWHo5M05QQ1ZEV2tQT2hzcExCb3hUUFJSc0R5YUZWT0ZyREdqR0s3cFpYVWpJNHN6R2V3S3BGd2dEN0dQNFJDbHNQejlDeE9EcElsQ0tTU2pkbnM0OFp0Q2tIRGQ1VmdhWmlaR3FmNWM0cmV4eW5KZllhSS1rVEJVNUVZOHlnUzhNS1dwRVF4bDhY?oc=5",
+   "publisher": "fundsforNGOs - Grants and Resources for Sustainability",
+   "publisherUrl": "https://www2.fundsforngos.org",
+   "published": "2026-12-15T15:46:02.000Z",
+   "summary": "Food Security & Agriculture: New Grants for Innovation, Nutrition and Rural Development &nbsp;&nbsp; fundsforNGOs - Grants and Resources for Sustainability",
+   "lang": "en",
+   "source": "gn-en-opportunities",
+   "kind": "opportunity",
+   "regions": [],
+   "score": 4
+  },
+  {
+   "title": "Third India-Rwanda Foreign Office Consultations",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUW1RTUFFVVExZzdpX0xvQ0g2QjdPMnppalRyNFVQSjdxekxqM1hPUWkxSWFmUnBqbGhCTUxxbkZ6LVRUOWRsM1NJamNxTnczM19sQWNacEtDdUhPRUJYcmhhX08zb2c4di1maloyVDJ5SVhRS3lEV1NtWnZrbUhBaE9Lc3RTVDJGcVlEdmRwVGxDd21NTlNld3h3?oc=5",
+   "publisher": "Ministry of External Affairs",
+   "publisherUrl": "https://www.mea.gov.in",
+   "published": "2026-12-15T15:37:05.000Z",
+   "summary": "Third India-Rwanda Foreign Office Consultations &nbsp;&nbsp; Ministry of External Affairs",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "AU-CAADP calls for accelerated agri-food systems transformation and stronger stakeholder ownership",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWjZsM1kzazdIU3BKc1hDbDNLcE9OSVBIcWNQSF9rNDRzdVpRWlBlcGcwOFFCcWZpMGdkb1hRc2JpWFpHY0g0MWF3S0xHNXdoU2tfQXFfanMwSGJiUHZjb1h5RUVBRlpNSmlKdmtyT0xjT3ZrcTVnMzFGWTktS2EzbFlhVXlkbWxvSGtMTEh0eGJDdUNZMTdWNXBXM3hxQXZ1eUpuSF96dGpYdmtUMGcxQkkxcENTUW5CX01lV1BqdTdIM2x0cTN1eENB?oc=5",
+   "publisher": "Herald.co.zw",
+   "publisherUrl": "https://www.heraldonline.co.zw",
+   "published": "2026-12-15T14:35:13.000Z",
+   "summary": "AU-CAADP calls for accelerated agri-food systems transformation and stronger stakeholder ownership &nbsp;&nbsp; Herald.co.zw",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [],
+   "score": 4
+  },
+  {
+   "title": "Bugesera Airport City: Rwanda's Strategic Hub Play",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB4MnAxQks1UlI0ZXNWOHN3Zk1uVFY5S09yc1dXR1ViNGt6YVNTNFk5WHlLT1BvTlJudFBKTUp1THo3UXE4TlgxOU1yMWRwNEtMbWcwbXVnVTZDZ1B0NV84RURpMXBMNzg?oc=5",
+   "publisher": "Uchumi360",
+   "publisherUrl": "https://uchumi360.com",
+   "published": "2026-12-15T14:25:45.000Z",
+   "summary": "Bugesera Airport City: Rwanda's Strategic Hub Play &nbsp;&nbsp; Uchumi360",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Cotton growers union push for revival of Kenya’s cotton sector",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQb3FlSVNhZHJ5UGpPNzRWRXhIX25CVktoVmlPckFQcnRUeEx0TEt2QzJ5QWFzM0xwN3NkZXFWamZ5cG9yLUpNc0FPSFh4WHY4cUFrc05HekdkMUxtbS1GWnpwcTNSVEVIdVBGNGc1R204N2pZV2VYamx2WHFsdUY4WDJhajRwLVJaTkloSUkwT09mZw?oc=5",
+   "publisher": "Sacco Review",
+   "publisherUrl": "https://saccoreview.co.ke",
+   "published": "2026-12-15T14:20:25.000Z",
+   "summary": "Cotton growers union push for revival of Kenya’s cotton sector &nbsp;&nbsp; Sacco Review",
+   "lang": "en",
+   "source": "gn-en-kenya",
+   "kind": "news",
+   "regions": [
+    "KE"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Zambian Agritech AgreeNect Uses AI and Satellites to Help Farmers Restore Degraded Land",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQallRQmdjUlFkcnM0aGpEVFc4bGFhNExtVXB5RklMZjdzWWwwRVFtX3B4QzRnb1VFWVdpLXNoM3diT0FWY0xNVWhHTlVJa3lNQlNveDJfWGJobGo3eW1GcDAwdXpVNWh4NE9neFNDM2w2Qm9sUlRoVlVPN1lBUFFpRnlFNERhcFJVVVgtNXkzaXZ1Sm16YVJLUm0zdFRhRVFkcXdGRW94c1d6V1pL?oc=5",
+   "publisher": "iAfrica.com",
+   "publisherUrl": "https://iafrica.com",
+   "published": "2026-12-15T13:57:33.000Z",
+   "summary": "Zambian Agritech AgreeNect Uses AI and Satellites to Help Farmers Restore Degraded Land &nbsp;&nbsp; iAfrica.com",
+   "lang": "en",
+   "source": "gn-en-agritech",
+   "kind": "news",
+   "regions": [],
+   "score": 4
+  },
+  {
+   "title": "Rwanda secures Rwf39 billion grant from Netherlands to build new Kigali wholesale market",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZl9uODZBT1pWT3c2UGFydzFSNmpya0dtdHpDYzJyUFA3dWRLbU81a3VnMkVkZWk3TGFKUFBEd19icUNlT2p4TnZJTFBkNDBZdmdESnlGamVzOENLelYtekUtT3lyYnNDbUJWVV9DQ3E0SEVMeF9NMnM2ZThTenBsdjJhdC1kYzlNeU12VGJFVVl2bEdhZ0ozSHdKQl9hLUROOUNiY1VCT1VGQzQ2ZmxEQm53?oc=5",
+   "publisher": "Umunota.com",
+   "publisherUrl": "https://umunota.com",
+   "published": "2026-12-15T13:50:08.000Z",
+   "summary": "Rwanda secures Rwf39 billion grant from Netherlands to build new Kigali wholesale market &nbsp;&nbsp; Umunota.com",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "RW"
+   ],
+   "score": 4
+  },
+  {
+   "title": "Sustainability in hydroponic tomato cultivation means a premium product and contract farming",
+   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNR1NKazhKcmp4TVlPR3IzTEg2SHdKa0hVaDBZMDNtWEZDZ1BQbklqVGdqek5qNzkyVmdBbXRvTWVvUkZGQUpidG1keU8zeEtHbEpwb1ZKNVhySE40MTlCTGRjUktiUkZJRGhBWjdLUGdNbC1LRy1BTTN2a2Q4SnZhbmpGbV9OTmh2TVBzZWFuamh4S1MySGNpZGZ1MWhMc1ZfQ09aUFJ4TC0zT3R6TERfdmZNbkpWWFM3al9JMlBnX2FSS1Zucm5FMk9yemd1ZWktc0Q5Qi1GZTFuSm1fUEdWa0RlUXU?oc=5",
+   "publisher": "FreshPlaza",
+   "publisherUrl": "https://www.freshplaza.com",
+   "published": "2026-12-15T13:32:45.000Z",
+   "summary": "Sustainability in hydroponic tomato cultivation means a premium product and contract farming &nbsp;&nbsp; FreshPlaza",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [],
+   "score": 4
+  },
+  {
+   "title": "6 000 delegates set for 2027 Africa Food Systems Forum in Zimbabwe",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSG9wbHM4eTU5LTUwQTFMRVZOMElLT05qSzdvWUFCVkxWR2dHOTNhN0phSnhqVEdfX3QyOVlZZGIxeUdJSHVYM29maGg0c050SWgyV1ZLajc5YTdPTkhDbW9QUmlNTEFOZjk4S1VpRnN5RmJsb28xYlRENHZCSk1OSTNiMWcwRmJLa2hHZzgzTHNyZHBuYTdENjBiQzJ2eEE?oc=5",
+   "publisher": "Herald.co.zw",
+   "publisherUrl": "https://www.heraldonline.co.zw",
+   "published": "2026-12-16T22:05:11.000Z",
+   "summary": "6 000 delegates set for 2027 Africa Food Systems Forum in Zimbabwe &nbsp;&nbsp; Herald.co.zw",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Sécurité Alimentaire: le Maroc s’investit pleinement dans le renforcement des capacités productives de l’Afrique",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNMzZCZVdQOUVfWHFRdEhJS0RXYUNLamlnaUhNRlpxd2NyQzJZd1p4aVZNQjcxMHZ2VkcyU3RSRGc0aXp3ZFA4a2N5ZlJ3alFMSzBsS3BDQnJnaTdBMnNlcE1ma2Y4cEZwZFJKRWtWOHZxQjF5SUw5Z2ljeU1TMHU2b21tYmdUdHNOZkY3aHRVOE5zZzBIblF5YVEzTld3aHZVTEVHZkpUM0lFaTNxUTB6bUlydml5RUZfMmN2ZUlXZHJrNFFHc2NxTFhCNGd6R29MRjd1S09LQjE?oc=5",
+   "publisher": "Le7tv",
+   "publisherUrl": "https://fr.le7tv.ma",
+   "published": "2026-12-16T20:11:01.000Z",
+   "summary": "Sécurité Alimentaire: le Maroc s’investit pleinement dans le renforcement des capacités productives de l’Afrique &nbsp;&nbsp; Le7tv",
+   "lang": "fr",
+   "source": "gn-fr-technique",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Haryana farmers may cultivate 1 lakh hectares in Africa: CM",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPal9DUXdGX0xQZWxCODA4RXktU05pWklGaUZNSmV2WTZUNmRMeFRLR09wYlo5WXhlRDJ4MmIyRW82R3BLbGJWZGkzdFptbE56NkdnTDFDSXc4UmFwQkdjVGpoV2VyN2QtbFNja3VuOGkteFNBT3dKQWhBTHlNakRSWUFlbVJuQUhrLWpNVVZrQm54QUcwNk13NkMtMDFHSlh2RmZ30gGnAUFVX3lxTFB5OXVDemRxLXVhcllVNWRSdXNTVFc3dU9nN3d4R2ZDVVA5OElhUEc3SV95WklPbmRRclZlQy16eXNXNWRhQXlONkhtbnRvY25RYU4zWWV3ZGVKVHo1RUFWbVF1Z29qdzh1NzB0VzFWZ2FrSE82RFp3QVJyM2pNRkkycHY0NEJGZi0wX0VEZnVkVG1TWHZtZ2ctU2xYWW9ONkJUX1JOcVZz?oc=5",
+   "publisher": "The Tribune",
+   "publisherUrl": "https://www.tribuneindia.com",
+   "published": "2026-12-16T19:38:02.000Z",
+   "summary": "Haryana farmers may cultivate 1 lakh hectares in Africa: CM &nbsp;&nbsp; The Tribune",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Guinée : coup d’envoi du forum national sur la transformation agricole…",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOd2ZrczU5VktlVVVlRm9YMWhVTFU1RE5SUDdHR0ZveV9jTFNFeXJlMHVMVi00TmlHMHQ2LVAzM19PdlpYWHRNQXZDX09pNnNKbE90VlR1WUx3cmxxYUN6TVlPUHhCT1BUYUFIcTAzTGV1VmhOZ0FDQVFwQW9yb0Q4VURjRmY4eUlYWlc3QnQwN3czNk9UeVhXTHRjOVFjUQ?oc=5",
+   "publisher": "Africaguinee.com",
+   "publisherUrl": "https://www.africaguinee.com",
+   "published": "2026-12-16T18:08:00.000Z",
+   "summary": "Guinée : coup d’envoi du forum national sur la transformation agricole… &nbsp;&nbsp; Africaguinee.com",
+   "lang": "fr",
+   "source": "gn-fr-afrique",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "From Backyards to Rooftops, South Africans Embrace Urban Farms to Fight Hunger and Earn Money",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxORlRJUm9XeXBsQkctRG1yeV9BYlIwaFdGUnRNV3NmSzV1bHd5b0xnWTVfTWxBTEhpYTY0ck8tYVh3b1VHMGRJa0hPZ2E2bVhSdGxnVk1XU3ZBX1JzZEQ5Mm9jRW1ZMTdOT2JuUXVndlFqZ2Y1NUdkWGxLekdsMGFYb2FVMzRQTVZQcVVTWmlSZFlLSW5NZ0RlaU5RdHZCQk9WUG1FUFlkRHNaQUZwNjM4SDZhY0R0THZ2N3BaZlNJd0haVHRGa092YlBkRThwY0V3MWRqUjVqYWRJYnRBSlZGOTZfYmNVVmhON05oNg?oc=5",
+   "publisher": "Food Manufacturing",
+   "publisherUrl": "https://www.foodmanufacturing.com",
+   "published": "2026-12-16T17:02:14.000Z",
+   "summary": "From Backyards to Rooftops, South Africans Embrace Urban Farms to Fight Hunger and Earn Money &nbsp;&nbsp; Food Manufacturing",
+   "lang": "en",
+   "source": "gn-en-prices",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Nigeria among world’s worst-hit countries in 50-month food inflation crisis; IMF blames naira freefall, central bank lending to govt",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPQWJBRDRtemNYY0U3MlFSQnk2dEs1MTFUZThGNzY0RWFmQ05DYWZvN25Yb2tRcUZoRXBud1JRSm8yM1dqQzYwT1oyZ0lQZFNLQ216U2ZGMXNtVTRkcEw3Y2hzQXdDUnZfVllVQ2Q3SkRSVjZYY1F1MWlYZldhSEdZaGRGYkhYVXg0V3JFMEdFMWtMZ0pfSzU5YlBvMDJDUFN1blZNeUdfLWdab0RwRzNsbTlqR0RmYXB6WnpZdUNYNDNQYmhhb1VnTWZjR2FNNUpDR0VTcmZCUlZPT09JeUxsTUhEbll3SkNq?oc=5",
+   "publisher": "Peoples Gazette Nigeria",
+   "publisherUrl": "https://gazettengr.com",
+   "published": "2026-12-16T15:22:48.000Z",
+   "summary": "Nigeria among world’s worst-hit countries in 50-month food inflation crisis; IMF blames naira freefall, central bank lending to govt &nbsp;&nbsp; Peoples Gazette Nigeria",
+   "lang": "en",
+   "source": "gn-en-prices",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Climate-related development finance to agrifood systems - 2026 Update",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQbEVaXzY0bmw5OFltQU5GY2F5TEU1UnVvWTBHZjhYaDdJbDlPYXhxUGtiUG43cmxqZ2UxWHhBVUZlUDMxcm85T0FyRUxiaERrdUFtVjlibFBMZkJHWVdjZ3pKX3RCXzVBNnNMcHZWRXdJaGZRWFJCdDdFcFZGcFNTU1FQbWZzdmZCR0g3RVhDdkJLVHM2bjdOdlZQUmN5TklhRGJTU21DNkFGbmE0dkY4WTEwZTV6MDJMSl9aZk5NQTlhblJuUzhjWm1RTGRvSExEQjNZWjZxRGpQb09B?oc=5",
+   "publisher": "Food and Agriculture Organization",
+   "publisherUrl": "https://www.fao.org",
+   "published": "2026-12-16T14:50:55.000Z",
+   "summary": "Climate-related development finance to agrifood systems - 2026 Update &nbsp;&nbsp; Food and Agriculture Organization",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [],
+   "score": 3
+  },
+  {
+   "title": "High interest rates, poor logistics threaten agricultural productivity – Stakeholders",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeUw0aEI4Y05seldvZnFncmI0RzY0RVFIWEUwQlFBdUdUMkN6S2p1X1lGN3NRcWFZNklTSE41QTU1ZlotWkw2eGVQbTFaeWlCeU5TaEJGOHA3YzJqQ2pHQzB3ZmRUS1BSbDZaSVY2Ym1WOWlkTmNDZmoxYmdkbGR0aXlkV2VJQXdVQ2E1N1czVWRlYV91Tm9rd2xWQWVtOEI1b1FaaG9aaC1nTmhTc0VrM3A1ZUE4OWxYekk5T2QyU3JqOHdBc0lDVy1POA?oc=5",
+   "publisher": "The Guardian Nigeria News",
+   "publisherUrl": "https://guardian.ng",
+   "published": "2026-12-16T14:24:14.000Z",
+   "summary": "High interest rates, poor logistics threaten agricultural productivity – Stakeholders &nbsp;&nbsp; The Guardian Nigeria News",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Zimbabwe to host Africa Food Systems Forum in September 2027",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWHFpeHUxdUlSQmhDdEd1NEZWZ0xaVElNY194aGZVRERkMXJTejU3Nm5Cd1JTUDJkM3QtbldmYnIycDBHZERWQll3Q3pTTHBjYWh3anlPYVRnTE9VVWZld09xX3NuSDNHdW1OaUkweEM3d29TWGE1bUJZR0hGN1M0MXhHanNOeWxUYklSTFZBZXU?oc=5",
+   "publisher": "ZBC NEWS",
+   "publisherUrl": "https://www.zbcnews.co.zw",
+   "published": "2026-12-16T14:04:34.000Z",
+   "summary": "Zimbabwe to host Africa Food Systems Forum in September 2027 &nbsp;&nbsp; ZBC NEWS",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Haryana farmers may cultivate 1 lakh hectares in Africa: Saini",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOQ3pBRjRwTk9qdHN3RVRNdjdDaDA2NlFRYzVxRUFHWUFmV1B0TExYQk9LeVA5eVJ3T2JKcllKTmJZVXNYR1ZITEZKYm93UU1oUTJoLXJQOFphalpqOW9WU2ZwUzFTTHlEUzAyeW50eWtPaE1BN0lwMWVlcVloY0dmWGRINDRQN1E4UFZwYXJnOHBPM0hrUVcwVzZVdmxUU2JQZHNJc3NZZ1RZTE8wb0Q0aUpfR29PWjliR0sxUWlISlJYbGh6TktiYkliUjdWMUYtejZ4cEdR0gHbAUFVX3lxTE9ZdHlZZ1YwbEtVUmY0bjhHdFduaUh5TEpFNUdoZDdLTVV0U3N0MDA2Z3Nva0NjbTJxNkw1Q29MekdxRTV4NUxHR0tMVVp4WjhzdWhkWGlUbnhVc1hrWkNOSWZ6UzVUNVRWNlpjMnRWVWpmZURlWGdxTGU4Vm05bm9pQUlEV0ItbWtDTzMybzJiTkkwVTNOOWZSTm9VWTFhN1BXbUY3b1kyM3NJa1ZGT3VTaHJiRTJMcmt4eEhxMFZ5VzVHay00UTNEdUx5eW5UZ2VaRnhmQS14VzhfNA?oc=5",
+   "publisher": "The Times of India",
+   "publisherUrl": "https://timesofindia.indiatimes.com",
+   "published": "2026-12-16T13:57:00.000Z",
+   "summary": "Haryana farmers may cultivate 1 lakh hectares in Africa: Saini &nbsp;&nbsp; The Times of India",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Zimbabwe prepares to host Africa Food Systems Forum 2027",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQQzM1Szg4TDRveWRIRENoSS12NldRbDJOMHNmaUc5UENwbEd5YjZpcl9MdDlWei1rOG90c0ZUNG92Ui0wNjJ2RThUNDYtaFpNcW8xSENQcVJ5NGxaamZxeGhGaVg2VzlUS05aSjZwQ21rcW5nT1NXOG1SY1pOWjZ5eVFGdThxRzJxZFBLQjVrOUVDZw?oc=5",
+   "publisher": "Herald.co.zw",
+   "publisherUrl": "https://www.heraldonline.co.zw",
+   "published": "2026-12-16T13:10:55.000Z",
+   "summary": "Zimbabwe prepares to host Africa Food Systems Forum 2027 &nbsp;&nbsp; Herald.co.zw",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Ethiopia and India explore partnership to boost dairy production",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYzI5RnVETW9EY1I3bzJWUjRNQUlUeHpwSThZNF9CNzlDMjVCRFl2UzAyamRRWE0teWlSYWh2bUhHRUNoMUxXMEZJeV9UTDJoWnlUYUJXMk1lRktUODhYNE1sdWUxaGNoajZaVkp2TjJZMHpmbU9UU1JWSS1nRllDaHYtUENBU3FtZEllUUtZZ2tCMng5bGZfZWNoeWQ3Zw?oc=5",
+   "publisher": "Food Business Middle East & Africa",
+   "publisherUrl": "https://www.foodbusinessmea.com",
+   "published": "2026-12-16T12:41:22.000Z",
+   "summary": "Ethiopia and India explore partnership to boost dairy production &nbsp;&nbsp; Food Business Middle East & Africa",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "SOSEA revoit sa stratégie dans l’agro-industrie en Afrique",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTWkyX1VIZ1lQaVNvc3B3dUU1TkphR3JsSU82Y1ZXWWlJN3FNdURLSlVzZkt3R2VSLWY2NlJ0X2ExaUtKQkR6ZGpwUi1KRGVMbmJKOU1fS3ZmakhwUHdZZVBUYjd5SWlNb2xxLWRNM1NJdVVmTms3Ym5yVHNzOGdQdzRHNk9wZERscnQwY2JwUWRpZktfUUNV?oc=5",
+   "publisher": "Traders Union",
+   "publisherUrl": "https://tradersunion.com",
+   "published": "2026-12-16T10:33:41.000Z",
+   "summary": "SOSEA revoit sa stratégie dans l’agro-industrie en Afrique &nbsp;&nbsp; Traders Union",
+   "lang": "fr",
+   "source": "gn-fr-afrique",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Iraq wins chairmanship of FAO's Near East and North Africa group for 2027",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9HejNuTy1TT1pISmFITnBrVGc4Ul9malhjcmNHRk5uVFBDLTQwYzEzYTllcXFCWWZ4azlJNlUtcUtmclhubGlzZ0VXYXEtSV9RT1EwMQ?oc=5",
+   "publisher": "وكالة فيديو الإخبارية",
+   "publisherUrl": "https://video-agencyia.iq",
+   "published": "2026-12-16T09:13:32.000Z",
+   "summary": "Iraq wins chairmanship of FAO's Near East and North Africa group for 2027 &nbsp;&nbsp; وكالة فيديو الإخبارية",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Iraq Elected Chair of FAO Near East and North Africa Regional Group » Iraqi News Agency",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQWZjQmItLWNiX3UtR05FcnpsWmJhSkUtMnNxN1Bmb0ZUZnlJVE5TdmtrQ0NsdWpMVmlVQjhrSVBBZXFRMjVweE5mV051c3lOQnVjLVh5VmlhQ1ZNZ2ZiWnVXMjdkcTJvSElXSkJOVVhkM2tIMFdibzdURk5hbllfWGdxVGJBMF9abEJ5X3pHMFp0Uk4ydmt4UjhTc00xSzZCZDc0VlRRX0M?oc=5",
+   "publisher": "وكالة الانباء العراقية (واع)",
+   "publisherUrl": "https://ina.iq",
+   "published": "2026-12-16T08:12:26.000Z",
+   "summary": "Iraq Elected Chair of FAO Near East and North Africa Regional Group » Iraqi News Agency &nbsp;&nbsp; وكالة الانباء العراقية (واع)",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Africa Takes Priority: IFAD Plans Up to $11.7 Billion in Global Rural Investment",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbGxqQ2NOWU5IUVRJSkNKNzJmZlBQOFYwQk14Rlpibi1VZmJFbW9RRTg2cFJhSDlxejNRRU0zbXJYYzdKbWZfUkxSQXVfYV9mM2JGMC1aWkJMV2IyR3dnc1NKTDBsa1RJb0R6UExqYnh3MjRrWFNnNzdmU0JNWV9nOXNMV3J0UFF2SEJhTjM4eUMxT1NoQUEzcGV6NGxUZkRCQ3Zkdm5PVnlZeGY0Tkk2X0tGMGtUaUFWak1KVC1FMTh1VkJsaHlz0gHMAUFVX3lxTE8zSjdvS3RaX2VzRUJzTF8yRFFVVnlYQjFNaGo1WEx5Sk5nZjZkRzdUR2ZKYTk4X0RKNlhTNG9OYmRHd3VPZHV5cm9BSHVMdVB2NENCWmlJeXFvZVNQOVFXYllHOE1oNGNvREFVZjNwWjVNQV9lXzJZRFhoVVhvVnVnR29DMlNuM0gwN2Mxb0hnazk2Ql9EVmhzSHN3SmhCbVY5TUcyX3BFalVqNDNQemQtaEtRV0VRQzgtdy1pdDNGUVd5WGM2cXRhZVVLSQ?oc=5",
+   "publisher": "Devdiscourse",
+   "publisherUrl": "https://www.devdiscourse.com",
+   "published": "2026-12-16T07:49:51.000Z",
+   "summary": "Africa Takes Priority: IFAD Plans Up to $11.7 Billion in Global Rural Investment &nbsp;&nbsp; Devdiscourse",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Zimbabwe steps up payouts to European farmers as it courts Western creditors",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSjhYUmRDWVhjSktpSk1iYnhpSnU0eHFMNUh2dWd2cXlhOEsyUWJITnU4aEZEbHFEaGVVSi1OdUsxaURjU09kRFgxRE5na3MtekhWZE5fTG1sbnk5VEp5QkZkRFZZdGFPQ1c4NU1VTDRyTl9IZmpOTUY1TWNzcUJaNEZUaENCOE95b3kwdnYzdXNpUV9FNmJkbE0zdlpVOEtxSWRrZDJsODBuQndGS2dhaU9EcWdPMXM?oc=5",
+   "publisher": "The Africa Report",
+   "publisherUrl": "https://www.theafricareport.com",
+   "published": "2026-12-16T07:29:27.000Z",
+   "summary": "Zimbabwe steps up payouts to European farmers as it courts Western creditors &nbsp;&nbsp; The Africa Report",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Four Indian organisations deploy Google AI to tackle agriculture, forestry and industrial decarbonisation",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNMjhzTHFZYVRyeDdLLUNCWEUwMFJnS3FsS2QyV1BvRE1kTlJ0M2pKWTZSZS12OGx6dTZDREE3bkYxdmpKSWlQTFUtZ01jdDlsZExMclp3bk5pQ1RkOFk1akJ2bHhZaldlYXFiV2hpMlpCaUItQjJKTGQza2lzYkFjYUVpc3FqY0I0SXQ5cU9WSi13UEJVT0w0Zkx5SzZoTlpqMkYwV1h4ZDRXVzFpNTdrR0F6S0ZPQzkxWG1HSGdqUFVQWkxjTklGT3JaelgtQ3NlQ2pmZ2VCbzZxT1VvSzdlQklwLTBFaTc1?oc=5",
+   "publisher": "AgroSpectrum India",
+   "publisherUrl": "https://agrospectrumindia.com",
+   "published": "2026-12-16T07:09:39.000Z",
+   "summary": "Four Indian organisations deploy Google AI to tackle agriculture, forestry and industrial decarbonisation &nbsp;&nbsp; AgroSpectrum India",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [],
+   "score": 3
+  },
+  {
+   "title": "Le Zimbabwe fixe 4 priorités pour moderniser son agriculture",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcGZLMUZIaHVnS0NFenFOSE5lRWlNOU5WMHMyU0FCYnRFU2c5VldXRmM4UVNyVklhLUlTSHMzNlJsSmJpZ0NLY1dxZVp5TVQtTWd5d193UV9zYi1oME1sdG9sZDVaS3pZYW1Da2pCZWJCVUhKTUpFeUgwNXRPWWNCWnhIWUVxcXVzRXBQV1JYOWpIMWVRcW5xeEZ5eE9JUQ?oc=5",
+   "publisher": "Agridigitale",
+   "publisherUrl": "https://www.agridigitale.net",
+   "published": "2026-12-16T06:42:42.000Z",
+   "summary": "Le Zimbabwe fixe 4 priorités pour moderniser son agriculture &nbsp;&nbsp; Agridigitale",
+   "lang": "fr",
+   "source": "gn-fr-technique",
+   "kind": "news",
+   "regions": [],
+   "score": 3
+  },
+  {
+   "title": "Ghana Steps Up Preparations As El Nino Threatens Farms and Food Supplies",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aMHpSUFFlbFAybXQ3ZWRfUlFmOXhHYjhWdWoyVXFMQy1tX21NckszZHE5UGh4Uy1tU0pSOXY0NEcxanVScUhreU50cDJIUFRPQXgzZHhITDFRbGM?oc=5",
+   "publisher": "allAfrica.com",
+   "publisherUrl": "https://allafrica.com",
+   "published": "2026-12-16T04:34:14.000Z",
+   "summary": "Ghana Steps Up Preparations As El Nino Threatens Farms and Food Supplies &nbsp;&nbsp; allAfrica.com",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "South Africa’s consumer food price inflation remains at relatively lower levels",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9ibjI2V2Y5X2FxY3BVZk4ySlRBS2QtQ2tnWGY3dGE3eURybVZvajFyelBLVnFJT1FwQ2I0MW1KNXFFVHNNZFBfel9pM0sxUG5GelFQNUJmcHVFMUktYUFuSzZHMlBjY2t3M0QxWGxDZVNGSXRQNk04?oc=5",
+   "publisher": "Wandile Sihlobo | Substack",
+   "publisherUrl": "https://wandile.substack.com",
+   "published": "2026-12-16T03:29:28.000Z",
+   "summary": "South Africa’s consumer food price inflation remains at relatively lower levels &nbsp;&nbsp; Wandile Sihlobo | Substack",
+   "lang": "en",
+   "source": "gn-en-prices",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Regenerative farming must make financial sense",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQTFRZTZocFUxUjgzRXhLNDRHWU1Wanl5ZnRtRF9TZzZ5R25ZNG4zVHdNTWpLczlGTkYtejNOTm56Ym9UMVc4WnNrUlV0X3ItN3dHTldtSWlVbFRXaEhzd2w3dzRrNnhGVXZTUk0zUG9DNmY2QUNIYURXbzNoYmQtbHFoUkY3TlBsb29sMExKUmtwbU9ZWGtLYnQzN0JJNElqcVdFVQ?oc=5",
+   "publisher": "Farmer's Weekly SA",
+   "publisherUrl": "https://www.farmersweekly.co.za",
+   "published": "2026-12-16T03:00:01.000Z",
+   "summary": "Regenerative farming must make financial sense &nbsp;&nbsp; Farmer's Weekly SA",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [],
+   "score": 3
+  },
+  {
+   "title": "Burkina : la FAO salue les progrès dans la lutte contre la faim",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQVWVSWlJKWk5uSDVnOXMxWFZXalJXVlkyVmVTck4zWmxQYkhlbm82QlBEZkprb3J2aFdabkRUcXVhNDJMZWRmRGlTV3ZyQjJVcHlLMUZqaW1Oejg2anQ3WXFfNlkwYXNvNFFZcUlCbThXbjJCTHZSWFJZVlZ6X1J1dXpaU0FreUI1NExCU0JjTzFzb3FH?oc=5",
+   "publisher": "APAnews - Agence de Presse Africaine",
+   "publisherUrl": "https://fr.apanews.net",
+   "published": "2026-12-15T19:50:52.000Z",
+   "summary": "Burkina : la FAO salue les progrès dans la lutte contre la faim &nbsp;&nbsp; APAnews - Agence de Presse Africaine",
+   "lang": "fr",
+   "source": "gn-fr-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "IFAD secures Member State support for record investment in rural transformation",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOVjExUmVwT0tseVJ6VEVvVm5mUzlJd1lURVVCT1YxZ012a2YycjNIcEZtY1A0bzVhUWM5SnE5OVVCSlZKc2dTX3AzeEM1T1VpQzR0ZmU2VFlTc055MWF6bjUwckRhQ2dRbnRXOU1uVFdwUDdqV283ejlhYTBRVUJLaGRDSFM3RWZxLWIxODdfOGJ5TkdDQ0pZczAxeE9TQXhCVHVsOVBlTVUxTFdJTlMw?oc=5",
+   "publisher": "IFAD",
+   "publisherUrl": "https://www.ifad.org",
+   "published": "2026-12-15T18:31:38.000Z",
+   "summary": "IFAD secures Member State support for record investment in rural transformation &nbsp;&nbsp; IFAD",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [],
+   "score": 3
+  },
+  {
+   "title": "British International Investment Extends $100 Million Loan to African Agribusiness ETG",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQUNBdDVwcF9OSHFIWkdLNHgwUVZzNVNPSEtfME9CSTliYVFuNTN6czQ2QmNkd2VqUHVIc2ZMaE9tQjJ0TGVoVFlWSEZJOG5paEpuVjJpejZ0NG45ektzREpldlRKY2k5WGh0Z3NPUzV4WG4zeWpLX1hPeDFyTG44dXUxVzIySWdRSG9NdDdNckkydWJ0cktfRDktOUdBVV9hQV9YRk8zWHBTU3kzMmpqaHQ1U1pnZw?oc=5",
+   "publisher": "Tech In Africa",
+   "publisherUrl": "https://www.techinafrica.com",
+   "published": "2026-12-15T17:35:08.000Z",
+   "summary": "British International Investment Extends $100 Million Loan to African Agribusiness ETG &nbsp;&nbsp; Tech In Africa",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Nabeul : Le déficit hydrique affecte la récolte des agrumes",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxONWNwQ05OaHMxVUFMSmc5TnQ0SkNZRkJtT3BIcEFaT0pDZXdUODdVaExpN3dqcHZrdnA2eVYwcWFORzNvTEFSY1BZelVWZkIwSk5aM01uZ1dkNmZBRTV5OElfMFNJMWhDV3BEUTRmZUhkVHdUaXNWRkY3M0hQNzVGVm91UjZZMDZrSXhXMHRn?oc=5",
+   "publisher": "African Manager",
+   "publisherUrl": "https://africanmanager.com",
+   "published": "2026-12-15T17:04:16.000Z",
+   "summary": "Nabeul : Le déficit hydrique affecte la récolte des agrumes &nbsp;&nbsp; African Manager",
+   "lang": "fr",
+   "source": "gn-fr-technique",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "BII commits $100m to expand agricultural input access across Africa",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOTNocmsyc1dJc1N6VExxS25VZWg1UzFjZHFDWUp5LTBKZ095NnJJdkJlcktnZ2Q2RVItMjBUTjBmYnRGOGl3Z1VYbXJuV0ZrRkZodFVYLTJoWHRqVlllM2xuOTBaWHdiTHhsZDVWZU9HejRvRFdSekNqQ0t3aDEtT09wdHRiVlNDdEJZaE1hc3J0RDV2eE14Mm5RN09taXBNUXFQZFhjTQ?oc=5",
+   "publisher": "Business News Nigeria",
+   "publisherUrl": "https://businessday.ng",
+   "published": "2026-12-15T16:20:05.000Z",
+   "summary": "BII commits $100m to expand agricultural input access across Africa &nbsp;&nbsp; Business News Nigeria",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Palm Oil Price Crash Pressures Local Producers",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBocjFzVlgzV2dxTFZYbGNaRFRBQlRKejN2OVViaEhyZzFId1R3dEhMVmlfOW9TTV9tM0d4X3kwQzQ0T2lLcjBFTW4zTjNjaVdyZm5PeFE3bGJrbHFPYVBvM1NYcUs1TEJmWi1QUUtBcTk2NlhJamZWZ1lQNVE?oc=5",
+   "publisher": "DAILY TIMES Nigeria",
+   "publisherUrl": "https://dailytimesng.com",
+   "published": "2026-12-15T16:14:40.000Z",
+   "summary": "Palm Oil Price Crash Pressures Local Producers &nbsp;&nbsp; DAILY TIMES Nigeria",
+   "lang": "en",
+   "source": "gn-en-cameroon",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "40m Africans To Benefit From World Bank’s $670m Agriculture Intervention Programme",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxObWZLUXNmR0Z0d3RkdXBJWXk3NUwtTlkzWXRIam1rQnJKZ0xlSkxyNHl6NUtTa25aWUttaVlzdjduMlM1Ul9jSzBHR1RGMURMV2lHdGJUSnlJalJwcGxUclZiRUxpMWdxQ0w4M2lRR0w1VXVSUzBzMG50dEdYRVFEV0ppNnlFNS13QmotcERZdENYcHkyOWg2OUFHVzIyYlJKTlNvWVNR?oc=5",
+   "publisher": "LEADERSHIP Newspapers",
+   "publisherUrl": "https://leadership.ng",
+   "published": "2026-12-15T15:42:13.000Z",
+   "summary": "40m Africans To Benefit From World Bank’s $670m Agriculture Intervention Programme &nbsp;&nbsp; LEADERSHIP Newspapers",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Akinwumi Adesina, l’agronome devenu président de la Banque africaine de développement",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObXRVclJNd2FSRU1KbEo0QXlDUGtIb1pxMUp3RVlNMlFxaThqVHFOUnhsNGNQUE9JV29fVEI5eTk4cGQ3QVJpYWk1Y25GenJZUlVqbEVadFVNTVEzWFZCbmFFRVRKYW5XUDdJMmVKcXg0VjlGd1pZdGRsbzN0R2tYWS1ZNmlyb2p6WXdaREotdFdQS3JvQmNJb1VQQlk4QktRaklfeERPSQ?oc=5",
+   "publisher": "Gnatepe",
+   "publisherUrl": "https://gnatepe.com",
+   "published": "2026-12-15T15:16:05.000Z",
+   "summary": "Akinwumi Adesina, l’agronome devenu président de la Banque africaine de développement &nbsp;&nbsp; Gnatepe",
+   "lang": "fr",
+   "source": "gn-fr-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Arnaud de Rugy takes Infras into Morocco with acquisition of agricultural firm",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQnE4OVk5MVcwaWNOLVA3bzB5RFdHaWdoR0tXLUVacGJEbWkwcy02cVJhckNCQzRISkhHTEVwSEozUGE2U2NCNFJxRjFJLXlZdFlRcndGdkd4RG5Ia2VjUV9KdjRwSHZDNkJpYjNPXzVLa1NrbGlnODBnMGxPQmp0U3l6bTdCMlVzeFlvNkNHbldxd2VpX2hMY1NZQVYxNnVtR2c2ajM1QnpkbWtvdWN5QnpHZjZtd2ozTWZIZkdsNkxfQQ?oc=5",
+   "publisher": "africabusinessplus.com",
+   "publisherUrl": "https://www.africabusinessplus.com",
+   "published": "2026-12-15T14:24:37.000Z",
+   "summary": "Arnaud de Rugy takes Infras into Morocco with acquisition of agricultural firm &nbsp;&nbsp; africabusinessplus.com",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Bago Urges Unity Among Stakeholders To Improve Agricultural Productivity",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMlpRcjBNbl8xVnlvRTA0Rm1ZN3N6Vl9BNTUyNnBpUGcwZFl6YXNjOXNGWEFkYm5wVkNZNWtLQUx3am9lalpkdUtxRTQteU1HejdkU3d1WnN4Skt0LUw5VmJDTm1uR09BdEpNeGEwMnpFbldIakdkcjNhWjBGU0N6bW1YSVp2WXRpaXpTeDEwUUhpcHJmbjc4?oc=5",
+   "publisher": "News Agency of Nigeria",
+   "publisherUrl": "https://nannews.ng",
+   "published": "2026-12-15T13:09:35.000Z",
+   "summary": "Bago Urges Unity Among Stakeholders To Improve Agricultural Productivity &nbsp;&nbsp; News Agency of Nigeria",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "BII deepens partnership with ETG with $100m loan to boost African food security",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSks4V0tZY0NEcVBpNUNiWENWLTNENUNOTnE0azRUUm9zM2h0VDdNdno1RFBIRlRmZ19seU5EMWZIMk9YLTRqcE9rQUZtNFNuUEkzNU9WWXpESFdQVU5idTBKbFB6c010a3poZUwyOHZGLXkzYVN5YnVZSUxPeWRyYk9jb3h5dzA0Y3YtYzJULUJqWV9Ja0ZaQTdkMHJvSHROX0YyajBQUkozZktfa1FVNXl3?oc=5",
+   "publisher": "HapaKenya -",
+   "publisherUrl": "https://hapakenya.com",
+   "published": "2026-12-15T13:00:28.000Z",
+   "summary": "BII deepens partnership with ETG with $100m loan to boost African food security &nbsp;&nbsp; HapaKenya -",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 3
+  },
+  {
+   "title": "Irrigation cost can drop to US$1,500 a hectare, official says",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ZWlFzOWRUREtFZUFJdjVJcGFPS3VwSTV0dTZyUkNwVVM2REJ5QjZjanMzSjVWb0czQmxuamxyT0psQXJvWURSQjZ6V0YyNWowaDJ5TDNuOFJBUVdQVlp0RjZNTHpNbjEzUDBDa0h6WQ?oc=5",
+   "publisher": "NewsGhana",
+   "publisherUrl": "https://newsghana.com.gh",
+   "published": "2026-12-16T20:12:00.000Z",
+   "summary": "Irrigation cost can drop to US$1,500 a hectare, official says &nbsp;&nbsp; NewsGhana",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Surging food prices slash household purchasing power in Dakar by 13% over five years, Greenpeace study finds",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQd2NOUmE4aE85UjRHbEg4bnZXcUMyNC1ud21ha1BndGJVaUpPY25pd0p1VjhFbG9QWTZ3MnY3S3JtWXVNVmNyTVlXeDZNNmRpV0N6YVpxcnlkSHdLcjFsbWd3TUVGd1BWdElrV242YkRLV0NhalBUcTRJUllYY1ZiTXRRdmR0VFRESWJwal9PY2xvdkNLeXpRcFRCQXVIWW9GbDJwVTlfTTEzMXllWF9laTMwSlZOUkVhMWtyWDREb2twSHJMSkt1d2hnODIxZ09KS1Jsd3FxanV3ZFFxQThMb19sNk9zeUMyM2JoRw?oc=5",
+   "publisher": "Greenpeace",
+   "publisherUrl": "https://www.greenpeace.org",
+   "published": "2026-12-16T16:32:59.000Z",
+   "summary": "Surging food prices slash household purchasing power in Dakar by 13% over five years, Greenpeace study finds &nbsp;&nbsp; Greenpeace",
+   "lang": "en",
+   "source": "gn-en-prices",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "BII, ETG sign US$100mn sustainability-linked loan to boost agri supply chains",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNam1DaUR4aVVUME9Ba3lvUlZZM3cyT3kzaGVUR1JKRjRXVkNrOElkRi1uMjZNaHJlX1ozMDE5RG10VHVDVzFyeHRXV0tXQng5UE1sWUx3eXBmQTAwTThtTlNnRDR4WmN3d3ZUalA4QUViTVh6MVpCOS1Jb2M1WkdGMm5ubHVsbW5haXNOb09aMENmbjZ6NUVBTW1Jak91U3Y4a1VGVWtBVFJVOTcxT1BKVGdGYw?oc=5",
+   "publisher": "Global Trade Review (GTR)",
+   "publisherUrl": "https://www.gtreview.com",
+   "published": "2026-12-16T16:31:00.000Z",
+   "summary": "BII, ETG sign US$100mn sustainability-linked loan to boost agri supply chains &nbsp;&nbsp; Global Trade Review (GTR)",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Le compactage des sols menace jusqu’à 30 % de la productivité agricole tunisienne",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOVmNJQjdrQ01yRHpVQlh4MG1ac00wVzlQakFsZ1RzaTZWeDRKRmJraTZub2tEZFdqMGZoME1QeGlfNTR5NHIwQWtnMVdfWXcyQ0FWOWd0dFNDWGhWeWtuaHBOQndwMlgxTUhoSWhCUzdJZkx3eXNJbmFQS1gwekNEbXhxT2dCbzJ4THZna0EwQzRKYk1qREkzZUZRdjFFdFJzcVVXMFZR?oc=5",
+   "publisher": "L'Économiste Maghrébin",
+   "publisherUrl": "https://www.leconomistemaghrebin.com",
+   "published": "2026-12-16T15:23:22.000Z",
+   "summary": "Le compactage des sols menace jusqu’à 30 % de la productivité agricole tunisienne &nbsp;&nbsp; L'Économiste Maghrébin",
+   "lang": "fr",
+   "source": "gn-fr-institutions",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "FIDA : comment les contributions des États doivent financer jusqu’à 11,7 milliards de dollars d’investissements ruraux",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1rQ1JVWXNHVGdhbmZBZDFIVHlwSFZBSTdxR2l3Umw5V1dIWi1sdXphYlpRZmFrRnFBVklTOF9SbWFLdTZsWFNwQnlhYzJtOHBIczBFZHZFMlN6WTYtT2RLWTFlR3FHZ3NkWjhwbWgwbXptLWJZZURfOFdaYWFmQQ?oc=5",
+   "publisher": "BENIN WEB TV",
+   "publisherUrl": "https://beninwebtv.com",
+   "published": "2026-12-16T14:21:40.000Z",
+   "summary": "FIDA : comment les contributions des États doivent financer jusqu’à 11,7 milliards de dollars d’investissements ruraux &nbsp;&nbsp; BENIN WEB TV",
+   "lang": "fr",
+   "source": "gn-fr-institutions",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Coca-Cola launches water stewardship programme to support Algerian farmers",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPR0dGMEdJTWZYQzdpbEd6SGxCVnRIcmVGem9heGhDdVhPUDJWN214WDIxNHdaZGVMNXJaVXhNUWEta25XeUZ6OHA4WDRFUktrbGJCYnY2TmlxdHdqeUI2bWROTzNOOWprM0x0bjVIc1JBSWYtcWk4VjI1bDg1dHhDOGZfNzZNc2FhTmc3QS1CUzVTMUpwbGRSMnBiVlkwQ2VTdHMxb21mYWxnZw?oc=5",
+   "publisher": "FoodBev Media",
+   "publisherUrl": "https://www.foodbev.com",
+   "published": "2026-12-16T11:49:37.000Z",
+   "summary": "Coca-Cola launches water stewardship programme to support Algerian farmers &nbsp;&nbsp; FoodBev Media",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Egg production surpasses target as poultry sector expands| The New Times",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdE1Ua281NmxRNHNqR1p3b2M1NEFxUFNKWDdmaldxa1RBSVRRZkMtc1hfc3MwcUhSSjN5WDBXd1FRbjJhVXpxN2tuS0NFTlVBWkJzVmtOaW5MRXZFenQzZWVDVjJqR0hQeUZhcms2ajQwZnpWRWt1YkxKNzQ4SFlKUnMtWFNMMmxZODZ5QVoySzMtZDhGa2VPZHVwczBrNENhM1ItNVZxTHNkc2psMTFYQWxVR09YZ9IBuwFBVV95cUxPSlBrSDA5QTVfdUpGZ1RGZlQ1cWtnTWF1TTBOTFg1LUFMNmlJaDBueFBKSE4yR01nVllTb25CX3NsalM5SU9ET0thMW4wX2FfSXlhRVBfTHRTRWpQM0plVjNHRmtWQWN0V1ZMRFUtYWdGX0FQM2hsTUQtRjhReTQ3T2FuUFpvaDVvUzJsdlZYcE41NVZrbnByenRKemN2VnRRR3JrZ2wwaGExQ3JvQjc0SnJpY1B1VE1sNV9j?oc=5",
+   "publisher": "The New Times",
+   "publisherUrl": "https://www.newtimes.co.rw",
+   "published": "2026-12-16T11:49:18.000Z",
+   "summary": "Egg production surpasses target as poultry sector expands| The New Times &nbsp;&nbsp; The New Times",
+   "lang": "en",
+   "source": "gn-en-rwanda",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "IFAD targets 84m rural beneficiaries with record $11.7bn investment drive",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbF84SktYTG1KVkxyMnB0QVNCVFRZMTlCaTZKZmd0M0JpWkY3bU5oVWY0d0JLZHhZSVlmX1ZqNUdocGJMNUtNQ2lsdVVWLWhJZjhURmJ5M081dWtQUVNNWjJjUGt1UElLa2RiZU9HcGRTQmxaZ1RCcjl6ZGY2eTd2WmFnVHJVV1M0NkNCczQ2T3ZMNmc4WUMtUDJtRDZmekJHS3c?oc=5",
+   "publisher": "Businessamlive",
+   "publisherUrl": "https://businessamlive.com",
+   "published": "2026-12-16T11:13:58.000Z",
+   "summary": "IFAD targets 84m rural beneficiaries with record $11.7bn investment drive &nbsp;&nbsp; Businessamlive",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "La Manouba : avancement de plus de 10 % du premier recensement agricole",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOM2k2cTBrREdfNDdlY2ZRZkFGQmNZNU9Gd1NvMjVxcHRCN2dOYlNtTkd0R3ZscnB5Um0tRmdrOXFFNjkySlRZV050UmV1S19oWkE2V25zRUJfYTdCcy1fekdBVkZyQ3ljUXNzeTRpOHZsLTBYcHdaNUhjbV93SjJiTVhUdi11UXozRFhDN3NZbFlHdkY4T0p0clRKSDViVzJYX0RwWDg3Rm9aVjgwRU9jbW8tZDPSAboBQVVfeXFMT18tX2hwLW5WY3BpRTFhSGJweFVFOWEwZnpMZXVnQ1dWRTkxNW8wLWlvZWp3M0Vnb1NBb3BHcUhybXZPcEpvV3NsQlpIbEVqT05rcWVDb0x5aTNISTNSZ2tRRUtwUEtHeGpTcjRwQ3ZIY2NGUEUxRnB2QjE0TW15Y2ZkZ09HTjR5dDY2UkUwSWxZcFBTSHBVWHFGZ1d2MXJoY2FiaUZpOWhaU2FWOWlveWZYamNERUZKbDNn?oc=5",
+   "publisher": "Nessma TV",
+   "publisherUrl": "https://www.nessma.tv",
+   "published": "2026-12-16T10:56:00.000Z",
+   "summary": "La Manouba : avancement de plus de 10 % du premier recensement agricole &nbsp;&nbsp; Nessma TV",
+   "lang": "fr",
+   "source": "gn-fr-technique",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "CRDB, development partners launch $21m agricultural financing plan",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVE4xVWx6bWM2S3R3ZGVUQVdrT3drbGViUHVwNUNLMUw1d3RlZHJLNHZvMFE5ZmVVdXl4NldZR2F2TzA5bVd2OHhVT2NLcTIzYzJhSzBOWnRheklNZTZJSnBIbFFYU0F3cmJqUjY4dmF4V202S3oyUTlzNkxFbFpoR0djdVdZYVFWbXpudk1ObE1GNG5kdVVTLTFvazYxX01IOGp5TS1wMUU0MS1Nc0ROMDBjWWdTRjV6VmdZUQ?oc=5",
+   "publisher": "The Citizen",
+   "publisherUrl": "https://www.thecitizen.co.tz",
+   "published": "2026-12-16T09:45:45.000Z",
+   "summary": "CRDB, development partners launch $21m agricultural financing plan &nbsp;&nbsp; The Citizen",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Shafaq News..Iraq elected to chair FAO regional group in 2027",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOb0FYTWhRMkhndkVTR3FQZHZ4S1dDbHBGWlJfd2pydW1kN3NqTFY2R2VzbVY3OXRJS05fbXk5cnNIYy1IX0tTczFoUElqZnFmSWVPanlvTWNYcWZ4ajZINllvV2RmNHJlUHdLRGhQVVZfN1JlNUh1SFlBWGs0QkEzWg?oc=5",
+   "publisher": "شفق نيوز",
+   "publisherUrl": "https://shafaq.com",
+   "published": "2026-12-16T07:48:39.000Z",
+   "summary": "Shafaq News..Iraq elected to chair FAO regional group in 2027 &nbsp;&nbsp; شفق نيوز",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Bago Seeks Mechanised Farming As Niger Stakeholders Demand More Investment",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPS1BrdVpjNFlLTDNuX1FkVmlvbGhuMWlfYnlwdnRBTUpaeXRWQVZEQ1lKUmtVaENIRE1WZHlRbmZpQ1hfeE1ZY214S1Q5VTBZSVVLcXNhUjNiTVpydjVqYXBlQlM1ZG0waFdDbG5yNURuamQ3OVF2UUdGM2ZBVEhRWlBTcVpMVi1tTk1RcWlLY1dKbHJaSTZOYVFBZV9iUQ?oc=5",
+   "publisher": "LEADERSHIP Newspapers",
+   "publisherUrl": "https://leadership.ng",
+   "published": "2026-12-16T06:32:11.000Z",
+   "summary": "Bago Seeks Mechanised Farming As Niger Stakeholders Demand More Investment &nbsp;&nbsp; LEADERSHIP Newspapers",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Africa is paying its debts with the food it should be consuming! | Olivier De Schutter",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcEtzdTN0ajRFV1FBQ3dpT1NFM0ZYNG5YSll5WTdXNEVGblprTWx5RnhfTU5TTHVCaTQwOFpLdkllZ05aVFNLdm81MDNOVC1MR09HNkQ0TGxRSkZwS2lFZmo1UUpZNF9oX2Q2bHRxMlM2MzFfd09vSEM5TjNnWmpnNURhVTVSRFk?oc=5",
+   "publisher": "Food and Agriculture Organization",
+   "publisherUrl": "https://www.fao.org",
+   "published": "2026-12-16T06:17:28.000Z",
+   "summary": "Africa is paying its debts with the food it should be consuming! | Olivier De Schutter &nbsp;&nbsp; Food and Agriculture Organization",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 2
+  },
+  {
+   "title": "ADB Backs $400 Million Irrigation Project for 200,000 Households in Indonesia",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNcVp1VGdLMFdveXN3OUs2Z2JBT1NjQ0VIdWpMMUdwbk5hR2tXb3drakdHOWstM0pZYnpza2RLU0ZqQTBJM1czXzNOVi1PVmRFTmo5NkV6cTRrZktSUUdTWFN0eUgyaDFja0JCUUJqREhuNFdLLXVnQ2x5cmdJSGtuYnotTDY5N0owWVRNQUlmWGl1T0pNSFpSNk9LOTVzM1FoTnFEYUJUQXF5RmE0SWtER1UwcGtISTJ5NG5YUmFRSWZMc05YR3YxVNIBzgFBVV95cUxQdkhkWFhtZEFEemtIc0x3SHFVNnNNQTBhTVpkSUU1ZjRmS2ltRlhTYU1sVnVrODJzSzMxczc3aTBaN19GdnpYaEFfQzkzczdmT3Q0NmIyWlhoakZfSklTaGdPSUlwdXFPRHVUN05QYTVWV1Q3RVZUTnlvMXdmOTU0dUdCUkhuVnRJV2VQckwxRXZfb0kySUJLaFFJVG5Ta3BEeWRPR1pEaTd6YWttUER3Z05xN2JDMHRwTElIZWdlV0JWNEVlMXhjYVdBcndOdw?oc=5",
+   "publisher": "Devdiscourse",
+   "publisherUrl": "https://www.devdiscourse.com",
+   "published": "2026-12-16T05:43:51.000Z",
+   "summary": "ADB Backs $400 Million Irrigation Project for 200,000 Households in Indonesia &nbsp;&nbsp; Devdiscourse",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Kano Farmers Recount Gains from Solidaridad Intervention Reaching 11,700 Beneficiaries",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNbWtoNFl1V01LdmFyMFJKN1V3Y3BYd2xjY3IwTWNVNE5PM0JPVEZaU1g4OG5wWi0xYXdBQ2V2LW41ZW54TnFoTHd6bk5kNGNXVGc5aGoyMEVqel9fQ01RRlVhZ1hQc1NBcU5aVmczY3RqWTVMNngtTk9iRGVJWlZLVXFwRDJ3TlJwNGNBRWQyNA?oc=5",
+   "publisher": "The Trumpet Newspaper",
+   "publisherUrl": "https://thetrumpet.ng",
+   "published": "2026-12-15T21:51:23.000Z",
+   "summary": "Kano Farmers Recount Gains from Solidaridad Intervention Reaching 11,700 Beneficiaries &nbsp;&nbsp; The Trumpet Newspaper",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "G20 leaders should recommend food and fertilizer corridors",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSmUzclZFRFBXVUhHcHM0V01lR2dLSWtLV0xOZ2tjRHR5ZlZONm1oZ1hwbEJiVGp5VGRoVlZuSi03bVBCa3RSNmR6Z3E5TnpncThUNXV1R21MTXF4LXQ1bFU2S3d2ZWFISms3anhCWHgzTFJ3NzhIa2VpdFJwOVA3bkQwcEVfYUwxNFgwdzVzaDIzTGVGa3hyT0J4QjA1YVpOUkJiSXdNUkvSAa4BQVVfeXFMUGJZczRsMjU0N3JfUE53SlhVZzlGaWlXbWdSVE9vbDFEZFpwTWoybWVWVGZERURmMkxXanVhUXpDM0lINmp4WDFwTVhDOXVtc1Z1UUN0anVQbURmaVZfTXBsWDdZU2RGdjNLMlRrU2lISW1PNUhORHBpY1lKN3lHeEZQTUpnYlFsVXgtWl83SDZDOTB0NDFpdkRwUmFyNGhUVDFoMTFTdTRLUXZjZWhB?oc=5",
+   "publisher": "WION",
+   "publisherUrl": "https://www.wionews.com",
+   "published": "2026-12-15T18:58:00.000Z",
+   "summary": "G20 leaders should recommend food and fertilizer corridors &nbsp;&nbsp; WION",
+   "lang": "en",
+   "source": "gn-en-prices",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Leave wetlands and embrace lucrative fish farming, Museveni tells Bunyoro",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMjlNXzhQODJRT25OZnhfY05SQnJEc2tFbHFyMHVDdkZER1h4WmVTYVBYSUNtY3VPQkpTLWJSbWpQazhzaDAxanpwbWQ5V0ZMVndIV2RJX1pYQmZsSnhZblJxLUVLM0Q1QUtkN2x4Wmk4ai1WNU9YV2Y1ekxkay04ZjVfNVo1WDhmNG9sVGNrODhkaVNCSXNabmZVeW5lVUVNQnRUZkgtaURQQTVyU1dBUFBMTUVlNnNVQ3lqOGptSlBTMHpLaXpR?oc=5",
+   "publisher": "Daily Monitor",
+   "publisherUrl": "https://www.monitor.co.ug",
+   "published": "2026-12-15T18:33:13.000Z",
+   "summary": "Leave wetlands and embrace lucrative fish farming, Museveni tells Bunyoro &nbsp;&nbsp; Daily Monitor",
+   "lang": "en",
+   "source": "gn-en-irrigation",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "ofi Cuts Cocoa Scope 3 FLAG Emissions 16%",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxON2xXaXVzeDNNUThPR29IN3FhV2Y1YXI2MVFvTkVfbHllVkVoVG44N3l2c3lhaWFtSFVOMjlTVUVCQW9WSV9CdUw0bFNUSnJuOFRqTTFEVlp0YndjQk5OVWdoSXRBRjhKbnFHTEU4REZLTG55ZmNSMVZHLTRqcE5VTzhFUUVvbjBVcnFr?oc=5",
+   "publisher": "ESG News",
+   "publisherUrl": "https://esgnews.com",
+   "published": "2026-12-15T15:56:09.000Z",
+   "summary": "ofi Cuts Cocoa Scope 3 FLAG Emissions 16% &nbsp;&nbsp; ESG News",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Tea farmers pin hopes on govt-backed revival of Mabale factory",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdjFCRzE3YUhkY00xSEozdzkzalk2djNvckk2b0pLdm1CeTI1dzg4LXQ0RUJhMGlwU0J4Y19zMlBUcjZmbTV1VERaNG1SbUdMZWtubGJCaGluUFg2R2tHRXYtUTNXT2lWcEJ6Q2xsazRYaWtleVRQbkEwZTZhdUFGdzY1dnJoZkNvaDVvSjJvVUhyTDlOVThkMERFNjMza3EzVjUtTzhzR3JBQXlEQlJ4LS1sN0wtTGJ0YWtpSWNROA?oc=5",
+   "publisher": "Daily Monitor",
+   "publisherUrl": "https://www.monitor.co.ug",
+   "published": "2026-12-15T13:42:33.000Z",
+   "summary": "Tea farmers pin hopes on govt-backed revival of Mabale factory &nbsp;&nbsp; Daily Monitor",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [],
+   "score": 2
+  },
+  {
+   "title": "Faster Cooking Beans For Africa",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBGeXpvaVJVMUROU084V3RvdHBCb2RFVUc3bFl1UXd3ZjN0ejNqR3RfWTFFTE1TVUdQR01YUGRrQ3ZEOU1pTElHdGxISFZMUjBOem41bjBWZ3REZnRnczFvVHdQYUNONUp4M0MzNHNlZUQwVzVBWWc?oc=5",
+   "publisher": "The National Tribune",
+   "publisherUrl": "https://www.nationaltribune.com.au",
+   "published": "2026-12-16T23:39:26.000Z",
+   "summary": "Faster Cooking Beans For Africa &nbsp;&nbsp; The National Tribune",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Africa must compete harder for Gulf capital",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPeGRLakJxRVM3Z25TVlVSeVpRckxVblF5dDRyVGZOYnh6aEJ1MWpoMEd5WHlvSVBkSW9YeUdqZ3JfaHdIbnowNEE3aXdJa2dsYXNtUlpSbFJBYi1peDFZNWRWbl9KSDhwYTJuVFI4S3lKX1p2TzloLXdtT2RvY0R6VUppMA?oc=5",
+   "publisher": "Herald.co.zw",
+   "publisherUrl": "https://www.heraldonline.co.zw",
+   "published": "2026-12-16T22:01:35.000Z",
+   "summary": "Africa must compete harder for Gulf capital &nbsp;&nbsp; Herald.co.zw",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "G20’s Miami Summit Shifts Focus, Testing Africa’s Development Priorities",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcEI3MHpMRFdvdGpLZ0dGbzBORXNMcnFZdng3NjBRSDM2M3V0RkNNVkdpbmw0WWtLelZDMEpaRlFvYXZZaWtMdjFhTWNfNGFZbG9IRHpjT3FGMVNHLS1rNk8xMEtfLXJjczMtUVp4TTBzX2JSOEljV2xTTURYLXlYOGNqYUpVVVE4N19Bd2NfSGROOG5OVThMRm9ZdUhGTlQ3UDJSVHY2bw?oc=5",
+   "publisher": "DNE Africa",
+   "publisherUrl": "https://africa.dailynewsegypt.com",
+   "published": "2026-12-16T19:09:08.000Z",
+   "summary": "G20’s Miami Summit Shifts Focus, Testing Africa’s Development Priorities &nbsp;&nbsp; DNE Africa",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Ivory Coast: Alassane Ouattara Dissolves CEPICI and Reconfigures Investment Attraction Framework",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQT0Joa3cwVmFPbGlSbFFMb2h6ODRCUERvcTMtX1ZOVmY5UEUyd0FJUDJyeS1JRnNJc2N4b0ZuS3I4Z2dxemF4Y1BWQ0tRLWZuYkxXSXpMSTdTU3FvM01hczE5eFhxcnhOeEVRQUJZREhhLW1oQVhpc2U4alJfQzdTNXNpZlBZcnRzc25FbHdFakxfTzE3UDIyNC1MaHhBU2NoRER2TEsxQzZlZ3RsZ2J2RnVKVlV1LS1KVXVmT0JINGN0aHI3Mk5taFV4ZW55XzUyUUc2NmxCeHo?oc=5",
+   "publisher": "Financial Afrik",
+   "publisherUrl": "https://www.financialafrik.com",
+   "published": "2026-12-16T18:32:17.000Z",
+   "summary": "Ivory Coast: Alassane Ouattara Dissolves CEPICI and Reconfigures Investment Attraction Framework &nbsp;&nbsp; Financial Afrik",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Capital-investissement : Le groupe L’Archer mise sur Ring Africa pour financer les start-up d’Afrique centrale",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQTm9Vb3RvdHpVX3FrQVBBM1p2cGZyc0QyZDJyNm1USDRDeW13X3UtTkJGT3B5LU1sdm85S3pndUg5TXhZMXdfQUZ0WG93M1dCYUJNSC13VTN2akpFN0tFLUZncWZwT2RpSkxoVlRfQ1ZyVUxxM1hKTTNFUzRoZ2hXZWZNOWJkaV83UXNNRzg4d0dLMnh3cWhzQlJvTWx2MzNMNllHcktpYmtnMGlOM0pfd1hrUWEzQnB4anFEZGtHRG9SYU01RnBEQ0gzalVvSnRzUlZn?oc=5",
+   "publisher": "leconomie.info",
+   "publisherUrl": "https://leconomie.info",
+   "published": "2026-12-16T17:31:13.000Z",
+   "summary": "Capital-investissement : Le groupe L’Archer mise sur Ring Africa pour financer les start-up d’Afrique centrale &nbsp;&nbsp; leconomie.info",
+   "lang": "fr",
+   "source": "gn-fr-afrique",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "'India is champion of Global South': Diplomats hail strong partnership at Haryana-Africa Conclave; seek deeper investments",
+   "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOUzljSXhPNW8tZUphVktxTHU1V0pGTVd3S2VfRDR1blBldnBEQlR3U1hnZUVhTi11YTZZRTdnQlVmbFdRTGdDcGVPamZjWE5pRmVxYVV2VVpfaE45bGVRWmtITHJPdzNHd0dRY1RUZU5PLVRIbU5Pc1dlQWdXRUdiZEpHRGNYQXppVGNHZHZfSXBkaEtPdHRoM3VOSDZuVzlkaDNRRXZkNUhxY2lfWmY0c1ZRUjdadGFfLW9PZ0RuQlk1cHNSYVh1MGEwa1kwQWNPdTljUjRnaWpIeWlYMnQ1dnVFNEtTMC1VZjVyNWMzR0tOU3hGcU16anVyWkFjbzFtS2c?oc=5",
+   "publisher": "ANI News",
+   "publisherUrl": "https://www.aninews.in",
+   "published": "2026-12-16T15:21:00.000Z",
+   "summary": "'India is champion of Global South': Diplomats hail strong partnership at Haryana-Africa Conclave; seek deeper investments &nbsp;&nbsp; ANI News",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "South Africa's inflation hits highest level in nearly two years",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZkhNaHBiNVl6T3NBU3V3WXBoMmtVclBuSlpnc3hXZUY1aW8wSkNqSmhTcmk0QkhOVmFWbmZJa1ZWNkZXaWxCWHBWNGFzVmthZDZIYXI3aTdMYmNZTUo5cHFxWWdsTmZpVXNwNEw1NEhCU2RqWTV3dkViQWdzU1djMmV6a2RYUU9iblVqZks5OUFnZVNfdUhhTzAtZTZXZ2xndjBRcE9HNlc4OUU?oc=5",
+   "publisher": "Big News Network.com",
+   "publisherUrl": "https://www.bignewsnetwork.com",
+   "published": "2026-12-16T15:14:00.000Z",
+   "summary": "South Africa's inflation hits highest level in nearly two years &nbsp;&nbsp; Big News Network.com",
+   "lang": "en",
+   "source": "gn-en-prices",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "IMF finds African borrowers face higher interest rates while savers receive smaller returns",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNclFiQU9KRjVIZThtd0ZyeTVYUmFKeXVwMWFtb1pKYS1FdTJiY1ZkbkZqb2tqQkd1VXdIQ1FTRVNBREI3UHN6a1pGZnMyYXRXV2ZmakNKSjE2ZDU5OVFacmlIOVpCYW1VOE1wbGhseUxJeDkwczh1blpzWnVuenByUnBPaHlJZzk3anVCU1hTTWFqMTEzVW9HVU85UG5ZTDd1Ym8yWFhkcGQzWF81dUQ0dnhSV1kxOUpLeUFHODBiVV9JOXg4VGt3SUxid3UtYkZUTXcwUHh3S2xLRWM?oc=5",
+   "publisher": "Channel Africa",
+   "publisherUrl": "https://www.channelafrica.co.za",
+   "published": "2026-12-16T15:06:33.000Z",
+   "summary": "IMF finds African borrowers face higher interest rates while savers receive smaller returns &nbsp;&nbsp; Channel Africa",
+   "lang": "en",
+   "source": "gn-en-prices",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Tunisie et Islamabad négocieront au plus vite l’accord commercial préférentiel",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNVjAyT3haTklRZ0ppVjhFR1dCdEVtaTB5dThmeWZ4RmNxd09MQkxkWWJNVFpvNTJDUmJVTkU1VE9FU01GRjdNOGh4cE9fMFVuR3FfVTZXUER0UnRJU3NjdnRTRDNfYm5XUHpyRHhhSGo0WFJxMWFYNGJVc05jMnQxdjRmOWQzS3pWb2RLQXUtMXpCb2xiczhwS1p1VkNoZFFKRDIzWDFncTBmb2EtQVJwMTlwS0F4S2IyUUE?oc=5",
+   "publisher": "African Manager",
+   "publisherUrl": "https://africanmanager.com",
+   "published": "2026-12-16T15:05:52.000Z",
+   "summary": "Tunisie et Islamabad négocieront au plus vite l’accord commercial préférentiel &nbsp;&nbsp; African Manager",
+   "lang": "fr",
+   "source": "gn-fr-afrique",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Google Africa Applied AI Lab holds first demo day in Accra",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5LQ29RNm1HeXh5X2xlNUsyZVp3Z0NyLXBsaHp5QlNHWUxoamJkWExBN3d3cW9aQW1DUno1dTd2QnM1N3J2QWxQOFRFcVJKeS1kbXdqWExVbDA5aWpQZmlKcWVoRUJmaWdZc2c?oc=5",
+   "publisher": "tech dot africa",
+   "publisherUrl": "https://tech.africa",
+   "published": "2026-12-16T14:10:00.000Z",
+   "summary": "Google Africa Applied AI Lab holds first demo day in Accra &nbsp;&nbsp; tech dot africa",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Égypte : la Banque africaine de développement mobilise 100 millions de dollars pour le projet solaire « Energy Valley »",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUWJyd2pUdEMzRDNjSzZqRjRXZjVRa0tqQ2FQYTRGbFJKeVFwbGZIUkg4SV9JLTlFSHdlMXdNdHEzaWN2MWRfdWphT1FPZTNiTkJydHkzOXp1b3JRX3dfWlhWVGlxZjViMW1XLVoycmNKb0NXQ3ZwM0NuWjBnZDdleGstMTc2eUdnMU9tOHJrcTg2YjhiUW54VmlQWDZWaGNCby1pT25ha2R0ZzFKQjdxNg?oc=5",
+   "publisher": "African Development Bank Group",
+   "publisherUrl": "https://www.afdb.org",
+   "published": "2026-12-16T13:30:59.000Z",
+   "summary": "Égypte : la Banque africaine de développement mobilise 100 millions de dollars pour le projet solaire « Energy Valley » &nbsp;&nbsp; African Development Bank Group",
+   "lang": "fr",
+   "source": "gn-fr-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "William Grant & Sons India net profit jumps 97% in FY26",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxON0pfcUNvdnZRVC1sRVRtUW9rYmM4SzBXeC0xQnhOdC1LNzRPRHUzeUNlcmprOUxzUXQtRXlTTWRNdG9YQzkzeUNRN3VfRnNYS2ZWVUZzQUdlOWpoSXBzZHJkSWVmV3pRU0FXTVJULTRwWUg2VVVPUmJEVGJKT2pZYkpZYklrRmpPUE5UU293?oc=5",
+   "publisher": "Food Business Middle East & Africa",
+   "publisherUrl": "https://www.foodbusinessmea.com",
+   "published": "2026-12-16T12:34:06.000Z",
+   "summary": "William Grant & Sons India net profit jumps 97% in FY26 &nbsp;&nbsp; Food Business Middle East & Africa",
+   "lang": "en",
+   "source": "gn-en-opportunities",
+   "kind": "opportunity",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Whey protein prices surge as manufacturers turn to MPC85 for cost efficiency – DCA Market Intelligence",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNTDgzTmxUOExaeU5LbDRzYWpoVF9zZ1JpeFdDcUxJMm1qT0lNbXFxdHZfNWNET05UTmFYLVpqemhySjR0bnFlUFdkNXJDN3A4dm1xZjFMalN2SmtCWFQ1a2ZaaU8zV1RJaERxSWtDZVFReHhQXzIzUHlYZ0FVOGFlMFBTSHFBQXlCck94MnNjR3FPZGo3TndkZlBkOHlwdWYzTHNfQ2JfbEpUSUxZZjF3VWh6d2RuQ3Q1Y241YjhfR2xsbkdUVEoyQjVaYUxPZw?oc=5",
+   "publisher": "Food Business Middle East & Africa",
+   "publisherUrl": "https://www.foodbusinessmea.com",
+   "published": "2026-12-16T12:10:33.000Z",
+   "summary": "Whey protein prices surge as manufacturers turn to MPC85 for cost efficiency – DCA Market Intelligence &nbsp;&nbsp; Food Business Middle East & Africa",
+   "lang": "en",
+   "source": "gn-en-prices",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "South Sudan urged to position itself as East Africa’s Trade and Investment hub",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYzZTYnhqT2ZDclBWUERLS25ud1VCRXRxaUtMQzQ4bW8wLV9Gc001V1o3ajZ3eVp6aFo0ZWhmMGcwMHVZdU9MRTlHQmJnRkpHZGg2MldMUlNzbUd1SE9KQVhyTlZyN0g2cTBiVmVKWEN5NERRRTJvcHNlSVdkeVpETkFRV3NLWEtoR3JnN08xLXdCbzhBbzBpMmtYYk1iaktT0gGmAUFVX3lxTE5Kd2I5S1k4U3dCZUlYejRDSHB5empGdnROMlJXYlc1WE4xZG5nMkVQVWVkUzZTZHJpMFBjUXU5SjFqTnVVa2dPSXlROEo3QWxoTHNLVXVWcHp6UkplRExoYWlFWnhlZGJrbF9TVGVpbWh1ajNoTV9qT0g0dXpNcFc0aEp3TGM4eUhzaVVoYndaVUludlNsUFpIYjVkVzFjTFFNOHFpQ2c?oc=5",
+   "publisher": "Eye Radio",
+   "publisherUrl": "https://eyeradio.org",
+   "published": "2026-12-16T12:06:14.000Z",
+   "summary": "South Sudan urged to position itself as East Africa’s Trade and Investment hub &nbsp;&nbsp; Eye Radio",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Cote d'Ivoire: SARA 2027 Belongs on Your Calendar!!",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOYThCZ00wSEdfNWZMVnRJcUROZ0VETkJLVFVkWlN4aEpzbWhZd0RQN1NVaGx0YVdkbFJDS1dTOXd5amg1akt6bE1yNVVmMlVzVXc5QU1XdFVPZFlJc2ZWS3FnSnloZW4yQkVDbHVFYk05MDMwTVlVN0dGMVZvQ0xZTld1OTc5QXNzY21RUElGXzlhUTROUDVoRV9Yb01oNk96aVN6endqTXhEek9ydHNuaU9aeWY?oc=5",
+   "publisher": "Agroberichten Buitenland",
+   "publisherUrl": "https://www.agroberichtenbuitenland.nl",
+   "published": "2026-12-16T11:58:31.000Z",
+   "summary": "Cote d'Ivoire: SARA 2027 Belongs on Your Calendar!! &nbsp;&nbsp; Agroberichten Buitenland",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [],
+   "score": 1
+  },
+  {
+   "title": "Africa’s takeaways from Trump’s G20",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdG1WXzFHamZua3VwdUhMdUJfS1NrZU8tRjNlM052ZGRiaTRodU9IT1JiWXJnaVRSSGFfb0NIdThlQmhyb2xSNHl0ampmNjl0MEN1emhveEhHc0czRV9QVWJfc0RvLUpEZG5PT3BMaGNMcmdMSldzTW04WmNQZ0JnOEFIWkV3ZkF5cHFB?oc=5",
+   "publisher": "African Business",
+   "publisherUrl": "https://african.business",
+   "published": "2026-12-16T11:24:42.000Z",
+   "summary": "Africa’s takeaways from Trump’s G20 &nbsp;&nbsp; African Business",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Sierra Leone’s Stabilization Gains Are Being Tested by Renewed Economic Pressure",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVi1uMjFEaHM0cW9pR2EtRmwwSElSaTBrSzNxUlpvbU5uX2tRaXg5RUYzNnVraGUtM1g4cllPbERUZ1B3SEVwTGFLcGRIVEt2R0FPMXZndGNuajh6QlZKUkk0ZmktYlY5cGNPaTVsV2hvU0YxM3QxMnN5cnMtcmpVTmpUY3BNbDkyWHRKemd0djU3c3V5VHNQbGl3aXQtYkJnMVRPbA?oc=5",
+   "publisher": "Africa.com",
+   "publisherUrl": "https://africa.com",
+   "published": "2026-12-16T11:01:31.000Z",
+   "summary": "Sierra Leone’s Stabilization Gains Are Being Tested by Renewed Economic Pressure &nbsp;&nbsp; Africa.com",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Ghanaian company features on Bloomberg's prestigious top African startups list",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYlhkb25rT2xXVU5rV3ZLSFB3aGVDRVg4U2NRQ1FXVHo2NlBkMUVIMFFneWNjX3pxMFhzNWdOeEV0VzdKUWVKenJ6Q1lwaTJpVFBFVW81d2Uya1B1YUN4WFo3cDFZSlhqOWpOdXJwSzBXTS13eEJHVklsR3BYUXJFRHdFVTRRbktEVy1WenM0dWNxT1ZlaWVBV29Lc2NnbTRELVpEYzNjdFZCdw?oc=5",
+   "publisher": "Yen News",
+   "publisherUrl": "https://yen.com.gh",
+   "published": "2026-12-16T10:40:29.000Z",
+   "summary": "Ghanaian company features on Bloomberg's prestigious top African startups list &nbsp;&nbsp; Yen News",
+   "lang": "en",
+   "source": "gn-en-ai",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Monetary policy can work in sub-Saharan Africa, IMF research finds",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8ya0w3S3BaX2lCaFRhSnZYaUM2ZUljQmxjbDdwZ2xfdHhOeVZ5SVc4aUNWRGRrcFRPY1ZhTWxnWWs5Y2ROYWN3cUduX0FZRW9aeGNWTUU3eDE5SjZ4NnpOaFVveTVyb2cxakRib1gyQW4tQ05RWl9RMmdNT2pMUQ?oc=5",
+   "publisher": "DNE Africa",
+   "publisherUrl": "https://africa.dailynewsegypt.com",
+   "published": "2026-12-16T10:39:16.000Z",
+   "summary": "Monetary policy can work in sub-Saharan Africa, IMF research finds &nbsp;&nbsp; DNE Africa",
+   "lang": "en",
+   "source": "gn-en-prices",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Turning household organic waste into resources for greener cities",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxON0g5bkQyalk4dkIzUGZsU3ViSXRVdmtPZURmanNpQXJ5OTZFb1NYbjdjdzVibnNValZ3T1JlVUZ6MWtacGh4bHVmaFdObDN5WUdmUVQ0OTFMRkZoT04zWnhSWUo3Q01JR1VYaGZwZnkxY2I1WHowLXJUX2V1M0NBTE53UGdsbk5SYTRfZGJPdWJxSUxROVU0ZDhqVmFGZzRRLTROaWpfMTRtRUVlR3ZXZ0pxbVJkb1lQekV0c2Y5M1ZmYmdw?oc=5",
+   "publisher": "Food and Agriculture Organization",
+   "publisherUrl": "https://www.fao.org",
+   "published": "2026-12-16T10:24:40.000Z",
+   "summary": "Turning household organic waste into resources for greener cities &nbsp;&nbsp; Food and Agriculture Organization",
+   "lang": "en",
+   "source": "gn-en-cameroon",
+   "kind": "news",
+   "regions": [],
+   "score": 1
+  },
+  {
+   "title": "GSIF Africa Deploys €12.3 Million to Support African SMEs",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOLXhLaEZnWkFScllYNktKalltNzZWYkZweU84S2h2SE1xd3h6WFIyUkJHOXktejdtRlBMSWRpQU0wZE80YUNLMXBsUXlweDhGTXFUb1V3M29XWnNOMVFoeFNvRHhrbmJpY29UV1QxRFRabDAzdnlhTURWN091U0tDelVYUXl5X3d0Q29r?oc=5",
+   "publisher": "Serrari Group",
+   "publisherUrl": "https://serrarigroup.com",
+   "published": "2026-12-16T09:56:50.000Z",
+   "summary": "GSIF Africa Deploys €12.3 Million to Support African SMEs &nbsp;&nbsp; Serrari Group",
+   "lang": "en",
+   "source": "gn-en-investment",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "Turn natural resources into wealth, Ndejembi tells Africa",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZDE3eXhmSG41WV9YM0RPTWYxVkJYMjIzWXRlZEZRdW5ZVFBIMHNLS2ZjT3k2VmpRb24wOHhic1NHeXhhNERMT3pVbHliX0RoamtTOExLeVF0WWVQQTJnMnBzWHZqV3RaWmpOTndsSXByWHpMOTdZZXVEaEtxcWcxeFpOTjV6c2xIS2Ixdk9uQkNiMVpLMXpzQzI2QXNmSEZ2NllvRmdCb3Bwa1UzWWNZc3BJSG0yV0Vm?oc=5",
+   "publisher": "The Citizen",
+   "publisherUrl": "https://www.thecitizen.co.tz",
+   "published": "2026-12-16T09:04:01.000Z",
+   "summary": "Turn natural resources into wealth, Ndejembi tells Africa &nbsp;&nbsp; The Citizen",
+   "lang": "en",
+   "source": "gn-en-institutions",
+   "kind": "news",
+   "regions": [
+    "AF"
+   ],
+   "score": 1
+  },
+  {
+   "title": "STARS Fellowship Programme 2027: Research Funding and Mentorship for Early-Career Researchers in Developing Countries",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9RWFY0VUdfT1o1bHI0NTNJdGk5RldzS1l4V0tGRDRYc3pLY19nd1djZldob3d3V3pJbW5VY0lZZDhoQ2FneWdxdm5HTV9YWVhMOGRmeEl3NVQ4OEJrbExIaTVEMzQzNWVfRGJpbHNKZmxfWC1lenc?oc=5",
+   "publisher": "Global South Opportunities",
+   "publisherUrl": "https://www.globalsouthopportunities.com",
+   "published": "2026-12-16T22:23:43.000Z",
+   "summary": "STARS Fellowship Programme 2027: Research Funding and Mentorship for Early-Career Researchers in Developing Countries &nbsp;&nbsp; Global South Opportunities",
+   "lang": "en",
+   "source": "gn-en-opportunities",
+   "kind": "opportunity",
+   "regions": [],
+   "score": 0
+  },
+  {
+   "title": "Call for Proposals: WACA ResIP 2 Funding for Research Institutions",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcmd2bTVkaWRTU2ZiSW53UHJWZjAxOWRsU2Nra0stYkVPc3RGUzh5VW1ndjhhN09Kb1diWHBWVktPVmF4bUpYWUdnVlVIaE41eGlHdjRJZ1BOOHlBclFSZzJGNldHQ3ZqemdYeTZPSy05dW10UURBMHczUER5U3Z1RDFtN3NSRW50SXp1ZEVKcVF6Mkd5WG1XUU1lU3ZSMEpqeE9tYmxhWGRad1BS0gGyAUFVX3lxTE9MdDVxZGhfRVlrZDk0S2ZRLXhtejZTSFFXRjBEMWhBaS02WjhGUUY5dTk2Tm5GZFdzc3FqMWlHS3VBQ0ZaM1FTeUdBSzJwcEpzZGNsX2ZmUW56dzJWUEw1NTd4X2lnQ0dTZXkyZGtZT2RqbUItVDExbnV1OHVqNTFOZzNUZFZ4TGFhTUF2TlpuMHhxM1hURlRyOWhSalltV1l1b296VzVhTDNQMmNfWXprNnc?oc=5",
+   "publisher": "fundsforNGOs - Grants and Resources for Sustainability",
+   "publisherUrl": "https://www2.fundsforngos.org",
+   "published": "2026-12-16T06:10:54.000Z",
+   "summary": "Call for Proposals: WACA ResIP 2 Funding for Research Institutions &nbsp;&nbsp; fundsforNGOs - Grants and Resources for Sustainability",
+   "lang": "en",
+   "source": "gn-en-opportunities",
+   "kind": "opportunity",
+   "regions": [],
+   "score": 0
+  },
+  {
+   "title": "Which Grants Can a Kenyan Community-Based Organisation Apply for With Its Own Registration Certificate?",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQZGZEV29oVnN3TXRTZlgzdTI5cHI3N2lDSVpjWXBwU0ZYak9pVlZWelNFMXdLTGt5X3dKVHBPS3ZVc1ZkZWFBSm1ndHR5ZjduM2ZOdDZ6ZVprbmFaUjhXQ1RNZ3RaYXZTcExBT3hmZ19FYVlJNWV4OFhjR3JSLW1DM2RyVDl1Mk1scXRXeVpTT2FJZWJlMHJfYTJSRWJxaklhbFFkdGczNWktV05FOUJfaDNTY09fRlY5SDFwSEt6SmFQNnoxM003VmVMN2Q2UXE5cWlF0gHYAUFVX3lxTE5TM2NvY051TUpILXJ5SUtqNVNMaE9PSnBabjdvblB6dVM0bVVqTXVqd0VBbnVBd1otMk82UFgzNFcyMWZOT3FaUXlVX3VJSUtMcjRQeXNncmZiekRFczhUaHozVHZvTTJCWWFCTWdoeWZuN3F0WUNjdTh6Y1NZaTBhOEZhbHBFbkxhMC1hVXQteE10RWhjMU1aQWJXX0gwa0ZyYUozVWxDdzhaNk9YSmZfVXUtaV9BNVpseWFtZUFQNjN4cEMxUE1GeWZTbm15U3ZMc3JYdm1MbQ?oc=5",
+   "publisher": "fundsforNGOs - Grants and Resources for Sustainability",
+   "publisherUrl": "https://www2.fundsforngos.org",
+   "published": "2026-12-15T13:55:47.000Z",
+   "summary": "Which Grants Can a Kenyan Community-Based Organisation Apply for With Its Own Registration Certificate? &nbsp;&nbsp; fundsforNGOs - Grants and Resources for Sustainability",
+   "lang": "en",
+   "source": "gn-en-opportunities",
+   "kind": "opportunity",
+   "regions": [],
+   "score": 0
+  }
+ ]
+}
