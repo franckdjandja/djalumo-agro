@@ -1135,3 +1135,129 @@ SRC: Dangote Industries investment plan, Reuters via Nairametrics, 9 December 20
 SRC: AFP via Enerdata, 9 December 2026|AFP via Enerdata, 9 décembre 2026|https://www.enerdata.net/publications/daily-energy-news/dangote-announces-usd68bn-expansion-plan-across-africa-2030.html
 SRC: British International Investment, 14 December 2026|British International Investment, 14 décembre 2026|https://www.bii.co.uk/en/news-insight/news/bii-announces-1-7-billion-commitment-to-india-at-14th-uk-india-economic-and-financial-dialogue-2/
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot area, motor pump, rented land, hired labour, nursery on 4 January 2027; operating cost excludes equipment; the 20% case raises the price of NPK, potassium sulphate and calcium nitrate|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, zone de Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 ; coût d’exploitation hors équipement ; le cas à +20 % relève le prix du NPK, du sulfate de potassium et du nitrate de calcium|https://agro.djalumo.com/planner
+@@ cocoa-the-traced-plot-becomes-the-rule|2026-12-16|Solutions and technologies|Solutions et technologies|cacao-parcelle|field
+K: cocoa, cameroon, field-record, policy
+T: Cocoa: the traced plot becomes the rule on 30 December
+T: Cacao : la parcelle tracée devient la règle le 30 décembre
+S: From 30 December, cocoa sold in the EU must name its plot. Cameroon sends 84.6% of its bean exports to Europe. Here is what each lot must prove.
+S: Dès le 30 décembre, le cacao vendu dans l’UE doit nommer sa parcelle. Le Cameroun envoie 84,6 % de ses fèves en Europe. Ce que chaque lot doit prouver.
+EN:
+From 30 December 2026, a large or medium operator that places cocoa on the European Union market has to name the land it came from. Micro and small operators follow on 30 June 2027. The dates come from Regulation (EU) 2025/2650, which amended the EU deforestation regulation.
+
+Cameroon is directly exposed. In the 2025-2026 season, 113,528 of its 125,469 tonnes of exported beans went to Europe, 84.6%, according to the season review of the ONCC, the national cocoa and coffee board. The season was already a hard one: 247,914 tonnes marketed, down 19.9%, and bean exports worth 400.9 billion FCFA, down 63%.
+
+What the buyer now asks of each lot fits in four lines. The coordinates of the plot: a GPS point, or a polygon when the plot is larger than 4 hectares. Proof that no forest was cleared on it after 31 December 2020. Proof that it was grown under the laws of Cameroon, from land rights to labour and tax. And a chain of records that links each bag to its plot.
+
+The tools are arriving. On 9 December in Douala, Cameroon launched CamerTrace, a national digital platform that traces cocoa and coffee from the plot. “There was a missing link: a popular tool able to make traceability available to all,” said Omer Malédy, executive secretary of the cocoa and coffee interprofessional council (CICC), as reported by Cameroon Tribune.
+
+The cost question remains open. A study by the European Commission’s Joint Research Centre and FAO, published this year, finds that 68% of Cameroon’s cocoa households earn less than a living income, set at 277,136 FCFA a month for a family of 5.2 people. Mapping a plot and keeping its records is work. If the farmer carries it alone, it comes out of that income.
+
+The logic is the one of our field record from Foumbot: where, when, what was applied and what was harvested, plot by plot. A plot that keeps such a record can answer the buyer before the question is asked.
+
+Exporters, cooperatives: in your supply chain, who pays for mapping the plot?
+FR:
+À partir du 30 décembre 2026, un grand ou moyen opérateur qui met du cacao sur le marché de l’Union européenne doit nommer la terre d’où il vient. Les micro et petites entreprises suivent le 30 juin 2027. Ces dates viennent du règlement (UE) 2025/2650, qui a modifié le règlement européen contre la déforestation.
+
+Le Cameroun est en première ligne. Pendant la campagne 2025-2026, 113 528 des 125 469 tonnes de fèves exportées sont allées en Europe, soit 84,6 %, selon le bilan de l’ONCC, l’Office national du cacao et du café. La campagne était déjà difficile : 247 914 tonnes commercialisées, en baisse de 19,9 %, et des exportations de fèves de 400,9 milliards de FCFA, en baisse de 63 %.
+
+Ce que l’acheteur demande désormais à chaque lot tient en quatre lignes. Les coordonnées de la parcelle : un point GPS, ou un polygone si la parcelle dépasse 4 hectares. La preuve qu’aucune forêt n’y a été défrichée après le 31 décembre 2020. La preuve qu’il a été produit selon le droit camerounais, du foncier au travail et à la fiscalité. Et une chaîne d’enregistrements qui relie chaque sac à sa parcelle.
+
+Les outils arrivent. Le 9 décembre à Douala, le Cameroun a lancé CamerTrace, une plateforme numérique nationale qui trace le cacao et le café depuis la parcelle. « Il y avait chez nous un chaînon manquant : un outil populaire capable de démocratiser la traçabilité », a déclaré Omer Malédy, secrétaire exécutif du Conseil interprofessionnel du cacao et du café (CICC), cité par Cameroon Tribune.
+
+La question du coût reste ouverte. Une étude du Centre commun de recherche de la Commission européenne et de la FAO, publiée cette année, établit que 68 % des ménages cacaoyers du Cameroun gagnent moins que le revenu vital, fixé à 277 136 FCFA par mois pour une famille de 5,2 personnes. Cartographier une parcelle et tenir ses registres demande du travail. Si le producteur le porte seul, il le paie sur ce revenu.
+
+C’est la logique de notre relevé de terrain à Foumbot : où, quand, ce qui a été apporté et ce qui a été récolté, parcelle par parcelle. Une parcelle qui tient un tel registre répond à l’acheteur avant qu’il pose la question.
+
+Exportateurs, coopératives : dans votre filière, qui paie la cartographie de la parcelle ?
+SRC: European Commission, Regulation on deforestation-free products, application dates set by Regulation (EU) 2025/2650|Commission européenne, règlement sur les produits zéro déforestation, dates fixées par le règlement (UE) 2025/2650|https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en
+SRC: ONCC 2025-2026 season review, via Sika Finance|Bilan de la campagne 2025-2026 de l’ONCC, via Sika Finance|https://www.sikafinance.com/marches/cameroun-les-exportations-de-cacao-chutent-de-35-a-125-469-tonnes_63452
+SRC: Journal du Cameroun, August 2026 (bean export value)|Journal du Cameroun, août 2026 (valeur des exportations de fèves)|https://fr.journalducameroun.com/cacao-les-exportations-camerounaises-chutent-de-63-en-2025-2026/
+SRC: Cameroon Tribune, 10 December 2026 (CamerTrace)|Cameroon Tribune, 10 décembre 2026 (CamerTrace)|https://www.cameroon-tribune.cm/article.html/83431/fr.html/details_2
+SRC: European Commission Joint Research Centre and FAO, Bridging the Living Income Gap for Cocoa Producers in Cameroon, 2026|Centre commun de recherche de la Commission européenne et FAO, Réduire l’écart de revenu vital des producteurs de cacao au Cameroun, 2026|https://publications.jrc.ec.europa.eu/repository/handle/JRC143181
+SRC: Actu Cameroun, 15 December 2026|Actu Cameroun, 15 décembre 2026|https://actucameroun.com/2026/12/15/cacao-au-cameroun-68-des-menages-producteurs-vivent-sous-le-seuil-du-revenu-decent/
+@@ gabon-petrol-rise-and-one-irrigated-hectare|2026-12-17|Markets and prices|Marchés et prix|gabon-essence|planner
+K: markets, water, central-africa, season-planner
+T: Gabon’s petrol rise: +33,000 FCFA per irrigated hectare
+T: Essence au Gabon : 33 000 FCFA de plus par hectare irrigué
+S: Gabon lifts petrol from 595 to 795 FCFA a litre on 1 January. For one hectare of tomato on a motor pump, that is 33,000 FCFA more per season.
+S: Le Gabon porte l’essence de 595 à 795 FCFA le litre au 1er janvier. Pour un hectare de tomate à la motopompe, 33 000 FCFA de plus par saison.
+EN:
+On 1 January 2027, a litre of petrol in Gabon goes from 595 to 795 FCFA, and diesel from 575 to 775 FCFA: 200 FCFA more on each. The government spokesman, Emmanuel Eyeghe Nze, announced it on 10 December, and the Council of Ministers confirmed it on 15 December.
+
+The State still pays part of the bill. Without subsidy, the spokesman said, petrol would cost about 1,060 FCFA and diesel 1,310 FCFA. After the rise, the State still covers 265 FCFA per litre of petrol and 535 FCFA per litre of diesel. According to Gabonreview, the monthly subsidy had grown from 7 to 38 billion FCFA.
+
+Even after the rise, petrol stays cheaper in Gabon than in Cameroon. A litre of super costs 840 FCFA in Cameroon, unchanged since February 2024. State support for it fell from 205 FCFA per litre in November to 52 FCFA in December, according to the price structure of the CSPH reported by Cameroun24.
+
+What does this mean for an irrigated hectare? Our Season Planner puts the motor pump’s need at 163 litres of petrol for one hectare of open field tomato (Foumbot area, nursery on 4 January 2027, rented land, hired labour). At Cameroon’s price, that is 137,000 FCFA, 3.9% of the hectare’s operating cost of 3.53 million FCFA.
+
+At Gabon’s prices, the same hectare spends 97,000 FCFA on petrol today and 130,000 FCFA from January. The rise adds 33,000 FCFA, about a tenth of the margin the Planner expects for that hectare (316,000 FCFA). Without any subsidy, the bill would reach 173,000 FCFA.
+
+Fuel is a small line in the budget, but it is paid in the dry months, when the pump is needed most. And diesel, up 200 FCFA as well, will reach the trucks that carry crates to market.
+
+Growers: does a fuel rise change how you water, or only what you keep?
+FR:
+Au 1er janvier 2027, le litre d’essence passe au Gabon de 595 à 795 FCFA, et celui du gasoil de 575 à 775 FCFA : 200 FCFA de plus sur chacun. Le porte-parole du gouvernement, Emmanuel Eyeghe Nze, l’a annoncé le 10 décembre, et le Conseil des ministres l’a confirmé le 15 décembre.
+
+L’État paie encore une partie de la facture. Sans subvention, a indiqué le porte-parole, l’essence coûterait environ 1 060 FCFA et le gasoil 1 310 FCFA. Après la hausse, l’État prend toujours en charge 265 FCFA par litre d’essence et 535 FCFA par litre de gasoil. Selon Gabonreview, la subvention mensuelle était passée de 7 à 38 milliards de FCFA.
+
+Même après la hausse, l’essence reste moins chère au Gabon qu’au Cameroun. Le litre de super coûte 840 FCFA au Cameroun, inchangé depuis février 2024. Le soutien de l’État y est passé de 205 FCFA par litre en novembre à 52 FCFA en décembre, selon la structure des prix de la CSPH rapportée par Cameroun24.
+
+Qu’est-ce que cela change pour un hectare irrigué ? Notre Planificateur de saison estime le besoin de la motopompe à 163 litres d’essence pour un hectare de tomate en plein champ (zone de Foumbot, pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée). Au prix camerounais, cela fait 137 000 FCFA, 3,9 % du coût d’exploitation de l’hectare, qui est de 3,53 millions de FCFA.
+
+Aux prix gabonais, le même hectare dépense 97 000 FCFA d’essence aujourd’hui et 130 000 FCFA dès janvier. La hausse ajoute 33 000 FCFA, environ un dixième de la marge que le Planificateur attend pour cet hectare (316 000 FCFA). Sans aucune subvention, la facture atteindrait 173 000 FCFA.
+
+Le carburant est une petite ligne du budget, mais il se paie pendant les mois secs, quand la motopompe sert le plus. Et le gasoil, lui aussi en hausse de 200 FCFA, atteindra les camions qui portent les cageots au marché.
+
+Producteurs : une hausse du carburant change-t-elle votre façon d’arroser, ou seulement ce qui vous reste ?
+SRC: Government of Gabon, spokesman’s announcement of 10 December 2026, via EcoMatin|Gouvernement du Gabon, annonce du porte-parole du 10 décembre 2026, via EcoMatin|https://ecomatin.net/le-gabon-annonce-une-hausse-de-200-fcfa-sur-le-litre-de-carburant-des-2027
+SRC: RFI via allAfrica, 14 December 2026|RFI via allAfrica, 14 décembre 2026|https://fr.allafrica.com/stories/202612140440.html
+SRC: Tchadinfos, 13 December 2026 (prices without subsidy and remaining support)|Tchadinfos, 13 décembre 2026 (prix sans subvention et soutien restant)|https://tchadinfos.com/2026/12/13/gabon-hausse-de-200-fcfa-du-litre-dessence-et-de-gasoil-des-le-1er-janvier-2027/
+SRC: Gabonreview, December 2026 (monthly subsidy)|Gabonreview, décembre 2026 (subvention mensuelle)|https://www.gabonreview.com/gabon-le-litre-dessence-a-795-fcfa-et-le-gasoil-a-775-fcfa-des-janvier-2027/
+SRC: Gabon Media Time, Council of Ministers of 15 December 2026|Gabon Media Time, Conseil des ministres du 15 décembre 2026|https://gabonmediatime.com/gabon-la-hausse-de-200-fcfa-du-litre-de-carburant-confirmee-pour-le-1er-janvier-2027/
+SRC: CSPH price structure for December 2026, via Cameroun24|Structure des prix de la CSPH pour décembre 2026, via Cameroun24|https://cameroun24.net/article/77184-carburants-au-cameroun-la-subvention-de-letat-au-super-seffondre-de-75-en-decembre-voici-ce-qui-change.html
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot area, motor pump, rented land, hired labour, nursery on 4 January 2027; 163 l of petrol per season, same quantity at each price, rounded to the thousand FCFA; expected margin 316,000 FCFA|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, zone de Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 ; 163 l d’essence par saison, même quantité à chaque prix, arrondi au millier de FCFA ; marge attendue 316 000 FCFA|https://agro.djalumo.com/planner
+@@ this-week-in-agriculture-5|2026-12-18|This week in agriculture No. 5|L’essentiel agricole n° 5|essentiel-agricole-05|planner
+K: weekly-digest, cameroon, agro-industry, finance
+T: This week in agriculture No. 5: operators, wheat and water
+T: L’essentiel agricole n° 5 : opérateurs, blé et eau
+S: 20.7 billion FCFA for eleven operators, the World Bank’s priorities, a cocoa centre in Ndzana, wheat and Benin’s water: five verified news items.
+S: 20,7 milliards de FCFA pour onze opérateurs, les priorités de la Banque mondiale, le cacao de Ndzana, le blé et l’eau du Bénin : cinq actualités vérifiées.
+EN:
+This week, money went to operators, a cocoa centre and wheat research. A grower still pays for three months before the first sale.
+
+1. Cameroon plans 20.7 billion FCFA for the projects of eleven private operators under its import substitution policy. Palm oil takes 12 billion, 58% of the envelope, including 9.4 billion for Covagro in Abong-Mbang; maize in the Noun, fish farming in the Moungo and rice share the rest. (EcoMatin, 15 Dec)
+
+2. The World Bank Group named agriculture, agribusiness and sustainable forestry among its priorities for private investment and jobs in Cameroon, on 14 December in Yaoundé. The food sector employs 4.7 million people, 42% of the workforce, and the Bank has 5.1 billion USD of active commitments across 21 projects. (Business in Cameroon, 16 Dec)
+
+3. A post-harvest centre opened in Ndzana, Centre region, on 11 December pays 200 FCFA more per kilo of fresh cocoa beans. Built by Puratos with the cooperative COOPACE, it can handle 1,000 tonnes and cost 460 million FCFA. (Cameroon Tribune, 14 Dec; Business in Cameroon, 15 Dec)
+
+4. Cameroon looks to Ethiopia for wheat: 2 to 4 t/ha at home against 5 to 6 t/ha there. Researchers visited the Ethiopian Institute of Agricultural Research in October, and a three-year plan of 30.9 billion FCFA starts in 2027. (News du Cameroun, 17 Dec)
+
+5. Benin obtained 875 million USD in pledges on 8 December in Abu Dhabi for the first phase of its water programme, 2027 to 2029, including solar irrigation for 5,000 farms. (La Nouvelle Tribune, Dec)
+
+Our reading: the money goes to operators and networks. In our Season Planner, one hectare of open field tomato in the Foumbot area, nursery on 4 January 2027, rented land, hired labour, motor pump, spends 3.23 million FCFA, equipment included, before its first sale in April. Its cash turns positive in June.
+
+Growers: who carries your hectare until the first sale?
+FR:
+Cette semaine, l’argent est allé aux opérateurs, à un centre cacao et à la recherche sur le blé. Le producteur, lui, paie encore trois mois avant sa première vente.
+
+1. Le Cameroun prévoit 20,7 milliards de FCFA pour les projets de onze opérateurs privés, au titre de sa politique d’import-substitution. L’huile de palme en prend 12 milliards, 58 % de l’enveloppe, dont 9,4 milliards pour Covagro à Abong-Mbang ; le maïs dans le Noun, la pisciculture dans le Moungo et le riz se partagent le reste.
+
+2. Le Groupe de la Banque mondiale a placé l’agriculture, l’agro-industrie et la forêt durable parmi ses priorités pour l’investissement privé et l’emploi au Cameroun, le 14 décembre à Yaoundé. Le secteur alimentaire emploie 4,7 millions de personnes, 42 % des actifs, et la Banque a 5,1 milliards USD d’engagements actifs sur 21 projets.
+
+3. Un centre post-récolte ouvert à Ndzana, région du Centre, le 11 décembre paie 200 FCFA de plus par kilo de fèves de cacao fraîches. Construit par Puratos avec la coopérative COOPACE, il traite 1 000 tonnes et a coûté 460 millions de FCFA.
+
+4. Le Cameroun regarde vers l’Éthiopie pour le blé : 2 à 4 t/ha chez lui contre 5 à 6 t/ha là-bas. Des chercheurs ont visité l’Institut éthiopien de recherche agricole en octobre, et un plan triennal de 30,9 milliards de FCFA démarre en 2027.
+
+5. Le Bénin a obtenu 875 millions USD d’engagements le 8 décembre à Abou Dhabi pour la première phase de son programme eau, de 2027 à 2029, dont l’irrigation solaire de 5 000 exploitations.
+
+Notre lecture : l’argent va aux opérateurs et aux réseaux. Dans notre Planificateur de saison, un hectare de tomate en plein champ dans la zone de Foumbot, pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée, motopompe, dépense 3,23 millions de FCFA, équipement compris, avant sa première vente en avril. Sa trésorerie redevient positive en juin.
+
+Producteurs : qui porte votre hectare jusqu’à la première vente ?
+SRC: EcoMatin, 15 December 2026|EcoMatin, 15 décembre 2026|https://ecomatin.net/covagro-camvert-taofit-le-cameroun-prevoit-207-milliards-fcfa-pour-financer-les-projets-de-onze-operateurs-prives
+SRC: Business in Cameroon, 16 December 2026|Business in Cameroon, 16 décembre 2026|https://www.businessincameroon.com/agriculture/1612-17406-world-bank-names-agribusiness-a-priority-for-investment-and-jobs-in-cameroon
+SRC: Cameroon Tribune, 14 December 2026|Cameroon Tribune, 14 décembre 2026|https://cameroon-tribune.cm/article.html/83554/fr.html/details_2
+SRC: Business in Cameroon, 15 December 2026|Business in Cameroon, 15 décembre 2026|https://www.businessincameroon.com/agriculture/1512-17391-cameroon-new-cocoa-center-offers-farmers-premiums-covers-post-harvest-costs
+SRC: News du Cameroun, 17 December 2026|News du Cameroun, 17 décembre 2026|https://www.newsducamer.com/production-de-ble-le-cameroun-retourne-a-lecole-ethiopienne/
+SRC: La Nouvelle Tribune, December 2026|La Nouvelle Tribune, décembre 2026|https://lanouvelletribune.info/2026/12/pacte-national-pour-leau-2026-2030-a-abou-dhabi-le-benin-mobilise-875-millions-des-son-lancement/
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot area, motor pump, rented land, hired labour, nursery on 4 January 2027; cumulative cash need of 3,225,254 FCFA from January to March, equipment included; first sales in April; cumulative cash positive in June|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, zone de Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 ; besoin de trésorerie cumulé de 3 225 254 FCFA de janvier à mars, équipement compris ; premières ventes en avril ; trésorerie cumulée positive en juin|https://agro.djalumo.com/planner
