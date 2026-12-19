@@ -985,9 +985,9 @@ Producteurs : où votre saison perd-elle le plus, avant ou après la récolte ?
 SRC: Cameroon Tribune, 7 and 8 December 2026|Cameroon Tribune, 7 et 8 décembre 2026|
 SRC: Koaci, 7 December 2026|Koaci, 7 décembre 2026|
 SRC: Investir au Cameroun, 8 and 9 December 2026|Investir au Cameroun, 8 et 9 décembre 2026|
-SRC: Fruitnet, November 2026|Fruitnet, novembre 2026|
+SRC: Fruitnet, November 2026|Fruitnet, novembre 2026|https://www.fruitnet.com/eurofruit/cameroon-banana-shipments-on-the-rise/273320.article
 SRC: World Bank, 8 December 2026|Banque mondiale, 8 décembre 2026|
-SRC: African Development Bank Group, December 2026|Groupe de la Banque africaine de développement, décembre 2026|
+SRC: Proshare, relaying the African Development Bank Group, 8 December 2026|Proshare, d’après le Groupe de la Banque africaine de développement, 8 décembre 2026|https://proshare.co/articles/afdb-launches-us990000-hortisun-project-to-strengthen-tomato-value-chain-and-support-30000-farmers
 SRC: Space in Africa, 8 December 2026|Space in Africa, 8 décembre 2026|
 @@ cucumber-in-flower-leaves-drying-out|2026-12-12|Field journal|Journal de terrain|concombre|field
 K: field-record, cucumber, climate
@@ -1261,3 +1261,43 @@ SRC: Business in Cameroon, 15 December 2026|Business in Cameroon, 15 décembre 2
 SRC: News du Cameroun, 17 December 2026|News du Cameroun, 17 décembre 2026|https://www.newsducamer.com/production-de-ble-le-cameroun-retourne-a-lecole-ethiopienne/
 SRC: La Nouvelle Tribune, December 2026|La Nouvelle Tribune, décembre 2026|https://lanouvelletribune.info/2026/12/pacte-national-pour-leau-2026-2030-a-abou-dhabi-le-benin-mobilise-875-millions-des-son-lancement/
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot area, motor pump, rented land, hired labour, nursery on 4 January 2027; cumulative cash need of 3,225,254 FCFA from January to March, equipment included; first sales in April; cumulative cash positive in June|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, zone de Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 ; besoin de trésorerie cumulé de 3 225 254 FCFA de janvier à mars, équipement compris ; premières ventes en avril ; trésorerie cumulée positive en juin|https://agro.djalumo.com/planner
+@@ tomato-pests-on-a-quarter-hectare|2026-12-19|Field journal|Journal de terrain|ravageurs-site-secondaire|field
+K: field-record, tomato, cameroon, season-planner
+T: Tomato pests: a season of whiteflies and rot on 0.25 ha
+T: Ravageurs de la tomate : aleurodes et pourriture sur 0,25 ha
+S: Our secondary plot in Foumbot fought whiteflies, caterpillars and fruit rot all season. What it changed in the Season Planner, figures included.
+S: Notre parcelle secondaire de Foumbot a lutté toute la saison contre aleurodes, chenilles et pourriture. Ce que cela a changé, chiffres à l’appui.
+EN:
+From November 2024 to July 2025, the Djalumo Agro pilot farmed a second plot of 0.25 hectares on marshy ground in Foumbot, alongside its main site. Plate 7 of our field record tells its story.
+
+The groundwork was done properly. The nursery was raised under insect netting and the tomato was staked in rows. The fruit was of good quality.
+
+The pressure never let up. Whiteflies, caterpillars and fruit rot had to be fought all season, and local prices stayed low. The second phase covered its costs at best; the third made no profit.
+
+That season changed our Season Planner. The treatment programme now follows the crop stages of the standard itinerary, and disease pressure is read from the rainfall of the flowering and harvest months.
+
+For one hectare of open field tomato in Foumbot (nursery on 4 January 2027, rented land, hired labour, motor pump), crop protection comes to 539,000 FCFA, 15% of the operating cost of 3.53 million FCFA, equipment excluded. Fungicides take 400,000 FCFA (20 kg of a metalaxyl-based product and 80 kg of mancozeb), insecticide 64,000 FCFA, and the spraying programme 30 days of labour, or 75,000 FCFA. Two knapsack sprayers, 90,000 FCFA, sit in the equipment budget.
+
+On the 0.25 hectares of the secondary site, the same programme comes to about 135,000 FCFA.
+
+The photo shows a worker inspecting the staked tomato plants on the secondary site.
+
+Growers: on your tomatoes, what costs you more, insects or rot?
+FR:
+De novembre 2024 à juillet 2025, le pilote de Djalumo Agro a cultivé une deuxième parcelle de 0,25 hectare sur un terrain marécageux de Foumbot, à côté de son site principal. La planche 7 de notre relevé de terrain raconte cette saison.
+
+Le travail de base a été bien fait. La pépinière a été conduite sous filet anti-insectes et la tomate tuteurée en rangs. Les fruits étaient de bonne qualité.
+
+La pression n’a jamais baissé. Il a fallu lutter toute la saison contre les aleurodes, les chenilles et la pourriture des fruits, et les prix locaux sont restés bas. La deuxième phase a au mieux couvert ses coûts ; la troisième n’a dégagé aucun bénéfice.
+
+Cette saison a changé notre Planificateur de saison. Le programme de traitement suit désormais les stades de l’itinéraire technique de référence, et la pression des maladies se lit dans la pluie des mois de floraison et de récolte.
+
+Pour un hectare de tomate en plein champ à Foumbot (pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée, motopompe), la protection des cultures coûte 539 000 FCFA, soit 15 % du coût d’exploitation de 3,53 millions de FCFA, hors équipement. Les fongicides en prennent 400 000 FCFA (20 kg d’un produit à base de métalaxyl et 80 kg de mancozèbe), l’insecticide 64 000 FCFA, et le programme de pulvérisation 30 jours de travail, soit 75 000 FCFA. Deux pulvérisateurs à dos, 90 000 FCFA, figurent dans le budget d’équipement.
+
+Sur les 0,25 hectare du site secondaire, le même programme revient à environ 135 000 FCFA.
+
+La photo montre un ouvrier qui inspecte les plants de tomate tuteurés du site secondaire.
+
+Producteurs : sur votre tomate, qu’est-ce qui vous coûte le plus, les insectes ou la pourriture ?
+SRC: Djalumo Agro field record, plate 7, secondary site, November 2024 to July 2025|Relevé de terrain Djalumo Agro, planche 7, site secondaire, novembre 2024 à juillet 2025|https://agro.djalumo.com/field
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, motor pump, rented land, hired labour, nursery on 4 January 2027: fungicides 400,000 FCFA, insecticide 64,000 FCFA, protection labour 75,000 FCFA, operating cost 3,525,419 FCFA; 0.25 ha: 134,750 FCFA|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 : fongicides 400 000 FCFA, insecticide 64 000 FCFA, main-d’œuvre de protection 75 000 FCFA, coût d’exploitation 3 525 419 FCFA ; 0,25 ha : 134 750 FCFA|https://agro.djalumo.com/planner
