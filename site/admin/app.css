@@ -57,7 +57,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn.primary:hover { background: var(--green-2); }
 .btn.danger { color: var(--danger); border-color: #E7C3B9; }
 .btn:disabled { opacity: .5; cursor: default; }
-input[type=text], input[type=email], input[type=search], select, textarea { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 11px; min-height: 38px; }
+input[type=text], input[type=email], input[type=password], input[type=search], select, textarea { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 11px; min-height: 38px; }
 input:focus, select:focus, textarea:focus, .btn:focus-visible, .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 textarea { width: 100%; min-height: 84px; resize: vertical; }
 label.f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-2); }
@@ -147,3 +147,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
   dl.kv { grid-template-columns: 1fr; gap: 2px 0; }
   dl.kv dd { margin-bottom: 8px; }
 }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.linkish:hover { color: var(--green); }
+.login form + form { margin-top: 12px; }

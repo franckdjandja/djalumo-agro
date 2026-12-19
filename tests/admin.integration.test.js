@@ -260,3 +260,40 @@ test('passkeys: added from a session, then a login without email for 30 days; a 
   await sql`select purge_expired()`;
 });
 
+
+// Identifier and password -----------------------------------------------------------------------------------
+test('passwords: a member with a temporary password logs in with an identifier, chooses their own, and the hash stays secret', opts, async () => {
+  const owner = await signIn(OWNER, '10.10.0.1');
+  const add = await call({ method: 'POST', body: { action: 'team_add', email: 'amina@example.org', username: 'amina.k', displayName: 'Amina', role: 'editor', password: 'Hq7tZm4KpW2xNc9R' }, cookie: owner, ip: '10.10.0.1' });
+  assert.equal(add.status, 200, add.text);
+  const [u] = await sql`select username, password_hash, must_change_password from admin_users where email = 'amina@example.org'`;
+  assert.equal(u.username, 'amina.k'); assert.match(u.password_hash, /^scrypt\$32768\$8\$1\$/); assert.equal(u.must_change_password, true);
+  const dup = await call({ method: 'POST', body: { action: 'team_add', email: 'other@example.org', username: 'amina.k', role: 'viewer' }, cookie: owner, ip: '10.10.0.1' });
+  assert.equal(dup.status, 409);
+
+  await sql`delete from rate_limits`;
+  assert.equal((await call({ method: 'POST', body: { action: 'password_login', identifier: 'amina.k', password: 'bad password 1' }, ip: '10.10.0.2' })).status, 401);
+  const login = await call({ method: 'POST', body: { action: 'password_login', identifier: 'amina.k', password: 'Hq7tZm4KpW2xNc9R' }, ip: '10.10.0.2' });
+  assert.equal(login.status, 200, login.text);
+  const c = login.headers['set-cookie'].match(/__Host-dj_admin=([^;]+)/)[1];
+  assert.equal((await call({ query: 'r=overview', cookie: c })).json.error, 'password_change_required');
+  assert.equal((await call({ method: 'POST', body: { action: 'password_change', next: 'Lavande du Noun 2027' }, cookie: c })).status, 200);
+  assert.equal((await call({ query: 'r=overview', cookie: c })).status, 200);
+  const [after] = await sql`select must_change_password, password_changed_at from admin_users where email = 'amina@example.org'`;
+  assert.equal(after.must_change_password, false); assert.ok(after.password_changed_at);
+  const [s] = await sql`select method from admin_sessions order by created_at desc limit 1`;
+  assert.equal(s.method, 'password');
+
+  const team = await call({ query: 'r=team', cookie: owner });
+  assert.equal(team.text.includes('scrypt'), false);
+  const row = team.json.team.find((r) => r.email === 'amina@example.org');
+  assert.equal(row.has_password, true); assert.equal(row.must_change_password, false);
+  const logged = await sql`select action, detail::text as detail from audit_log where action in ('auth.password_login', 'auth.password_failed', 'auth.password_changed', 'admin.add')`;
+  assert.ok(logged.some((r) => r.action === 'auth.password_changed'));
+  assert.equal(logged.some((r) => r.detail.includes('scrypt') || r.detail.includes('Lavande')), false, 'the journal never holds a password or its hash');
+
+  // The owner gives a new temporary password: the member's sessions close at once.
+  const id = row.id;
+  assert.equal((await call({ method: 'POST', body: { action: 'team_password', id, password: 'Zr8pLm2QwX5tKc7V' }, cookie: owner })).status, 200);
+  assert.equal((await call({ query: 'r=me', cookie: c })).status, 401);
+});
