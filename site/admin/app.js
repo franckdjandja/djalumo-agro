@@ -45,6 +45,8 @@
   const ACTION = {
     'auth.login': 'Connexion', 'auth.logout': 'Déconnexion', 'auth.link_sent': 'Lien de connexion envoyé', 'auth.link_failed': 'Lien de connexion non envoyé',
     'auth.link_invalid': 'Lien de connexion refusé', 'auth.revoke': 'Session fermée', 'auth.revoke_others': 'Autres sessions fermées',
+    'auth.passkey_login': 'Connexion par clé d’accès', 'auth.passkey_failed': 'Clé d’accès refusée', 'auth.passkey_unknown': 'Clé d’accès inconnue',
+    'auth.passkey_added': 'Clé d’accès ajoutée', 'auth.passkey_removed': 'Clé d’accès retirée',
     'status.change': 'Statut modifié', 'note.add': 'Note ajoutée', 'person.erase': 'Données personnelles effacées', 'data.export': 'Export',
     'admin.add': 'Administrateur ajouté', 'admin.update': 'Administrateur modifié',
     'newsletter.run': 'Envoi de la newsletter lancé', 'newsletter.issue': 'Édition composée et envoyée', 'newsletter.cancel': 'Édition annulée',
@@ -80,6 +82,7 @@
     newsletter_subscribers: 'Abonnés à la newsletter et leur consentement.', notes: 'Notes internes de suivi.',
     audit_log: 'Journal des connexions et des modifications, non modifiable.', admin_users: 'Comptes de l’administration et leurs rôles.',
     admin_sessions: 'Sessions ouvertes (seule une empreinte du secret est gardée).', admin_login_tokens: 'Liens de connexion à usage unique (empreintes).',
+    admin_passkeys: 'Clés d’accès des administrateurs (Face ID, Touch ID, Windows Hello) : seule la clé publique est gardée.', admin_webauthn_challenges: 'Défis à usage unique des clés d’accès, valables 5 minutes.',
     rate_limits: 'Compteurs anti-abus des formulaires (adresses réseau hachées).', schema_migrations: 'Versions du schéma déjà appliquées.',
     request_contexts: 'Provenance de chaque demande : pays, région et ville du réseau, appareil, page, site d’origine, campagne.',
     newsletter_issues: 'Éditions de la newsletter : quotidiennes, hebdomadaires ou composées à la main.', newsletter_issue_articles: 'Articles de chaque édition.',
@@ -94,6 +97,9 @@
     already_exists: 'Cette adresse a déjà un accès.', confirmation_mismatch: 'L’adresse de confirmation ne correspond pas.',
     already_erased: 'Ces données sont déjà effacées.', db_not_configured: 'La base de données n’est pas configurée sur le serveur.',
     not_cancellable: 'Cette édition est déjà envoyée ou annulée.',
+    passkey_unknown: 'Cette clé d’accès n’est pas reconnue sur ce site. Connectez-vous une fois par lien e-mail, puis ajoutez cet appareil dans Mon compte.',
+    passkey_failed: 'La vérification de la clé d’accès a échoué. Réessayez.', passkey_exists: 'Cet appareil a déjà une clé d’accès.',
+    passkey_cancelled: 'Opération annulée.', passkey_unsupported: 'Ce navigateur ne prend pas en charge les clés d’accès.',
     server_error: 'Erreur du serveur. Réessayez ; si elle persiste, consultez les journaux Vercel.', network: 'Connexion impossible. Vérifiez le réseau.'
   };
 
@@ -147,18 +153,69 @@
   }
   const showError = (e) => { if (!e.silent) toast(ERRORS[e.code] || 'Une erreur est survenue.', true); };
 
+  // Passkeys (WebAuthn) ----------------------------------------------------------------------------
+  const passkeySupported = () => !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
+  const enc = (buf) => { let s = ''; for (const b of new Uint8Array(buf)) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const dec = (s) => { const t = s.replace(/-/g, '+').replace(/_/g, '/'); const bin = atob(t + '='.repeat((4 - (t.length % 4)) % 4)); return Uint8Array.from(bin, (c) => c.charCodeAt(0)).buffer; };
+  const deviceName = (u = navigator.userAgent) => {
+    const o = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Mac OS X/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : /Linux/.test(u) ? 'Linux' : 'Appareil';
+    const b = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : '';
+    return b ? `${o}, ${b}` : o;
+  };
+  const credentialError = (e) => Object.assign(new Error('passkey'), { code: e && e.name === 'NotAllowedError' ? 'passkey_cancelled' : e && e.name === 'InvalidStateError' ? 'passkey_exists' : e && e.code ? e.code : 'passkey_failed' });
+  async function passkeyLogin() {
+    if (!passkeySupported()) throw Object.assign(new Error('passkey'), { code: 'passkey_unsupported' });
+    const { options: o } = await post('passkey_login_options');
+    let cred;
+    try {
+      cred = await navigator.credentials.get({ publicKey: { ...o, challenge: dec(o.challenge), allowCredentials: (o.allowCredentials || []).map((c) => ({ ...c, id: dec(c.id) })) } });
+    } catch (e) { throw credentialError(e); }
+    const r = cred.response;
+    return post('passkey_login_verify', { credential: { id: cred.id, rawId: enc(cred.rawId), type: cred.type, authenticatorAttachment: cred.authenticatorAttachment || undefined,
+      clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {},
+      response: { clientDataJSON: enc(r.clientDataJSON), authenticatorData: enc(r.authenticatorData), signature: enc(r.signature), userHandle: r.userHandle ? enc(r.userHandle) : undefined } } });
+  }
+  async function passkeyRegister(name) {
+    if (!passkeySupported()) throw Object.assign(new Error('passkey'), { code: 'passkey_unsupported' });
+    const { options: o } = await post('passkey_register_options');
+    let cred;
+    try {
+      cred = await navigator.credentials.create({ publicKey: { ...o, challenge: dec(o.challenge), user: { ...o.user, id: dec(o.user.id) }, excludeCredentials: (o.excludeCredentials || []).map((c) => ({ ...c, id: dec(c.id) })) } });
+    } catch (e) { throw credentialError(e); }
+    const r = cred.response;
+    return post('passkey_register_verify', { name, credential: { id: cred.id, rawId: enc(cred.rawId), type: cred.type, authenticatorAttachment: cred.authenticatorAttachment || undefined,
+      clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {},
+      response: { clientDataJSON: enc(r.clientDataJSON), attestationObject: enc(r.attestationObject), transports: r.getTransports ? r.getTransports() : [] } } });
+  }
+  function passkeyCard(onDone) {
+    const name = h('input', { type: 'text', maxlength: '80', value: deviceName(), 'aria-label': 'Nom de l’appareil' });
+    const btn = h('button', { class: 'btn primary', onclick: async () => {
+      btn.disabled = true;
+      try { await passkeyRegister(name.value.trim()); state.passkeys = (state.passkeys || 0) + 1; toast('Clé d’accès ajoutée. La prochaine fois, connectez-vous avec Face ID, Touch ID ou Windows Hello.'); onDone && onDone(); }
+      catch (e) { if (e.code !== 'passkey_cancelled') showError(e); }
+      btn.disabled = false;
+    } }, 'Ajouter cet appareil');
+    return h('div', { class: 'row' }, h('label', { class: 'f', style: 'flex:1;min-width:200px' }, 'Nom de l’appareil', name), btn);
+  }
+
   // Login -------------------------------------------------------------------------------------------
   function login(message) {
     document.title = 'Connexion · Djalumo Agro';
     const box = h('div');
     const input = h('input', { type: 'email', name: 'email', required: true, autocomplete: 'email', placeholder: 'vous@djalumo.com', 'aria-label': 'Adresse e-mail' });
-    const btn = h('button', { class: 'btn primary', type: 'submit' }, 'Recevoir un lien de connexion');
+    const btn = h('button', { class: 'btn' + (passkeySupported() ? '' : ' primary'), type: 'submit' }, 'Recevoir un lien par e-mail');
+    const pk = passkeySupported() ? h('button', { class: 'btn primary', type: 'button', style: 'width:100%;padding:12px 14px', onclick: async () => {
+      pk.disabled = true; box.replaceChildren();
+      try { const r = await passkeyLogin(); state.me = r.admin; state.passkeys = r.passkeys; history.replaceState(null, '', '/admin'); location.hash = '#/dashboard'; return route(); }
+      catch (e) { if (e.code !== 'passkey_cancelled') box.append(h('p', { class: 'bad' }, ERRORS[e.code] || ERRORS.passkey_failed)); }
+      pk.disabled = false;
+    } }, 'Se connecter avec Face ID') : null;
     const form = h('form', {
       onsubmit: async (ev) => {
         ev.preventDefault(); btn.disabled = true; box.replaceChildren();
         try {
           await post('login_request', { email: input.value });
-          box.append(h('p', { class: 'ok' }, 'Si cette adresse a un accès, un lien de connexion vient de lui être envoyé. Il fonctionne une seule fois, pendant 15 minutes. Pensez à regarder dans les courriers indésirables.'));
+          box.append(h('p', { class: 'ok' }, 'Si cette adresse a un accès, un lien de connexion vient d’être envoyé. Il fonctionne une seule fois, pendant 15 minutes. Pensez à regarder dans les courriers indésirables.'));
         } catch (e) { box.append(h('p', { class: 'bad' }, ERRORS[e.code] || 'Adresse invalide.')); }
         btn.disabled = false;
       }
@@ -166,9 +223,11 @@
     app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'card' },
       h('div', { class: 'brand' }, h('span', { class: 'd' }, 'D'), h('span', null, 'Djalumo Agro', h('small', null, 'Administration'))),
       h('h1', null, 'Connexion'),
-      h('p', null, 'Pas de mot de passe : saisissez votre adresse, vous recevez un lien personnel à usage unique.'),
-      message ? h('p', { class: 'bad' }, message) : null, form, box)));
-    input.focus();
+      h('p', null, passkeySupported() ? 'Pas de mot de passe : Face ID, Touch ID ou Windows Hello vous connecte en un geste.' : 'Pas de mot de passe : saisissez votre adresse, vous recevez un lien personnel à usage unique.'),
+      message ? h('p', { class: 'bad' }, message) : null,
+      pk, pk ? h('p', { class: 'small', style: 'margin:18px 0 10px' }, 'Pas encore de clé d’accès sur cet appareil ? Recevez un lien de connexion par e-mail.') : null,
+      form, box)));
+    if (!pk) input.focus();
   }
 
   // Shell -------------------------------------------------------------------------------------------
@@ -259,7 +318,12 @@
     const kinds = ['message', 'demo', 'quote', 'report'].map((k) => h('tr', { class: 'click', onclick: () => go(`#/inbox?kind=${k}`) },
       h('td', null, KIND[k]), h('td', null, nf.format(c[k + '_total'])), h('td', null, c[k + '_new'] ? pill(k === 'report' ? 'PENDING_REVIEW' : 'NEW') : '', c[k + '_new'] ? ' ' + c[k + '_new'] : '')));
     const li = d.lastIssue;
-    page('Tableau de bord', 'Vue d’ensemble des demandes, de la newsletter, des documents et du Planificateur.', null,
+    const invite = state.passkeys === 0 && passkeySupported()
+      ? h('section', { class: 'card' }, h('h2', null, 'Connectez-vous désormais avec Face ID'),
+          h('p', { class: 'small muted' }, 'Ajoutez une clé d’accès à cet appareil : la prochaine connexion se fera en un geste, sans attendre d’e-mail.'),
+          passkeyCard(dashboard))
+      : null;
+    page('Tableau de bord', 'Vue d’ensemble des demandes, de la newsletter, des documents et du Planificateur.', null, invite,
       h('div', { class: 'grid g4' },
         kpi('À traiter', state.todo || 0, state.todo ? 'messages, démos, devis et rapports' : 'tout est traité', '#/inbox?status=NEW', !!state.todo),
         kpi('Demandes sur 30 jours', c.last30, 'tous formulaires confondus', '#/inbox'),
@@ -704,7 +768,8 @@
   }
 
   async function account() {
-    const d = await api('sessions');
+    const [d, k] = await Promise.all([api('sessions'), api('passkeys')]);
+    state.passkeys = k.passkeys.length;
     const ua = (s) => {
       const u = s || '';
       const b = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : 'Navigateur';
@@ -712,10 +777,17 @@
       return o ? `${b} sur ${o}` : b;
     };
     page('Mon compte', `${state.me.email} · ${ROLE[state.me.role]}`, h('button', { class: 'btn', onclick: logout }, 'Se déconnecter'),
-      h('section', { class: 'card' }, h('h2', null, 'Sessions'),
-        h('p', { class: 'small muted' }, 'Une session dure 12 heures au plus et se ferme après 2 heures sans activité.'),
-        table([['Appareil', (r) => [ua(r.user_agent), r.id === d.current ? h('div', { class: 'sub' }, 'cette session') : null]], ['Ouverte le', (r) => when(r.created_at)], ['Dernière activité', (r) => when(r.last_seen_at)],
-          ['État', (r) => (r.live ? pill('SUBSCRIBED') : pill('ARCHIVED'))],
+      h('section', { class: 'card' }, h('h2', null, 'Clés d’accès'),
+        h('p', { class: 'small muted' }, 'Une clé d’accès vous connecte avec Face ID, Touch ID ou Windows Hello, sans e-mail et sans mot de passe. Sur iPhone et Mac, elle se synchronise par le trousseau iCloud. Ajoutez chaque appareil dont vous vous servez.'),
+        k.passkeys.length ? table([['Appareil', (r) => h('b', null, r.name || 'Clé d’accès')], ['Ajoutée le', (r) => when(r.created_at)], ['Dernière connexion', (r) => when(r.last_used_at) || h('span', { class: 'muted' }, 'jamais')],
+          ['Synchronisée', (r) => (r.backed_up ? 'oui' : 'non')],
+          ['', (r) => h('button', { class: 'btn danger', onclick: async () => { try { await post('passkey_remove', { id: r.id }); toast('Clé d’accès retirée.'); account(); } catch (e) { showError(e); } } }, 'Retirer')]], k.passkeys)
+          : h('p', { class: 'small' }, 'Aucune clé d’accès pour l’instant.'),
+        passkeySupported() ? h('div', { style: 'margin-top:12px' }, passkeyCard(account)) : h('p', { class: 'small muted' }, ERRORS.passkey_unsupported)),
+      h('section', { class: 'card', style: 'margin-top:16px' }, h('h2', null, 'Sessions'),
+        h('p', { class: 'small muted' }, 'Une session ouverte avec une clé d’accès dure 30 jours au plus et se ferme après 7 jours sans activité. Une session ouverte par lien e-mail dure 12 heures au plus et se ferme après 2 heures sans activité.'),
+        table([['Appareil', (r) => [ua(r.user_agent), h('div', { class: 'sub' }, (r.method === 'passkey' ? 'clé d’accès' : 'lien e-mail') + (r.id === d.current ? ', cette session' : ''))]], ['Ouverte le', (r) => when(r.created_at)], ['Dernière activité', (r) => when(r.last_seen_at)],
+          ['État', (r) => (r.live ? h('span', { class: 'pill SUBSCRIBED' }, 'Ouverte') : h('span', { class: 'pill ARCHIVED' }, 'Fermée'))],
           ['', (r) => (r.live && r.id !== d.current ? h('button', { class: 'btn danger', onclick: async () => { try { await post('revoke_session', { id: r.id }); toast('Session fermée.'); account(); } catch (e) { showError(e); } } }, 'Fermer') : '')]],
           d.sessions.map((s) => ({ ...s, status: s.live ? 'SUBSCRIBED' : 'ARCHIVED' }))),
         h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'btn', onclick: async () => { try { const r = await post('revoke_others'); toast(`${r.revoked} autre(s) session(s) fermée(s).`); account(); } catch (e) { showError(e); } } }, 'Fermer toutes les autres sessions'))));
@@ -745,10 +817,10 @@
     const m = location.hash.match(/^#t=([A-Za-z0-9_-]{43})$/);
     if (m) {
       history.replaceState(null, '', '/admin');
-      try { const r = await post('verify', { token: m[1] }); state.me = r.admin; location.hash = '#/dashboard'; return route(); }
+      try { const r = await post('verify', { token: m[1] }); state.me = r.admin; state.passkeys = r.passkeys; location.hash = '#/dashboard'; return route(); }
       catch (e) { return login(e.code === 'rate_limited' ? ERRORS.rate_limited : 'Ce lien n’est plus valable (il a déjà servi ou a expiré). Demandez-en un nouveau.'); }
     }
-    try { const r = await api('me'); state.me = r.admin; if (!location.hash || location.hash === '#') location.hash = '#/dashboard'; route(); }
+    try { const r = await api('me'); state.me = r.admin; state.passkeys = r.passkeys; if (!location.hash || location.hash === '#') location.hash = '#/dashboard'; route(); }
     catch (e) { if (!e.silent) login(ERRORS[e.code] || null); }
   }
   boot();
