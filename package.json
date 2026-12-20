@@ -23,6 +23,7 @@
     "check:model": "python3 scripts/model/check_model.py"
   },
   "dependencies": {
+    "@simplewebauthn/server": "^13.3.3",
     "nodemailer": "^10.2.1",
     "pdfkit": "^0.15.2",
     "postgres": "^3.4.4",
