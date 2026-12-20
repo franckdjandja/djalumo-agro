@@ -454,10 +454,10 @@ L’essentiel agricole n° 2 : où est allé le capital agricole en Afrique.
 Notre lecture : le capital est allé autour du champ plus que dans le champ. Un projet agricole entre dans la file quand il arrive chiffré.
 
 Investisseurs et banquiers agricoles : qu’est-ce qui vous fait garder un projet agricole après le premier rendez-vous ?
-SRC: Africa24, 22 November 2026|Africa24, 22 novembre 2026|
+SRC: Africa24, 22 November 2026|Africa24, 22 novembre 2026|https://africa24tv.com/cameroon-investment-forum-26-projets-retenus-pour-3-928-milliards-fcfa/
 SRC: KBC, 23 November 2026|KBC, 23 novembre 2026|https://www.kbc.co.ke/kenya-taps-unops-in-plans-to-place-one-million-acres-under-irrigation/
 SRC: FMO, 19 November 2026|FMO, 19 novembre 2026|https://www.fmo.nl/news-detail/5ef74f96-7f4e-4b48-8fde-0dc38e3dee6f/fmo-backs-seed-co-to-strengthen-climate-adaptation-and-food-security-in-africa
-SRC: FMO, 18 November 2026|FMO, 18 novembre 2026|
+SRC: FMO, 18 November 2026|FMO, 18 novembre 2026|https://www.fmo.nl/news-detail/9d98ae16-664f-41b4-8ce3-9e11c446c2a3/strengthening-climate-resilience-for-smallholder-farmers-usd-20-million-invested-in-fairtrade-access-fund-through-dfcd-aya
 SRC: Africa Private Equity News, 17 November 2026|Africa Private Equity News, 17 novembre 2026|
 @@ the-harvest-that-never-reached-the-market|2026-11-28|Field journal|Journal de terrain|relance-2025|field
 K: field-record, cucumber, post-harvest, markets
@@ -1297,3 +1297,41 @@ Sur les 0,25 hectare du site secondaire, le même programme revient à environ 1
 Producteurs : sur votre tomate, qu’est-ce qui vous coûte le plus, les insectes ou la pourriture ?
 SRC: Djalumo Agro field record, plate 7, secondary site, November 2024 to July 2025|Relevé de terrain Djalumo Agro, planche 7, site secondaire, novembre 2024 à juillet 2025|https://agro.djalumo.com/field
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, motor pump, rented land, hired labour, nursery on 4 January 2027: fungicides 400,000 FCFA, insecticide 64,000 FCFA, protection labour 75,000 FCFA, operating cost 3,525,419 FCFA; 0.25 ha: 134,750 FCFA|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 : fongicides 400 000 FCFA, insecticide 64 000 FCFA, main-d’œuvre de protection 75 000 FCFA, coût d’exploitation 3 525 419 FCFA ; 0,25 ha : 134 750 FCFA|https://agro.djalumo.com/planner
+@@ sosucam-in-cameroonian-hands-the-sugar-gap|2026-12-20|Perspective|Perspective|sosucam-sucre|planner
+K: agro-industry, cameroon, policy, markets
+T: Sosucam in Cameroonian hands: half a sugar market to regain
+T: La Sosucam aux mains camerounaises : un marché à reconquérir
+S: Sosucam returns to Cameroonian owners with less than half of the national sugar demand met at home. What the 210 million euro plan must fund first.
+S: La Sosucam revient à des actionnaires camerounais quand le pays produit moins de la moitié de son sucre. Ce que le plan de 210 millions d’euros doit financer.
+EN:
+On 18 December in Paris, the board of the Société sucrière du Cameroun (Sosucam) approved the completion of its sale. Somdia, the agro-industrial arm of the French Castel group, hands its 82% stake to Cameroonian investors led by business lawyer Joseph Pagop Noupoué. EcoMatin counts four investors at closing; five had been announced in August. The country's leading sugar producer returns to national hands.
+
+The gap they inherit is easy to measure. Cameroon consumes about 300,000 tonnes of sugar a year, according to the trade ministry and the national statistics institute, while national output usually sits between 120,000 and 160,000 tonnes. Less than half of the demand is produced at home; imports cover the rest.
+
+Sosucam enters this new chapter weakened. It produced about 85,000 tonnes in 2024 against a target of 100,000. A strike in early 2025 ended with 50,000 tonnes of cane burned, a loss the company put at 5 billion FCFA. In November, EcoMatin reported that the company has accumulated nearly 100 billion FCFA of losses in six years and now sees its goal of 130,000 tonnes of sugar in 2027 as out of reach.
+
+The buyers announced a multi-year investment programme of 210 million euros, about 137.7 billion FCFA, to modernise the factories and expand farming capacity on an estate of 27,600 hectares at Mbandjock and Nkoteng. Spread over the estate, that is about 5 million FCFA per hectare. For scale, our Season Planner budgets 4.82 million FCFA for one hectare of open field tomato in Foumbot for a single season, equipment and reserve included (nursery on 4 January 2027, rented land, hired labour, motor pump). The comparison is rough: one sum covers several years of mills and cane, the other one season of vegetables. It shows that 210 million euros is large for a balance sheet and modest for each hectare.
+
+Our reading: national ownership is a beginning, not a result. The plan will be judged on what it pays for first: cane yields per hectare, irrigation, mills that run through the campaign, and steady relations with the workforce. At every scale, from one hectare of tomato to 27,600 hectares of cane, the method does not change: cost each line before the capital goes in.
+
+If you ran Sosucam tomorrow, what would you fund first: the fields, the mills or the people?
+FR:
+Le 18 décembre à Paris, le conseil d’administration de la Société sucrière du Cameroun (Sosucam) a approuvé la finalisation de sa cession. Somdia, la branche agro-industrielle du groupe français Castel, cède ses 82 % à des investisseurs camerounais conduits par l’avocat d’affaires Joseph Pagop Noupoué. EcoMatin compte quatre investisseurs à la conclusion, alors que cinq avaient été annoncés en août. Le premier producteur de sucre du pays revient entre des mains nationales.
+
+L’écart dont ils héritent se mesure facilement. Le Cameroun consomme environ 300 000 tonnes de sucre par an, selon le ministère du Commerce et l’Institut national de la statistique, quand la production nationale se situe en général entre 120 000 et 160 000 tonnes. Moins de la moitié de la demande est produite dans le pays ; les importations couvrent le reste.
+
+La Sosucam aborde ce nouveau chapitre affaiblie. Elle a produit environ 85 000 tonnes en 2024 pour un objectif de 100 000. Une grève au début de 2025 s’est soldée par 50 000 tonnes de canne brûlées, une perte chiffrée par l’entreprise à 5 milliards FCFA. En novembre, EcoMatin rapportait que l’entreprise cumule près de 100 milliards FCFA de pertes en six ans et juge désormais hors de portée son objectif de 130 000 tonnes de sucre en 2027.
+
+Les repreneurs ont annoncé un programme d’investissement pluriannuel de 210 millions d’euros, environ 137,7 milliards FCFA, pour moderniser les usines et accroître les capacités agricoles d’un domaine de 27 600 hectares à Mbandjock et Nkoteng. Réparti sur le domaine, cela fait environ 5 millions FCFA par hectare. Pour donner l’échelle, notre Planificateur de saison prévoit 4,82 millions FCFA pour un hectare de tomate en plein champ à Foumbot sur une seule saison, équipement et réserve compris (pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée, motopompe). La comparaison est grossière : l’une couvre plusieurs années d’usines et de canne, l’autre une saison de légumes. Elle montre que 210 millions d’euros pèsent lourd dans un bilan et peu par hectare.
+
+Notre lecture : l’actionnariat national est un début, pas un résultat. Le plan sera jugé sur ce qu’il finance en premier : les rendements de canne par hectare, l’irrigation, des usines qui tournent toute la campagne et des relations apaisées avec les salariés. À toutes les échelles, d’un hectare de tomate à 27 600 hectares de canne, la méthode ne change pas : chiffrer chaque ligne avant que le capital n’entre.
+
+Si vous dirigiez la Sosucam demain, que financeriez-vous d’abord : les champs, les usines ou les hommes ?
+SRC: Financial Afrik, 19 December 2026|Financial Afrik, 19 décembre 2026|https://www.financialafrik.com/2026/12/19/cameroun-quatre-investisseurs-locaux-prennent-le-controle-de-sosucam/
+SRC: EcoMatin, 19 December 2026, four investors at closing|EcoMatin, 19 décembre 2026, quatre investisseurs à la conclusion|https://ecomatin.net/sosucam-passe-officiellement-sous-controle-camerounais-apres-quatre-mois-dattente
+SRC: Financial Afrik, 26 April 2026, demand and output from the trade ministry and the national statistics institute|Financial Afrik, 26 avril 2026, demande et production selon le ministère du Commerce et l’INS|https://www.financialafrik.com/2026/04/26/cameroun-sosucam-investit-pres-de-45-millions-usd-pour-renforcer-loffre-nationale-de-sucre/
+SRC: EcoMatin, August 2026, 210 million euro plan and 27,600 ha estate|EcoMatin, août 2026, plan de 210 millions d’euros et domaine de 27 600 ha|https://ecomatin.net/pagop-noupoue-nkontchou-noutchougouin-un-consortium-camerounais-signe-un-accord-avec-somdia-pour-racheter-sosucam
+SRC: EcoMatin, 17 November 2026, losses and the 2027 target|EcoMatin, 17 novembre 2026, pertes et objectif 2027|https://ecomatin.net/pressions-sur-la-production-retrait-de-somdia-et-revendications-sociales-les-enjeux-de-la-campagne-sucriere-2026-2027-de-sosucam
+SRC: Allafrica, 1 November 2025, 2024 output|Allafrica, 1er novembre 2025, production 2024|https://fr.allafrica.com/stories/202511030061.html
+SRC: EcoMatin, 2025 strike and 50,000 tonnes of cane burned|EcoMatin, grève de 2025 et 50 000 tonnes de canne brûlées|https://ecomatin.net/cameroun-la-production-de-sucre-seffondre-de-16-au-premier-trimestre-2025
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, motor pump, rented land, hired labour, nursery on 4 January 2027: total 4,822,311 FCFA with equipment and reserve|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 : total 4 822 311 FCFA avec équipement et réserve|https://agro.djalumo.com/planner
