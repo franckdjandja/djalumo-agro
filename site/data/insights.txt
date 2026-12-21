@@ -458,7 +458,7 @@ SRC: Africa24, 22 November 2026|Africa24, 22 novembre 2026|https://africa24tv.co
 SRC: KBC, 23 November 2026|KBC, 23 novembre 2026|https://www.kbc.co.ke/kenya-taps-unops-in-plans-to-place-one-million-acres-under-irrigation/
 SRC: FMO, 19 November 2026|FMO, 19 novembre 2026|https://www.fmo.nl/news-detail/5ef74f96-7f4e-4b48-8fde-0dc38e3dee6f/fmo-backs-seed-co-to-strengthen-climate-adaptation-and-food-security-in-africa
 SRC: FMO, 18 November 2026|FMO, 18 novembre 2026|https://www.fmo.nl/news-detail/9d98ae16-664f-41b4-8ce3-9e11c446c2a3/strengthening-climate-resilience-for-smallholder-farmers-usd-20-million-invested-in-fairtrade-access-fund-through-dfcd-aya
-SRC: Africa Private Equity News, 17 November 2026|Africa Private Equity News, 17 novembre 2026|
+SRC: Africa Private Equity News, 17 November 2026|Africa Private Equity News, 17 novembre 2026|https://www.africaprivateequitynews.com/p/grounded-investment-company-hits
 @@ the-harvest-that-never-reached-the-market|2026-11-28|Field journal|Journal de terrain|relance-2025|field
 K: field-record, cucumber, post-harvest, markets
 T: The harvest that never reached the market
@@ -535,8 +535,8 @@ Notre analyse : le climat est désormais une ligne de chaque dossier d’investi
 Chacune a un coût calculable à l’avance. Le coût de les ignorer apparaît à la récolte, quand plus rien ne peut changer.
 
 Si vous examinez des dossiers d’investissement agricole : le climat y a-t-il déjà sa propre ligne ?
-SRC: IPCC, Sixth Assessment Report, Working Group II, 2022|GIEC, sixième rapport, groupe de travail II, 2022|
-SRC: WMO, State of the Climate in Africa 2025, June 2026|OMM, État du climat en Afrique 2025, juin 2026|
+SRC: IPCC, Sixth Assessment Report, Working Group II, 2022|GIEC, sixième rapport, groupe de travail II, 2022|https://www.ipcc.ch/report/ar6/wg2/
+SRC: WMO, State of the Climate in Africa 2025, June 2026|OMM, État du climat en Afrique 2025, juin 2026|https://wmo.int/resources/publication-series/state-of-climate-africa/state-of-climate-africa-2025
 @@ agriconnect-in-one-minute|2026-11-30|Understand|Comprendre|agriconnect|home
 K: policy, finance, cameroon
 T: AgriConnect in one minute
@@ -1335,3 +1335,36 @@ SRC: EcoMatin, 17 November 2026, losses and the 2027 target|EcoMatin, 17 novembr
 SRC: Allafrica, 1 November 2025, 2024 output|Allafrica, 1er novembre 2025, production 2024|https://fr.allafrica.com/stories/202511030061.html
 SRC: EcoMatin, 2025 strike and 50,000 tonnes of cane burned|EcoMatin, grève de 2025 et 50 000 tonnes de canne brûlées|https://ecomatin.net/cameroun-la-production-de-sucre-seffondre-de-16-au-premier-trimestre-2025
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, motor pump, rented land, hired labour, nursery on 4 January 2027: total 4,822,311 FCFA with equipment and reserve|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 : total 4 822 311 FCFA avec équipement et réserve|https://agro.djalumo.com/planner
+@@ farm-credit-a-loan-that-waits-for-the-harvest|2026-12-21|Understand|Comprendre|credit-recolte|planner
+K: finance, tomato, cameroon, season-planner
+T: Farm credit in Cameroon: a loan that waits for harvest
+T: Crédit agricole au Cameroun : un prêt qui attend la récolte
+S: ACEP Cameroun puts about 750 million FCFA of a new Proparco line into farming. Our Planner shows why a tomato loan should be repaid after the harvest.
+S: ACEP Cameroun destine près de 750 millions FCFA d’une ligne Proparco à l’agriculture. Notre Planificateur montre pourquoi ce crédit doit attendre la récolte.
+EN:
+On 18 December in Yaoundé, Proparco, the private sector arm of the French development agency AFD, signed a 2.5 billion FCFA credit line, about 3.8 million euros, with the microfinance institution ACEP Cameroun. The money runs for five years at a preferential rate. About 30%, close to 750 million FCFA, is meant for farming and food processing for the local market. ACEP lends from 100,000 to 150 million FCFA, with no savings deposit required as collateral. Proparco expects about 1,180 micro-entrepreneurs to borrow from the whole line.
+
+The amount is half of the question. The other half is the calendar. In our Season Planner, one hectare of open field tomato in Foumbot (nursery on 4 January 2027, rented land, hired labour, motor pump) spends 1.93 million FCFA in January, equipment included, then 0.61 million in February and 0.68 million in March. By the end of March, 3.23 million FCFA has gone out and nothing has come in. The first tomatoes are sold from mid April. In an average season, 17.5 tonnes sold at 275 FCFA per kilo, cumulative cash is still 2.56 million FCFA short at the end of April and 0.51 million short at the end of May. It turns positive in June, with 373,000 FCFA left once every cost is paid, the equipment included.
+
+For a loan, this shape sets the rules. Repaid in equal monthly instalments from February, it would ask the grower to pay twice before selling a single crate. Built on this hectare, it would wait for the first sales and collect most of its repayment in May and June, when 2.05 million and 0.88 million FCFA of net cash come in. Interest, whatever its rate, has to fit inside the 373,000 FCFA the season leaves. The season is not certain either: in the Planner's poor scenario, 10 tonnes sold at 228 FCFA per kilo, the hectare ends 1.95 million FCFA short. Break even sits at 13.1 tonnes per hectare.
+
+At the Planner's cash need, 750 million FCFA would carry about 230 hectares of tomato to their first sale. The information released at signing gives neither the duration nor the repayment schedule of ACEP's future farm loans, so we do not assume one.
+
+Our reading: farm credit succeeds or fails on its calendar as much as on its rate. A lender who knows when the hectare sells knows when it can repay.
+
+Growers and lenders: when should the first repayment of a farm loan fall?
+FR:
+Le 18 décembre à Yaoundé, Proparco, la filiale du groupe AFD consacrée au secteur privé, a signé avec l’établissement de microfinance ACEP Cameroun une ligne de crédit de 2,5 milliards FCFA, environ 3,8 millions d’euros. L’argent court sur cinq ans à taux préférentiel. Environ 30 %, près de 750 millions FCFA, est destiné à l’agriculture et à l’agroalimentaire pour le marché local. ACEP prête de 100 000 à 150 millions FCFA, sans épargne exigée en garantie. Proparco attend environ 1 180 microentrepreneurs emprunteurs sur l’ensemble de la ligne.
+
+Le montant n’est que la moitié de la question. L’autre moitié, c’est le calendrier. Dans notre Planificateur de saison, un hectare de tomate en plein champ à Foumbot (pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée, motopompe) dépense 1,93 million FCFA en janvier, équipement compris, puis 0,61 million en février et 0,68 million en mars. Fin mars, 3,23 millions FCFA sont sortis et rien n’est entré. Les premières tomates se vendent à partir de la mi-avril. En saison moyenne, 17,5 tonnes vendues à 275 FCFA le kilo, la trésorerie cumulée affiche encore un déficit de 2,56 millions FCFA fin avril et de 0,51 million fin mai. Elle redevient positive en juin, avec 373 000 FCFA restants une fois tout payé, équipement compris.
+
+Pour un prêt, cette courbe fixe les règles. Remboursé par mensualités égales dès février, il demanderait au producteur de payer deux fois avant d’avoir vendu une seule caisse. Construit sur cet hectare, il attendrait les premières ventes et encaisserait l’essentiel de son remboursement en mai et en juin, quand entrent 2,05 millions puis 0,88 million FCFA de trésorerie nette. Les intérêts, quel que soit leur taux, doivent tenir dans les 373 000 FCFA que laisse la saison. La saison n’est pas certaine non plus : dans le scénario défavorable du Planificateur, 10 tonnes vendues à 228 FCFA le kilo, l’hectare finit avec un déficit de 1,95 million FCFA. Le seuil de rentabilité se situe à 13,1 tonnes par hectare.
+
+Au besoin de trésorerie du Planificateur, 750 millions FCFA porteraient environ 230 hectares de tomate jusqu’à leur première vente. Les informations publiées à la signature ne donnent ni la durée ni l’échéancier des futurs prêts agricoles d’ACEP ; nous n’en supposons donc aucun.
+
+Notre lecture : un crédit agricole réussit ou échoue sur son calendrier autant que sur son taux. Un prêteur qui sait quand l’hectare vend sait quand il peut rembourser.
+
+Producteurs et prêteurs : quand doit tomber la première échéance d’un crédit agricole ?
+SRC: EcoMatin, 19 December 2026, signing, amounts, loan range and the 1,180 borrowers|EcoMatin, 19 décembre 2026, signature, montants, fourchette des prêts et 1 180 emprunteurs|https://ecomatin.net/cameroun-acep-obtient-25-milliards-fcfa-de-proparco-pour-elargir-ses-credits-en-zone-rurale
+SRC: Only Benki, 20 December 2026, the 30% farm share and loan conditions not yet published|Only Benki, 20 décembre 2026, la part agricole de 30 % et les conditions des prêts non publiées|https://onlybenki.com/acep-cameroun-proparco-credit-agricole/
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, motor pump, rented land, hired labour, nursery on 4 January 2027: cumulative cash need 3,225,254 FCFA at the end of March, 373,237 FCFA left in June (average scenario), minus 1,947,143 FCFA in the poor scenario, break even 13.08 t/ha; 230 ha is our calculation, 750 million divided by the cash need|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 : besoin de trésorerie cumulé de 3 225 254 FCFA fin mars, 373 237 FCFA restants en juin (scénario moyen), moins 1 947 143 FCFA en scénario défavorable, seuil de 13,08 t/ha ; les 230 ha sont notre calcul, 750 millions divisés par le besoin de trésorerie|https://agro.djalumo.com/planner
