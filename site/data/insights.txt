@@ -136,8 +136,8 @@ Le solaire transforme cette facture récurrente en investissement initial. Les p
 Le même calcul vaut en Afrique subsaharienne, où l’irrigation solaire est étudiée sur le terrain par l’Institut international de gestion de l’eau (IWMI).
 
 La bonne question est celle du coût énergétique que le projet porte sur sa durée, par hectare et par saison. Le Planificateur de saison chiffre la pompe, son carburant et le goutte à goutte pour chaque mois de plantation.
-SRC: MINADER, tomato technical and economic sheet, 2024|MINADER, fiche technico-économique de la tomate, 2024|
-SRC: Efficiency for Access, Solar Water Pumps brief, June 2021|Efficiency for Access, note sur les pompes solaires, juin 2021|
+SRC: MINADER, tomato technical and economic sheet, 2024|MINADER, fiche technico-économique de la tomate, 2024|https://www.minader.cm/wp-content/uploads/2025/05/FICHE_TECHNIQUE_PRODUCTION_ET_POST_PRODUCTION_TOMATE_PARPAC_ENG.pdf
+SRC: Efficiency for Access, Solar Water Pumps brief, June 2021|Efficiency for Access, note sur les pompes solaires, juin 2021|https://storage.googleapis.com/e4a-website-assets/EforA_Solar-Appliance-Technology-Brief_Solar-Water-Pumps_June-2021.pdf
 @@ the-dry-season-has-begun-in-west-cameroon|2026-11-19|Climate and season|Climat et saison|saison-seche|planner
 K: climate, water, cameroon
 T: The dry season has begun in West Cameroon
@@ -283,7 +283,7 @@ Le plan attend environ 251 FCFA le kilogramme à la récolte, de mars à mai. Le
 À l’échelle d’un projet, la logique reste et les montants changent. Chaque baisse de 10 FCFA le kilogramme à la vente retire environ 346 000 FCFA par hectare, soit 34,6 millions de FCFA (59 000 USD) sur 100 hectares.
 
 Un prix d’équilibre ne prédit rien. Il mesure la marge de manœuvre d’un projet avant l’engagement du capital.
-SRC: MINADER, tomato technical and economic sheet, 2024|MINADER, fiche technico-économique de la tomate, 2024|
+SRC: MINADER, tomato technical and economic sheet, 2024|MINADER, fiche technico-économique de la tomate, 2024|https://www.minader.cm/wp-content/uploads/2025/05/FICHE_TECHNIQUE_PRODUCTION_ET_POST_PRODUCTION_TOMATE_PARPAC_ENG.pdf
 @@ 500000-usd-of-tomato-four-outcomes|2026-11-24|The numbers|Les chiffres|planificateur-500k|planner
 K: season-planner, tomato, finance
 T: 500,000 USD of tomato: four outcomes, not a forecast
@@ -1368,3 +1368,37 @@ Producteurs et prêteurs : quand doit tomber la première échéance d’un cré
 SRC: EcoMatin, 19 December 2026, signing, amounts, loan range and the 1,180 borrowers|EcoMatin, 19 décembre 2026, signature, montants, fourchette des prêts et 1 180 emprunteurs|https://ecomatin.net/cameroun-acep-obtient-25-milliards-fcfa-de-proparco-pour-elargir-ses-credits-en-zone-rurale
 SRC: Only Benki, 20 December 2026, the 30% farm share and loan conditions not yet published|Only Benki, 20 décembre 2026, la part agricole de 30 % et les conditions des prêts non publiées|https://onlybenki.com/acep-cameroun-proparco-credit-agricole/
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, motor pump, rented land, hired labour, nursery on 4 January 2027: cumulative cash need 3,225,254 FCFA at the end of March, 373,237 FCFA left in June (average scenario), minus 1,947,143 FCFA in the poor scenario, break even 13.08 t/ha; 230 ha is our calculation, 750 million divided by the cash need|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 : besoin de trésorerie cumulé de 3 225 254 FCFA fin mars, 373 237 FCFA restants en juin (scénario moyen), moins 1 947 143 FCFA en scénario défavorable, seuil de 13,08 t/ha ; les 230 ha sont notre calcul, 750 millions divisés par le besoin de trésorerie|https://agro.djalumo.com/planner
+@@ tomato-yield-and-the-cost-of-a-kilo|2026-12-22|The numbers|Les chiffres|rendement-kilo|planner
+K: tomato, season-planner, west-africa, central-africa
+T: Tomato yield: what it does to the cost of a kilo
+T: Rendement de la tomate : ce qu’il fait au coût du kilo
+S: TOPAN wants Nigerian tomato yields to rise from 20 to 25 tonnes a hectare to 40 to 70. Our Planner shows what yield does to the cost of each kilo sold.
+S: TOPAN veut porter les rendements de tomate au Nigeria de 20 à 25 t/ha à 40 à 70. Notre Planificateur montre ce que le rendement fait au coût du kilo.
+EN:
+In early December, the Tomatoes and Orchard Producers Association of Nigeria, TOPAN, unveiled plans for an integrated hub at the Karshi Agricultural Estate in Nasarawa State: 100 hectares, of which 65 for commercial tomato, 10 for nurseries and greenhouses and 10 for seed trials, under an indicative programme of 23 billion naira, about 15.5 million euros. Its president, Bola Oyeleke, gave the figure that matters most: most Nigerian growers harvest 20 to 25 tonnes per hectare and should aim for 40 to 70. In Gabon, the Grand Minkong agricultural zone in Woleu-Ntem, visited by the head of state on 21 December, plans 40 hectares of tomato among the 200 of its first phase.
+
+Hectares are the easy part to announce. Yield decides what they earn. In our Season Planner, one hectare of open field tomato in Foumbot (nursery on 4 January 2027, rented land, hired labour, motor pump) costs 3.10 million FCFA to grow, equipment excluded: seed and nursery, soil amendment, fertiliser, crop protection, water, labour, land and advice. Every kilo harvested then adds 24 FCFA for crates, picking and transport.
+
+Spread over the harvest, those costs give the cost of a kilo sold. In a poor season, 10 tonnes per hectare, a kilo costs 338 FCFA. In an average season, 17.5 tonnes, it costs 204 FCFA. In a good season, 25 tonnes, it costs 150 FCFA. The hectare and the inputs are the same in all three cases: the difference comes from the same 3.10 million FCFA being divided by more kilos. At the average price of 275 FCFA per kilo, the hectare stops losing money at 13.1 tonnes.
+
+Going from 25 to 40 tonnes is another matter. It takes better seed, more fertiliser, staking and regular water, all of which raise the cost of the hectare. That is why TOPAN starts with seed trials, and why the yield a budget assumes belongs next to the hectares it announces.
+
+Our reading: the Foumbot figures are not those of Nasarawa or Woleu-Ntem, but the logic holds everywhere. A tomato project is judged on its kilos per hectare before it is judged on its hectares.
+
+Growers and investors: what yield does your tomato budget assume?
+FR:
+Début décembre, l’association des producteurs de tomates et de vergers du Nigeria, TOPAN, a présenté un pôle intégré au domaine agricole de Karshi, dans l’État de Nasarawa : 100 hectares, dont 65 pour la tomate commerciale, 10 pour les pépinières et les serres et 10 pour les essais de semences, dans un programme indicatif de 23 milliards de nairas, environ 15,5 millions d’euros. Son président, Bola Oyeleke, a donné le chiffre qui compte le plus : la plupart des producteurs nigérians récoltent 20 à 25 tonnes par hectare et devraient viser 40 à 70. Au Gabon, la zone agricole de Grand Minkong, dans le Woleu-Ntem, visitée par le chef de l’État le 21 décembre, prévoit 40 hectares de tomate parmi les 200 de sa première phase.
+
+Les hectares sont la partie facile à annoncer. Le rendement décide de ce qu’ils rapportent. Dans notre Planificateur de saison, un hectare de tomate en plein champ à Foumbot (pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée, motopompe) coûte 3,10 millions FCFA à conduire, équipement exclu : semence et pépinière, amendement du sol, engrais, protection des cultures, eau, main-d’œuvre, terrain et conseil. Chaque kilo récolté ajoute ensuite 24 FCFA pour les cageots, la cueillette et le transport.
+
+Répartis sur la récolte, ces coûts donnent le coût d’un kilo vendu. En saison défavorable, à 10 tonnes par hectare, un kilo coûte 338 FCFA. En saison moyenne, à 17,5 tonnes, il coûte 204 FCFA. En bonne saison, à 25 tonnes, il coûte 150 FCFA. L’hectare et les intrants sont les mêmes dans les trois cas : la différence vient des mêmes 3,10 millions FCFA divisés par plus de kilos. Au prix moyen de 275 FCFA le kilo, l’hectare cesse de perdre de l’argent à 13,1 tonnes.
+
+Passer de 25 à 40 tonnes est une autre affaire. Il faut de meilleures semences, plus d’engrais, du tuteurage et une eau régulière, qui augmentent tous le coût de l’hectare. C’est pourquoi TOPAN commence par des essais de semences, et pourquoi le rendement que suppose un budget doit figurer à côté des hectares qu’il annonce.
+
+Notre lecture : les chiffres de Foumbot ne sont pas ceux de Nasarawa ni du Woleu-Ntem, mais la logique vaut partout. Un projet de tomate se juge sur ses kilos par hectare avant de se juger sur ses hectares.
+
+Producteurs et investisseurs : quel rendement suppose votre budget de tomate ?
+SRC: Fruitnet, 10 December 2026, TOPAN’s plan, the 23 billion naira programme and its president’s yield figures|Fruitnet, 10 décembre 2026, plan de TOPAN, programme de 23 milliards de nairas et rendements cités par son président|https://www.fruitnet.com/nigeria-plans-to-transform-tomato-value-chain/273670.article
+SRC: HortiDaily, December 2026, land use of the Karshi hub|HortiDaily, décembre 2026, répartition des terres du pôle de Karshi|https://www.hortidaily.com/article/9901954/nigeria-targets-us-17-million-investment-in-100-hectare-tomato-hub/
+SRC: Gabonactu, 21 December 2026, Grand Minkong and its first phase|Gabonactu, 21 décembre 2026, Grand Minkong et sa première phase|https://gabonactu.com/blog/2026/12/21/grand-minkong-800-hectares-pour-produire-davantage-au-gabon/
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, nursery on 4 January 2027, rented land, hired labour, motor pump: 3,104,195 FCFA per hectare before per kilo costs, 24.35 FCFA per kilo, kilos sold 9,885 (poor), 17,299 (average) and 24,713 (good), break even 13.08 t/ha at 275 FCFA/kg; operating costs only, equipment excluded|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée, motopompe : 3 104 195 FCFA par hectare hors coûts au kilo, 24,35 FCFA par kilo, kilos vendus 9 885 (défavorable), 17 299 (moyen) et 24 713 (bon), seuil de 13,08 t/ha à 275 FCFA/kg ; coûts d’exploitation seuls, équipement exclu|https://agro.djalumo.com/planner
