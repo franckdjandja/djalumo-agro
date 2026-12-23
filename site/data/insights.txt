@@ -686,7 +686,7 @@ Notre lecture : pour les prêteurs, assureurs et acheteurs de céréales exposé
 
 Prêteurs, assureurs et acheteurs de céréales : comment cette perspective apparaît-elle dans vos plans 2027 ?
 SRC: WMO, update of 2 December 2026|OMM, mise à jour du 2 décembre 2026|
-SRC: SADC, SARCOF-33 seasonal outlook, 27 August 2026|SADC, perspectives saisonnières SARCOF-33, 27 août 2026|
+SRC: SADC, SARCOF-33 seasonal outlook, 27 August 2026|SADC, perspectives saisonnières SARCOF-33, 27 août 2026|https://sadc.int/latest-news/sadc-outlook-favours-drier-conditions-across-much-southern-africa-during-202627-rainy
 SRC: SADC, August 2024|SADC, août 2024|
 SRC: FAO and WFP, Hunger Hotspots, 27 November 2026|FAO et PAM, foyers de faim, 27 novembre 2026|
 @@ this-week-in-agriculture-3|2026-12-04|This week in agriculture No. 3|L’essentiel agricole n° 3|essentiel-agricole-03|home
@@ -908,6 +908,7 @@ Notre lecture : une petite exploitation a besoin d’un prix à l’hectare conn
 Producteurs : pouvez-vous louer un tracteur près de chez vous, et à quel prix l’hectare ?
 SRC: Togo Ministry of Finance and Budget, 6 December 2026|Ministère togolais des Finances et du Budget, 6 décembre 2026|
 SRC: Togo First, 7 December 2026|Togo First, 7 décembre 2026|
+SRC: Republic of Togo, official portal, 5 December 2026, ProMAI equipment list and the regional mechanisation centres|République togolaise, portail officiel, 5 décembre 2026, liste du matériel du ProMAI et centres régionaux de mécanisation|https://www.republicoftogo.com/toutes-les-rubriques/developpement/tracteurs-semoirs-irrigation-le-togo-mecanise-ses-champs
 SRC: Hire prices: midpoints of a tomato budget for Cameroon dated June 2026|Prix de location : milieux de fourchette d’un budget de tomate pour le Cameroun daté de juin 2026|
 @@ a-price-floor-needs-a-silo|2026-12-10|Markets and prices|Marchés et prix|silos|planner
 K: post-harvest, markets, west-africa, policy
@@ -1402,3 +1403,42 @@ SRC: Fruitnet, 10 December 2026, TOPAN’s plan, the 23 billion naira programme 
 SRC: HortiDaily, December 2026, land use of the Karshi hub|HortiDaily, décembre 2026, répartition des terres du pôle de Karshi|https://www.hortidaily.com/article/9901954/nigeria-targets-us-17-million-investment-in-100-hectare-tomato-hub/
 SRC: Gabonactu, 21 December 2026, Grand Minkong and its first phase|Gabonactu, 21 décembre 2026, Grand Minkong et sa première phase|https://gabonactu.com/blog/2026/12/21/grand-minkong-800-hectares-pour-produire-davantage-au-gabon/
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, nursery on 4 January 2027, rented land, hired labour, motor pump: 3,104,195 FCFA per hectare before per kilo costs, 24.35 FCFA per kilo, kilos sold 9,885 (poor), 17,299 (average) and 24,713 (good), break even 13.08 t/ha at 275 FCFA/kg; operating costs only, equipment excluded|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée, motopompe : 3 104 195 FCFA par hectare hors coûts au kilo, 24,35 FCFA par kilo, kilos vendus 9 885 (défavorable), 17 299 (moyen) et 24 713 (bon), seuil de 13,08 t/ha à 275 FCFA/kg ; coûts d’exploitation seuls, équipement exclu|https://agro.djalumo.com/planner
+@@ count-farm-jobs-by-the-workday|2026-12-23|Solutions and technologies|Solutions et technologies|journees-hectare|planner
+K: season-planner, tomato, cameroon, east-africa
+T: Count farm jobs by the workday
+T: Compter les emplois agricoles à la journée
+S: The ILO counts the jobs of roads and dams with satellites and models. On a farm, the budget is enough: 309 paid workdays per hectare of tomato.
+S: L’OIT compte les emplois des routes et des barrages par satellite et par modèle. Sur une exploitation, le budget suffit : 309 journées par hectare.
+EN:
+How many jobs does a project create? For roads and dams, the International Labour Organization has built a method with the African Development Bank. On the Luangwa to Mwami road in Zambia, a section of the Nacala corridor rehabilitated with Bank finance, it compared satellite images of night lights before and after the works, against roads that were not rebuilt. Night lights grew 25% brighter. Two years after completion, it estimated local GDP up 12% and employment up 6.7%, about 13,700 jobs in the constituencies studied. A second study of the same road, presented in Lusaka on 4 March 2026, used labour force survey data instead of satellites.
+
+At the Rusumo Falls hydropower project in Rwanda, the ILO started from the direct jobs recorded during construction of the plant and its transmission lines, more than 5,400, and used an economic model of the country to estimate the jobs created further away, in suppliers and in household spending. It found about 17,000 of them, in full-time equivalents.
+
+A farm does not need a satellite to count its direct jobs. They are written in its budget. In our Season Planner, one hectare of open field tomato in Foumbot (nursery on 4 January 2027, rented land, hired labour at 2,500 FCFA a day, motor pump) takes 309 paid workdays in a season. Ploughing and ridging by hand take 90 of them. Basal fertiliser and transplanting take 35 each, staking and spraying 30 each, clearing 26 and watering 25. Weeding and pruning take 15 each, topping 6 and selling 2.
+
+That is 772,500 FCFA in wages. Picking is paid by the kilo: in an average season, 17.5 tonnes per hectare, it adds about 108,000 FCFA, the equivalent of 43 more days at the daily rate. Together, wages make up a quarter of the hectare’s running costs. The work is not spread evenly: clearing and ploughing by hand need six workers on the same day.
+
+Machines change the count. Hiring a tractor removes most of the 116 days of clearing and ploughing, at a higher price on one hectare, as our article on Togo’s hire centres showed. Fewer workdays stay on the farm, and part of the work goes to the tractor driver and the hire firm.
+
+Indirect jobs, in crates, transport, input shops and markets, are harder to count. They need models like those of the ILO, and the infrastructure results above do not apply to a farm. Our reading: a farm project that announces jobs should first publish its paid workdays per hectare and per operation. It is the easiest figure to check, and the one a worker can verify on the field.
+
+Growers and project leaders: how many paid workdays does your hectare take?
+FR:
+Combien d’emplois crée un projet ? Pour les routes et les barrages, l’Organisation internationale du travail a construit une méthode avec la Banque africaine de développement. Sur la route Luangwa Mwami en Zambie, un tronçon du corridor de Nacala réhabilité avec un financement de la Banque, elle a comparé des images satellites des lumières nocturnes avant et après les travaux, face à des routes non refaites. Les lumières ont gagné 25 % d’intensité. Deux ans après la fin des travaux, elle estimait le PIB local en hausse de 12 % et l’emploi de 6,7 %, soit environ 13 700 emplois dans les circonscriptions étudiées. Une seconde étude de la même route, présentée à Lusaka le 4 mars 2026, a utilisé les enquêtes sur la population active à la place des satellites.
+
+Pour le projet hydroélectrique des chutes de Rusumo, au Rwanda, l’OIT est partie des emplois directs enregistrés pendant la construction de la centrale et de ses lignes, plus de 5 400, et a utilisé un modèle économique du pays pour estimer les emplois créés plus loin, chez les fournisseurs et dans les dépenses des ménages. Elle en a trouvé environ 17 000, en équivalents temps plein.
+
+Une exploitation n’a pas besoin d’un satellite pour compter ses emplois directs. Ils sont écrits dans son budget. Dans notre Planificateur de saison, un hectare de tomate en plein champ à Foumbot (pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée à 2 500 FCFA par jour, motopompe) demande 309 journées de travail payées en une saison. Le labour et le billonnage à la main en prennent 90. La fumure de fond et le repiquage en prennent 35 chacun, le tuteurage et les traitements 30 chacun, le défrichage 26 et l’arrosage 25. Le désherbage et la taille en prennent 15 chacun, l’écimage 6 et la vente 2.
+
+Cela fait 772 500 FCFA de salaires. La cueillette est payée au kilo : en saison moyenne, 17,5 tonnes par hectare, elle ajoute environ 108 000 FCFA, l’équivalent de 43 journées de plus au tarif journalier. Au total, les salaires représentent un quart des coûts d’exploitation de l’hectare. Le travail n’est pas réparti également : le défrichage et le labour à la main demandent six ouvriers le même jour.
+
+Les machines changent le compte. Louer un tracteur supprime l’essentiel des 116 journées de défrichage et de labour, à un prix plus élevé sur un hectare, comme l’a montré notre article sur les centres de location du Togo. Moins de journées restent sur l’exploitation, et une partie du travail passe au conducteur du tracteur et à l’entreprise de location.
+
+Les emplois indirects, dans les cageots, le transport, les boutiques d’intrants et les marchés, sont plus difficiles à compter. Ils demandent des modèles comme ceux de l’OIT, et les résultats obtenus sur des infrastructures ne s’appliquent pas à une exploitation. Notre lecture : un projet agricole qui annonce des emplois devrait d’abord publier ses journées payées par hectare et par opération. C’est le chiffre le plus facile à vérifier, et celui qu’un ouvrier peut contrôler sur le terrain.
+
+Producteurs et porteurs de projets : combien de journées payées demande votre hectare ?
+SRC: ILO, STRENGTHEN2 brief, 2024, employment impact assessment of the Luangwa to Mwami road, Nacala corridor, Zambia: night lights +25%, local GDP +12.0%, employment +6.7%, 13,657 jobs two years after completion|OIT, note STRENGTHEN2, 2024, évaluation de l’impact sur l’emploi de la route Luangwa Mwami, corridor de Nacala, Zambie : lumières nocturnes +25 %, PIB local +12,0 %, emploi +6,7 %, 13 657 emplois deux ans après la fin des travaux|https://www.ilo.org/sites/default/files/2024-07/Brief_Road%20Corridor_Nacala_Zambia_2024_EN.pdf
+SRC: ILO, second assessment of the Luangwa to Mwami road with the African Development Bank, using labour force survey data|OIT, seconde évaluation de la route Luangwa Mwami avec la Banque africaine de développement, à partir des enquêtes sur la population active|https://www.ilo.org/publications/employment-impact-assessment-luangwa-mwami-road-zambia-using-lfs-and-gis
+SRC: ILO, launch of the Luangwa to Mwami assessment in Lusaka, 4 March 2026|OIT, lancement de l’évaluation Luangwa Mwami à Lusaka, 4 mars 2026|https://www.ilo.org/resource/news/ilo-zambian-government-launch-employment-impact-assessment-luangwa%E2%80%93mwami
+SRC: ILO, employment impact assessment of the Regional Rusumo Falls Hydropower Project, Rwanda, 2025: more than 5,400 direct jobs and about 17,000 non-direct full-time equivalent jobs|OIT, évaluation de l’impact sur l’emploi du projet hydroélectrique régional des chutes de Rusumo, Rwanda, 2025 : plus de 5 400 emplois directs et environ 17 000 emplois non directs en équivalents temps plein|https://www.ilo.org/publications/employment-impact-assessment-regional-rusumo-falls-hydropower-project
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, nursery on 4 January 2027, rented land, hired labour at 2,500 FCFA per person day, motor pump: 309 person days (772,500 FCFA), picking 6.25 FCFA/kg on 17,299 kg sold in the average season (108,117 FCFA), running costs 3,525,419 FCFA, equipment excluded|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée à 2 500 FCFA la journée, motopompe : 309 journées (772 500 FCFA), cueillette à 6,25 FCFA/kg sur 17 299 kg vendus en saison moyenne (108 117 FCFA), coûts d’exploitation 3 525 419 FCFA, équipement exclu|https://agro.djalumo.com/planner
