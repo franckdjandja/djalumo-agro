@@ -576,7 +576,7 @@ Les légumes, cœur de notre pilote de Foumbot, ne figurent pas parmi les huit f
 
 Investisseurs et entreprises agricoles qui regardent le Cameroun : quelle filière suivez-vous de plus près ?
 SRC: World Bank, 21 October 2026|Banque mondiale, 21 octobre 2026|
-SRC: IFAD, 22 October 2026|FIDA, 22 octobre 2026|
+SRC: IFAD, 22 October 2026|FIDA, 22 octobre 2026|https://www.ifad.org/en/w/news/ifad-joins-cameroon-and-world-bank-to-accelerate-agropastoral-transformation-through-agriconnect
 SRC: Cameroon Tribune, 16 September and 22 October 2026|Cameroon Tribune, 16 septembre et 22 octobre 2026|
 SRC: Business in Cameroon, 26 November 2026|Business in Cameroon, 26 novembre 2026|
 @@ the-first-season-pays-for-the-equipment|2026-12-01|The numbers|Les chiffres|premiere-saison|planner
@@ -1054,7 +1054,7 @@ Pour les investisseurs, l’occasion tient moins à l’interdiction qu’à ce 
 Investisseurs et producteurs d’Afrique centrale : une interdiction doit-elle venir avant l’offre, ou après ?
 SRC: Government of Gabon, 11 November 2026|Gouvernement du Gabon, 11 novembre 2026|
 SRC: Gabon Media Time, 11 November 2026|Gabon Media Time, 11 novembre 2026|https://gabonmediatime.com/production-avicole-le-gouvernement-table-sur-7967-tonnes-de-poulets-de-chair-au-1er-janvier-2027/
-SRC: Africa 24, November 2026|Africa 24, novembre 2026|
+SRC: Africa 24, November 2026|Africa 24, novembre 2026|https://africa24tv.com/gabon-262-400-poussins-pour-relancer-laviculture/
 SRC: Imports: Gabon Ministry of Commerce via EcoMatin, and Gabonreview|Importations : ministère gabonais du Commerce via EcoMatin, et Gabonreview|
 SRC: WTO: Gabonreview and EcoMatin, September 2026|OMC : Gabonreview et EcoMatin, septembre 2026|
 SRC: Cameroon Tribune, 15 May 2026|Cameroon Tribune, 15 mai 2026|https://www.cameroon-tribune.cm/articles/11148/en/mais-le-cameroun-suspend-les-importations
@@ -1442,3 +1442,53 @@ SRC: ILO, second assessment of the Luangwa to Mwami road with the African Develo
 SRC: ILO, launch of the Luangwa to Mwami assessment in Lusaka, 4 March 2026|OIT, lancement de l’évaluation Luangwa Mwami à Lusaka, 4 mars 2026|https://www.ilo.org/resource/news/ilo-zambian-government-launch-employment-impact-assessment-luangwa%E2%80%93mwami
 SRC: ILO, employment impact assessment of the Regional Rusumo Falls Hydropower Project, Rwanda, 2025: more than 5,400 direct jobs and about 17,000 non-direct full-time equivalent jobs|OIT, évaluation de l’impact sur l’emploi du projet hydroélectrique régional des chutes de Rusumo, Rwanda, 2025 : plus de 5 400 emplois directs et environ 17 000 emplois non directs en équivalents temps plein|https://www.ilo.org/publications/employment-impact-assessment-regional-rusumo-falls-hydropower-project
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, nursery on 4 January 2027, rented land, hired labour at 2,500 FCFA per person day, motor pump: 309 person days (772,500 FCFA), picking 6.25 FCFA/kg on 17,299 kg sold in the average season (108,117 FCFA), running costs 3,525,419 FCFA, equipment excluded|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée à 2 500 FCFA la journée, motopompe : 309 journées (772 500 FCFA), cueillette à 6,25 FCFA/kg sur 17 299 kg vendus en saison moyenne (108 117 FCFA), coûts d’exploitation 3 525 419 FCFA, équipement exclu|https://agro.djalumo.com/planner
+@@ gabon-chicken-priced-per-kilo-costed-per-bird|2026-12-24|Markets and prices|Marchés et prix|poulet-gabon|home
+K: livestock, markets, central-africa
+T: Gabon chicken: priced per kilo, costed per bird
+T: Poulet du Gabon : prix au kilo, coût par poulet
+S: Gabon's local chicken goes on sale at 1,350 FCFA a kilo. Unsubsidised, the chick, feed and vaccines cost 3,150 FCFA a bird: the break-even is a weight.
+S: Le poulet local du Gabon est vendu 1 350 FCFA le kilo. Sans subvention, poussin, aliment et vaccins coûtent 3 150 FCFA par poulet : le seuil est un poids.
+EN:
+From 24 December, Gabon's first broilers raised under its emergency poultry plan are due to go on sale. The government announced 500 tonnes, with reference prices of 1,350 FCFA a kilo at the farm and 1,750 FCFA a kilo after slaughter. The first birds are to be shown at the Méga Marché of the Centrale d'achats du Gabon from 24 to 31 December, and broiler imports stop on 1 January 2027.
+
+The plan has mobilised 150 farms. About 229,000 day-old chicks and 1,000 tonnes of feed had been delivered by 17 December, when the Minister of Agriculture said that chicken imports cost the country close to 70 billion FCFA a year and set a long-term target of 130,000 tonnes a year.
+
+Both prices are per kilo. The cost that has fed the debate is per bird. Speaking to L'Union, the head of the Société gabonaise de développement agricole (Sogada) put the minimum cost of a broiler at 3,150 FCFA without support: 1,050 FCFA for the day-old chick, 2,000 FCFA for its feed and 100 FCFA for vaccines, before wages, taxes, energy and transport. Feed alone is close to two thirds of that sum.
+
+The two figures only meet through the weight of the bird. At 1,350 FCFA a kilo, a broiler has to weigh 2.33 kg alive to pay for its chick, feed and vaccines, and nothing else. At 1,750 FCFA a kilo after slaughter, it has to give 1.8 kg of carcass. One report of the 17 December briefing gave 1,550 FCFA after slaughter; at that price, the carcass would need to weigh 2.03 kg. These break-even weights are our calculation from the published figures.
+
+For now, the state pays for the main inputs: chicks, feed and veterinary products. The minister said that without this support, the cost could exceed 3,300 FCFA; the report does not say whether per kilo or per bird. The reference price is therefore tied to the subsidy. A grower who plans the 2027 season should budget each bird at its full cost and track the weight their birds reach at sale, because that weight decides the margin far more than the price on the poster.
+
+It is the same arithmetic we apply to a hectare. In our Season Planner, a hectare of open field tomato in Foumbot (nursery on 4 January 2027, rented land, hired labour, motor pump) breaks even at about 13.1 tonnes when sold at 275 FCFA a kilo. For a crop the break-even is a yield; for a broiler it is a weight.
+
+Next door, Cameroon shows what a protected market can build over time: national broiler output reached 102 million birds in 2026, against 68 million in 2011, according to Agrocam, while the country keeps restrictions on imported frozen chicken.
+
+Our reading: a reference price is a useful signal for buyers. It works for growers only if they know when the subsidy will end and what their birds weigh at sale.
+
+Growers and buyers in Central Africa: should a reference price come with a date for the end of the subsidy?
+FR:
+À partir du 24 décembre, les premiers poulets de chair élevés dans le cadre du plan d'urgence de la filière avicole du Gabon doivent être mis en vente. Le gouvernement a annoncé 500 tonnes, avec des prix de référence de 1 350 FCFA le kilo à la ferme et de 1 750 FCFA le kilo à l'abattage. Les premiers poulets doivent être présentés au Méga Marché de la Centrale d'achats du Gabon du 24 au 31 décembre, et les importations de poulet de chair s'arrêtent le 1er janvier 2027.
+
+Le plan mobilise 150 fermes. Environ 229 000 poussins d'un jour et 1 000 tonnes d'aliment avaient été livrés au 17 décembre, date à laquelle le ministre de l'Agriculture a indiqué que les importations de poulet coûtent au pays près de 70 milliards FCFA par an, et fixé un objectif à terme de 130 000 tonnes par an.
+
+Les deux prix sont au kilo. Le coût qui a nourri le débat est par poulet. Dans L'Union, le dirigeant de la Société gabonaise de développement agricole (Sogada) a chiffré le coût minimal d'un poulet de chair à 3 150 FCFA sans appui : 1 050 FCFA pour le poussin d'un jour, 2 000 FCFA pour son aliment et 100 FCFA pour les vaccins, avant salaires, impôts, énergie et transport. L'aliment représente à lui seul près des deux tiers de cette somme.
+
+Les deux chiffres ne se rejoignent que par le poids du poulet. À 1 350 FCFA le kilo, un poulet doit peser 2,33 kg vivant pour payer son poussin, son aliment et ses vaccins, et rien d'autre. À 1 750 FCFA le kilo à l'abattage, il doit donner 1,8 kg de carcasse. Un compte rendu de la conférence du 17 décembre a donné 1 550 FCFA à l'abattage ; à ce prix, la carcasse devrait peser 2,03 kg. Ces poids d'équilibre sont notre calcul à partir des chiffres publiés.
+
+Pour l'instant, l'État prend en charge les principaux intrants : poussins, aliment et produits vétérinaires. Le ministre a précisé que, sans cet appui, le coût pourrait dépasser 3 300 FCFA ; le compte rendu ne dit pas si c'est par kilo ou par poulet. Le prix de référence est donc lié à la subvention. Un éleveur qui prépare la saison 2027 devrait budgéter chaque poulet à son coût complet et suivre le poids de ses poulets à la vente, car ce poids décide de la marge bien plus que le prix affiché.
+
+C'est le même calcul que pour un hectare. Dans notre Planificateur de saison, un hectare de tomate en plein champ à Foumbot (pépinière le 4 janvier 2027, terrain loué, main-d'œuvre salariée, motopompe) atteint l'équilibre vers 13,1 tonnes vendues à 275 FCFA le kilo. Pour une culture, le seuil est un rendement ; pour un poulet de chair, c'est un poids.
+
+Juste à côté, le Cameroun montre ce qu'un marché protégé peut construire avec le temps : la production nationale de poulets de chair a atteint 102 millions de têtes en 2026, contre 68 millions en 2011, selon Agrocam, et le pays maintient ses restrictions sur le poulet congelé importé.
+
+Notre lecture : un prix de référence est un signal utile pour les acheteurs. Il ne sert les éleveurs que s'ils savent quand la subvention prendra fin et ce que pèsent leurs poulets à la vente.
+
+Éleveurs et acheteurs d'Afrique centrale : un prix de référence doit-il venir avec une date de fin de la subvention ?
+SRC: Minister of Agriculture on Gabon 24, 25 November 2026: 1,350 FCFA/kg at the farm, 1,750 FCFA/kg after slaughter, sales from 24 December, imports stopped on 1 January 2027 (Gabon Media Time, 26 November)|Ministre de l'Agriculture sur Gabon 24, 25 novembre 2026 : 1 350 FCFA/kg à la ferme, 1 750 FCFA/kg à l'abattage, ventes dès le 24 décembre, importations arrêtées au 1er janvier 2027 (Gabon Media Time, 26 novembre)|https://gabonmediatime.com/poulet-de-chair-local-le-gouvernement-promet-le-kg-a-1-350-fcfa-a-la-ferme-et-a-1-750-fcfa-apres-abattage/
+SRC: Gabonreview, 17 December 2026: briefing of the Minister of Agriculture, 150 farms, 229,000 chicks, 1,000 tonnes of feed, 500 tonnes from 24 December, close to 70 billion FCFA of imports a year, subsidised inputs, cost above 3,300 FCFA without support, target of 130,000 tonnes|Gabonreview, 17 décembre 2026 : conférence du ministre de l'Agriculture, 150 fermes, 229 000 poussins, 1 000 tonnes d'aliment, 500 tonnes dès le 24 décembre, près de 70 milliards FCFA d'importations par an, intrants subventionnés, coût supérieur à 3 300 FCFA sans appui, objectif de 130 000 tonnes|https://www.gabonreview.com/poulets-de-chair-pacome-kossy-sonne-la-riposte-aux-importations-avec-le-poufa/
+SRC: Gabon Media Time, 18 December 2026: report of the same briefing giving 1,550 FCFA/kg after slaughter|Gabon Media Time, 18 décembre 2026 : compte rendu de la même conférence donnant 1 550 FCFA/kg à l'abattage|https://gabonmediatime.com/souverainete-alimentaire-le-poulet-du-gabon-debarque-sur-les-etals-des-le-24-decembre/
+SRC: Head of Sogada in L'Union, via Gabon Media Time, 30 November 2026: chick 1,050, feed 2,000, vaccines 100 FCFA, 3,150 FCFA per bird before other costs|Dirigeant de la Sogada dans L'Union, via Gabon Media Time, 30 novembre 2026 : poussin 1 050, aliment 2 000, vaccins 100 FCFA, 3 150 FCFA par poulet avant les autres charges|https://gabonmediatime.com/gabon-produire-un-poulet-a-3-150-fcfa-pour-le-vendre-a-1-750-fcfa-letrange-equation-du-gouvernement/
+SRC: Benin Web TV, 18 December 2026: Méga Marché of the Centrale d'achats du Gabon, 24 to 31 December|Benin Web TV, 18 décembre 2026 : Méga Marché de la Centrale d'achats du Gabon, du 24 au 31 décembre|https://beninwebtv.bj/gabon-pres-de-229-000-poussins-distribues-pour-renforcer-la-production-locale/
+SRC: Capmad, 18 November 2026: Cameroon broiler output of 102 million birds in 2026 against 68 million in 2011, according to Agrocam|Capmad, 18 novembre 2026 : production camerounaise de 102 millions de poulets de chair en 2026 contre 68 millions en 2011, selon Agrocam|https://www.capmad.com/post/cameroon-njs-group-drives-poultry-output-to-102-million-chickens-in-2026
+SRC: Break-even weights: Djalumo Agro calculation, 3,150 ÷ 1,350 = 2.33 kg live; 3,150 ÷ 1,750 = 1.8 kg of carcass; 3,150 ÷ 1,550 = 2.03 kg|Poids d'équilibre : calcul Djalumo Agro, 3 150 ÷ 1 350 = 2,33 kg vif ; 3 150 ÷ 1 750 = 1,8 kg de carcasse ; 3 150 ÷ 1 550 = 2,03 kg|https://agro.djalumo.com/insights/gabon-chicken-priced-per-kilo-costed-per-bird
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, nursery on 4 January 2027, rented land, hired labour, motor pump: break-even yield 13.08 t/ha at 275 FCFA/kg|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, pépinière le 4 janvier 2027, terrain loué, main-d'œuvre salariée, motopompe : rendement d'équilibre 13,08 t/ha à 275 FCFA/kg|https://agro.djalumo.com/planner
