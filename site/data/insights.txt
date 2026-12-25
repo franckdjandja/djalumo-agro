@@ -943,7 +943,7 @@ Producteurs et acheteurs : après une bonne récolte, qui garde le stock sur vot
 SRC: Graphic Online, 5 December 2026|Graphic Online, 5 décembre 2026|
 SRC: Adom Online, 5 December 2026|Adom Online, 5 décembre 2026|
 SRC: Cameroon Tribune, 15 May 2026|Cameroon Tribune, 15 mai 2026|https://www.cameroon-tribune.cm/articles/11148/en/mais-le-cameroun-suspend-les-importations
-SRC: FAO Food Price Index, 4 December 2026|Indice FAO des prix alimentaires, 4 décembre 2026|
+SRC: FAO Food Price Index, 4 December 2026|Indice FAO des prix alimentaires, 4 décembre 2026|https://www.fao.org/worldfoodsituation/FoodPricesIndex
 SRC: Tomato prices: Djalumo Agro Season Planner references, farm gate, West Cameroon|Prix de la tomate : références du Planificateur de saison, bord champ, Ouest du Cameroun|
 @@ this-week-in-agriculture-4|2026-12-11|This week in agriculture No. 4|L’essentiel agricole n° 4|essentiel-agricole-04|home
 K: weekly-digest, cameroon, policy
@@ -987,7 +987,7 @@ SRC: Cameroon Tribune, 7 and 8 December 2026|Cameroon Tribune, 7 et 8 décembre 
 SRC: Koaci, 7 December 2026|Koaci, 7 décembre 2026|
 SRC: Investir au Cameroun, 8 and 9 December 2026|Investir au Cameroun, 8 et 9 décembre 2026|
 SRC: Fruitnet, November 2026|Fruitnet, novembre 2026|https://www.fruitnet.com/eurofruit/cameroon-banana-shipments-on-the-rise/273320.article
-SRC: World Bank, 8 December 2026|Banque mondiale, 8 décembre 2026|
+SRC: Smart Water Magazine, on the World Bank announcement of 8 December 2026|Smart Water Magazine, sur l’annonce de la Banque mondiale du 8 décembre 2026|https://smartwatermagazine.com/news/smart-water-magazine/world-bank-launches-a-us670m-programme-to-expand-irrigation-in-eastern-and-southern-africa
 SRC: Proshare, relaying the African Development Bank Group, 8 December 2026|Proshare, d’après le Groupe de la Banque africaine de développement, 8 décembre 2026|https://proshare.co/articles/afdb-launches-us990000-hortisun-project-to-strengthen-tomato-value-chain-and-support-30000-farmers
 SRC: Space in Africa, 8 December 2026|Space in Africa, 8 décembre 2026|
 @@ cucumber-in-flower-leaves-drying-out|2026-12-12|Field journal|Journal de terrain|concombre|field
