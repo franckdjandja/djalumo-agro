@@ -1492,3 +1492,50 @@ SRC: Benin Web TV, 18 December 2026: Méga Marché of the Centrale d'achats du G
 SRC: Capmad, 18 November 2026: Cameroon broiler output of 102 million birds in 2026 against 68 million in 2011, according to Agrocam|Capmad, 18 novembre 2026 : production camerounaise de 102 millions de poulets de chair en 2026 contre 68 millions en 2011, selon Agrocam|https://www.capmad.com/post/cameroon-njs-group-drives-poultry-output-to-102-million-chickens-in-2026
 SRC: Break-even weights: Djalumo Agro calculation, 3,150 ÷ 1,350 = 2.33 kg live; 3,150 ÷ 1,750 = 1.8 kg of carcass; 3,150 ÷ 1,550 = 2.03 kg|Poids d'équilibre : calcul Djalumo Agro, 3 150 ÷ 1 350 = 2,33 kg vif ; 3 150 ÷ 1 750 = 1,8 kg de carcasse ; 3 150 ÷ 1 550 = 2,03 kg|https://agro.djalumo.com/insights/gabon-chicken-priced-per-kilo-costed-per-bird
 SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot, nursery on 4 January 2027, rented land, hired labour, motor pump: break-even yield 13.08 t/ha at 275 FCFA/kg|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, Foumbot, pépinière le 4 janvier 2027, terrain loué, main-d'œuvre salariée, motopompe : rendement d'équilibre 13,08 t/ha à 275 FCFA/kg|https://agro.djalumo.com/planner
+@@ this-week-in-agriculture-6|2026-12-25|This week in agriculture No. 6|L’essentiel agricole n° 6|essentiel-agricole-06|planner
+K: weekly-digest, finance, climate, cameroon
+T: This week in agriculture No. 6: fish, cocoa and risk
+T: L’essentiel agricole n° 6 : poisson, cacao et risque
+S: Cameroon’s fish gap, adaptation finance for Ivorian cocoa, 300 M€ for Senegal, Malawi’s El Niño plan and a drought-linked loan in Zambia: five verified items.
+S: Le déficit de poisson du Cameroun, le cacao ivoirien, 300 M€ pour le Sénégal, le plan El Niño du Malawi et un crédit sécheresse en Zambie : cinq actualités.
+EN:
+This week, governments and banks put money on risk: rain, prices and fertiliser. On one hectare of tomato, risk also has a price.
+
+1. Cameroon produced about 259,000 tonnes of fish in 2025, roughly 54% of the 480,000 tonnes it needs, according to the Livestock and Fisheries Ministry. Imports of frozen sea fish reached 267,259 tonnes, a bill of 230.8 billion FCFA, up about 38% in a year. (Africa24, 22 Dec; Cameroun24, citing the INS, 6 Nov)
+
+2. In Côte d’Ivoire, the Cocoa Livelihood Resilience project is the first activity registered under the African Development Bank’s Adaptation Benefits Mechanism. Led by FIRCA in Soubré and Vavoua, it relies on shade trees, crop diversification and land management; once verified, its results can be sold to public and private buyers as certified adaptation benefits. No amount was disclosed. (AfDB, 21 Dec; Sika Finance and Devdiscourse, 22 Dec)
+
+3. The African Development Bank approved 300 million euros of budget support for Senegal on 22 December, against the energy and fertiliser shocks born of the Middle East crisis. The programme backs an automatic fuel price mechanism in 2027 and a doubled budget for the national family security grants. (AfDB, 23 Dec)
+
+4. The African Development Fund granted Malawi 30 million USD to sustain the 2026/27 season as El Niño threatens rainfall. The government’s El Niño plan costs 281.7 million USD, of which 187.3 million is unfunded, and 5.7 to 6.5 million people are expected to face food insecurity. The release came out on the evening of 18 December, after No. 5. (AfDB, 18 Dec)
+
+5. IFPRI and Zambia’s Ministry of Agriculture will offer about 500 smallholders in Mumbwa district a farm loan with drought insurance built in, through the public SAFF facility, which lent about 50 million USD over three seasons. The premium sits inside the loan; when rainfall meets the drought trigger, the payout goes to the loan. (IFPRI, 23 Dec)
+
+Our reading: risk has a price. In our Season Planner, one hectare of open field tomato in the Foumbot area, nursery on 4 January 2027, rented land, hired labour, motor pump, earns 1,096,000 FCFA in an average season. Weighted by the odds of each season, poor and failed seasons included, it can expect 316,000 FCFA. The gap, 780,000 FCFA, is what risk costs that hectare. A poor season at 10 t/ha loses 1,224,000 FCFA.
+
+Growers: which risk would you insure first, rain, price or inputs?
+FR:
+Cette semaine, États et banques ont mis de l’argent sur le risque : la pluie, les prix et les engrais. Sur un hectare de tomate, le risque a aussi un prix.
+
+1. Le Cameroun a produit environ 259 000 tonnes de poisson en 2025, près de 54 % des 480 000 tonnes dont il a besoin, selon le ministère de l’Élevage et des Pêches. Les importations de poisson de mer congelé ont atteint 267 259 tonnes, pour une facture de 230,8 milliards de FCFA, en hausse d’environ 38 % sur un an.
+
+2. En Côte d’Ivoire, le projet de résilience des moyens de subsistance cacaoyers est la première activité enregistrée au Mécanisme des bénéfices d’adaptation de la Banque africaine de développement. Porté par le FIRCA à Soubré et Vavoua, il repose sur les arbres d’ombrage, la diversification des cultures et la gestion des terres ; une fois vérifiés, ses résultats pourront être vendus à des acheteurs publics et privés sous forme de bénéfices d’adaptation certifiés. Aucun montant n’a été communiqué.
+
+3. La Banque africaine de développement a approuvé le 22 décembre un appui budgétaire de 300 millions d’euros au Sénégal, contre les chocs de l’énergie et des engrais nés de la crise au Moyen-Orient. Le programme accompagne un mécanisme automatique d’ajustement des prix des carburants en 2027 et le doublement de la dotation des bourses de sécurité familiale.
+
+4. Le Fonds africain de développement a accordé au Malawi un don de 30 millions USD pour tenir la saison 2026/27, alors qu’El Niño menace les pluies. Le plan El Niño du gouvernement coûte 281,7 millions USD, dont 187,3 millions restent à financer, et 5,7 à 6,5 millions de personnes sont exposées à l’insécurité alimentaire. Le communiqué est paru le soir du 18 décembre, après le n° 5.
+
+5. L’IFPRI et le ministère zambien de l’Agriculture proposeront à environ 500 petits producteurs du district de Mumbwa un crédit agricole avec assurance sécheresse intégrée, via le fonds public SAFF, qui a prêté environ 50 millions USD en trois saisons. La prime est incluse dans le prêt ; quand la pluie atteint le seuil de sécheresse, l’indemnité rembourse le prêt.
+
+Notre lecture : le risque a un prix. Dans notre Planificateur de saison, un hectare de tomate en plein champ dans la zone de Foumbot, pépinière le 4 janvier 2027, terrain loué, main-d’œuvre salariée, motopompe, rapporte 1 096 000 FCFA en saison moyenne. Pondéré par les chances de chaque saison, défavorables et ratées comprises, il peut espérer 316 000 FCFA. L’écart, 780 000 FCFA, est ce que le risque coûte à cet hectare. Une saison défavorable à 10 t/ha perd 1 224 000 FCFA.
+
+Producteurs : quel risque assureriez-vous d’abord, la pluie, le prix ou les intrants ?
+SRC: Africa24, 22 December 2026|Africa24, 22 décembre 2026|https://africa24tv.com/cameroun-54-des-besoins-en-poissons-produits-localement/
+SRC: Cameroun24, 6 November 2026|Cameroun24, 6 novembre 2026|https://cameroun24.net/article/76796-poisson-importe-18-des-52-detenteurs-de-quotas-nont-pas-fait-entrer-un-seul-kilo-congelcam-en-garde-66.html
+SRC: African Development Bank, 21 December 2026|Banque africaine de développement, 21 décembre 2026|https://www.afdb.org/en/news-and-events/press-releases/cote-divoire-african-development-bank-unlocks-99575
+SRC: Sika Finance, 22 December 2026|Sika Finance, 22 décembre 2026|https://www.sikafinance.com/marches/cote-divoire-la-bad-ouvre-une-nouvelle-voie-de-financement-pour-renforcer-la-resilience-climatique-de-la-filiere-cacao_66496
+SRC: Devdiscourse, 22 December 2026|Devdiscourse, 22 décembre 2026|https://www.devdiscourse.com/article/business/4024263-ivorian-cocoa-project-becomes-first-to-register-under-afdbs-adaptation-mechanism
+SRC: African Development Bank, 23 December 2026|Banque africaine de développement, 23 décembre 2026|https://www.afdb.org/fr/news-and-events/senegal-groupe-banque-africaine-developpement-99601
+SRC: African Development Bank, 18 December 2026|Banque africaine de développement, 18 décembre 2026|https://www.afdb.org/en/news-and-events/african-development-fund-grants-malawi-us30-99554
+SRC: IFPRI, 23 December 2026|IFPRI, 23 décembre 2026|https://www.ifpri.org/blog/expanding-access-to-agricultural-finance-bringing-risk-contingent-credit-to-zambias-smallholders/
+SRC: Djalumo Agro Season Planner, 1 ha of open field tomato, Foumbot area, motor pump, rented land, hired labour, nursery on 4 January 2027; margin of 1,096,362 FCFA in an average season (17.5 t/ha at 275 FCFA/kg); probability-weighted expected margin of 316,353 FCFA; poor season (10 t/ha) −1,224,018 FCFA; scenario weights good 15.5%, average 40.5%, poor 30.4%, failure 13.6%|Planificateur de saison Djalumo Agro, 1 ha de tomate en plein champ, zone de Foumbot, motopompe, terrain loué, main-d’œuvre salariée, pépinière le 4 janvier 2027 ; marge de 1 096 362 FCFA en saison moyenne (17,5 t/ha à 275 FCFA/kg) ; marge attendue pondérée de 316 353 FCFA ; saison défavorable (10 t/ha) −1 224 018 FCFA ; poids des scénarios : bonne 15,5 %, moyenne 40,5 %, défavorable 30,4 %, échec 13,6 %|https://agro.djalumo.com/planner
